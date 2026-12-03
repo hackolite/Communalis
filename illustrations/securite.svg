@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="482.0" height="240" preserveAspectRatio="xMinYMin meet" viewBox="0 0 482 240" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="482.0" height="240"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-240)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="482.0" height="240" rx="6" ry="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(5%,16%,23%); fill-rule: evenodd;"/>
+			<text x="16" y="222" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.5px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,444) scale(1,-1)">SÉCURITÉ</text>
+			<text x="16" y="209" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,418) scale(1,-1)">Des cercles de vigilance, des réponses graduées</text>
+			<circle cx="150" cy="112" r="92" style="stroke: rgb(56%,70%,80%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(10%,21%,29%); fill-rule: evenodd; stroke-dasharray: 3, 2;"/>
+			<text x="134.6022" y="193" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.6px;fill: rgb(56%,70%,80%); stroke:none;" transform="translate(0,386) scale(1,-1)">périmètre</text>
+			<circle cx="150" cy="112" r="62" style="stroke: rgb(72%,78%,83%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(12%,22%,29%); fill-rule: evenodd; stroke-dasharray: 3, 2;"/>
+			<text x="140.6907" y="163" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.6px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,326) scale(1,-1)">accès</text>
+			<circle cx="150" cy="112" r="32" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(14%,21%,23%); fill-rule: evenodd; stroke-dasharray: 3, 2;"/>
+			<text x="128.0319" y="133" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.6px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,266) scale(1,-1)">zone sensible</text>
+			<path d="M 150 118.2 L 158.4 114.6 C 158.4 105.6 153.6 100.2 150 97.8 C 146.4 100.2 141.6 105.6 141.6 114.6 Z " style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1; fill: rgb(35%,33%,23%); fill-rule: evenodd;"/>
+			<polygon points="293.2583 192.5, 282 199, 270.7417 192.5, 270.7417 179.5, 282 173, 293.2583 179.5" style="stroke: rgb(18%,43%,62%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<text x="280.870625" y="182.5" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 4.0625px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,365) scale(1,-1)">1</text>
+			<text x="302" y="187" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,374) scale(1,-1)">observer</text>
+			<text x="302" y="176" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,352) scale(1,-1)">journaliser, rien d'autre</text>
+			<polygon points="293.2583 150.5, 282 157, 270.7417 150.5, 270.7417 137.5, 282 131, 293.2583 137.5" style="stroke: rgb(18%,43%,62%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<text x="280.870625" y="140.5" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 4.0625px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,281) scale(1,-1)">2</text>
+			<text x="302" y="145" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,290) scale(1,-1)">informer</text>
+			<text x="302" y="134" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,268) scale(1,-1)">voyant local, message</text>
+			<polygon points="293.2583 108.5, 282 115, 270.7417 108.5, 270.7417 95.5, 282 89, 293.2583 95.5" style="stroke: rgb(18%,43%,62%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<text x="280.870625" y="98.5" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 4.0625px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,197) scale(1,-1)">3</text>
+			<text x="302" y="103" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,206) scale(1,-1)">alerter</text>
+			<text x="302" y="92" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,184) scale(1,-1)">personne d'astreinte</text>
+			<polygon points="293.2583 66.5, 282 73, 270.7417 66.5, 270.7417 53.5, 282 47, 293.2583 53.5" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(21%,25%,23%); fill-rule: evenodd;"/>
+			<text x="280.870625" y="56.5" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 4.0625px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,113) scale(1,-1)">4</text>
+			<text x="302" y="61" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,122) scale(1,-1)">intervenir</text>
+			<text x="302" y="50" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,100) scale(1,-1)">humain sur place, procédure</text>
+		</g>
+	</g>
+</svg>

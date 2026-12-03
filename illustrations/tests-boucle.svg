@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="482.0" height="180" preserveAspectRatio="xMinYMin meet" viewBox="0 0 482 180" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="482.0" height="180"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-180)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="482.0" height="180" rx="6" ry="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(5%,16%,23%); fill-rule: evenodd;"/>
+			<polygon points="31.72 33.77499, 25.61 44.35782, 13.39 44.35782, 7.28 33.77499, 13.39 23.19216, 25.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="31.72 56.29165, 25.61 66.87448, 13.39 66.87448, 7.28 56.29165, 13.39 45.70882, 25.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="31.72 78.80831, 25.61 89.39114, 13.39 89.39114, 7.28 78.80831, 13.39 68.22548, 25.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="31.72 101.325, 25.61 111.9078, 13.39 111.9078, 7.28 101.325, 13.39 90.74214, 25.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="31.72 123.8416, 25.61 134.4245, 13.39 134.4245, 7.28 123.8416, 13.39 113.2588, 25.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="31.72 146.3583, 25.61 156.9411, 13.39 156.9411, 7.28 146.3583, 13.39 135.7755, 25.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="51.22 22.51666, 45.11 33.09949, 32.89 33.09949, 26.78 22.51666, 32.89 11.93383, 45.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="51.22 45.03332, 45.11 55.61615, 32.89 55.61615, 26.78 45.03332, 32.89 34.45049, 45.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="51.22 67.54998, 45.11 78.13281, 32.89 78.13281, 26.78 67.54998, 32.89 56.96715, 45.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="51.22 90.06664, 45.11 100.6495, 32.89 100.6495, 26.78 90.06664, 32.89 79.48381, 45.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="51.22 112.5833, 45.11 123.1661, 32.89 123.1661, 26.78 112.5833, 32.89 102.0005, 45.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="51.22 135.1, 45.11 145.6828, 32.89 145.6828, 26.78 135.1, 32.89 124.5171, 45.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="51.22 157.6166, 45.11 168.1995, 32.89 168.1995, 26.78 157.6166, 32.89 147.0338, 45.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="70.72 33.77499, 64.61 44.35782, 52.39 44.35782, 46.28 33.77499, 52.39 23.19216, 64.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="70.72 56.29165, 64.61 66.87448, 52.39 66.87448, 46.28 56.29165, 52.39 45.70882, 64.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="70.72 78.80831, 64.61 89.39114, 52.39 89.39114, 46.28 78.80831, 52.39 68.22548, 64.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="70.72 101.325, 64.61 111.9078, 52.39 111.9078, 46.28 101.325, 52.39 90.74214, 64.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="70.72 123.8416, 64.61 134.4245, 52.39 134.4245, 46.28 123.8416, 52.39 113.2588, 64.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="70.72 146.3583, 64.61 156.9411, 52.39 156.9411, 46.28 146.3583, 52.39 135.7755, 64.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="90.22 22.51666, 84.11 33.09949, 71.89 33.09949, 65.78 22.51666, 71.89 11.93383, 84.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="90.22 45.03332, 84.11 55.61615, 71.89 55.61615, 65.78 45.03332, 71.89 34.45049, 84.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="90.22 67.54998, 84.11 78.13281, 71.89 78.13281, 65.78 67.54998, 71.89 56.96715, 84.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="90.22 90.06664, 84.11 100.6495, 71.89 100.6495, 65.78 90.06664, 71.89 79.48381, 84.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="90.22 112.5833, 84.11 123.1661, 71.89 123.1661, 65.78 112.5833, 71.89 102.0005, 84.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="90.22 135.1, 84.11 145.6828, 71.89 145.6828, 65.78 135.1, 71.89 124.5171, 84.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="90.22 157.6166, 84.11 168.1995, 71.89 168.1995, 65.78 157.6166, 71.89 147.0338, 84.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.72 33.77499, 103.61 44.35782, 91.39 44.35782, 85.28 33.77499, 91.39 23.19216, 103.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.72 56.29165, 103.61 66.87448, 91.39 66.87448, 85.28 56.29165, 91.39 45.70882, 103.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.72 78.80831, 103.61 89.39114, 91.39 89.39114, 85.28 78.80831, 91.39 68.22548, 103.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.72 101.325, 103.61 111.9078, 91.39 111.9078, 85.28 101.325, 91.39 90.74214, 103.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.72 123.8416, 103.61 134.4245, 91.39 134.4245, 85.28 123.8416, 91.39 113.2588, 103.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="109.72 146.3583, 103.61 156.9411, 91.39 156.9411, 85.28 146.3583, 91.39 135.7755, 103.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="129.22 22.51666, 123.11 33.09949, 110.89 33.09949, 104.78 22.51666, 110.89 11.93383, 123.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="129.22 45.03332, 123.11 55.61615, 110.89 55.61615, 104.78 45.03332, 110.89 34.45049, 123.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="129.22 67.54998, 123.11 78.13281, 110.89 78.13281, 104.78 67.54998, 110.89 56.96715, 123.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="129.22 90.06664, 123.11 100.6495, 110.89 100.6495, 104.78 90.06664, 110.89 79.48381, 123.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="129.22 112.5833, 123.11 123.1661, 110.89 123.1661, 104.78 112.5833, 110.89 102.0005, 123.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="129.22 135.1, 123.11 145.6828, 110.89 145.6828, 104.78 135.1, 110.89 124.5171, 123.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="129.22 157.6166, 123.11 168.1995, 110.89 168.1995, 104.78 157.6166, 110.89 147.0338, 123.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="148.72 33.77499, 142.61 44.35782, 130.39 44.35782, 124.28 33.77499, 130.39 23.19216, 142.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="148.72 56.29165, 142.61 66.87448, 130.39 66.87448, 124.28 56.29165, 130.39 45.70882, 142.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="148.72 78.80831, 142.61 89.39114, 130.39 89.39114, 124.28 78.80831, 130.39 68.22548, 142.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="148.72 101.325, 142.61 111.9078, 130.39 111.9078, 124.28 101.325, 130.39 90.74214, 142.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="148.72 123.8416, 142.61 134.4245, 130.39 134.4245, 124.28 123.8416, 130.39 113.2588, 142.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="148.72 146.3583, 142.61 156.9411, 130.39 156.9411, 124.28 146.3583, 130.39 135.7755, 142.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="168.22 22.51666, 162.11 33.09949, 149.89 33.09949, 143.78 22.51666, 149.89 11.93383, 162.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="168.22 45.03332, 162.11 55.61615, 149.89 55.61615, 143.78 45.03332, 149.89 34.45049, 162.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="168.22 67.54998, 162.11 78.13281, 149.89 78.13281, 143.78 67.54998, 149.89 56.96715, 162.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="168.22 90.06664, 162.11 100.6495, 149.89 100.6495, 143.78 90.06664, 149.89 79.48381, 162.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="168.22 112.5833, 162.11 123.1661, 149.89 123.1661, 143.78 112.5833, 149.89 102.0005, 162.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="168.22 135.1, 162.11 145.6828, 149.89 145.6828, 143.78 135.1, 149.89 124.5171, 162.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="168.22 157.6166, 162.11 168.1995, 149.89 168.1995, 143.78 157.6166, 149.89 147.0338, 162.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="187.72 33.77499, 181.61 44.35782, 169.39 44.35782, 163.28 33.77499, 169.39 23.19216, 181.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="187.72 56.29165, 181.61 66.87448, 169.39 66.87448, 163.28 56.29165, 169.39 45.70882, 181.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="187.72 78.80831, 181.61 89.39114, 169.39 89.39114, 163.28 78.80831, 169.39 68.22548, 181.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="187.72 101.325, 181.61 111.9078, 169.39 111.9078, 163.28 101.325, 169.39 90.74214, 181.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="187.72 123.8416, 181.61 134.4245, 169.39 134.4245, 163.28 123.8416, 169.39 113.2588, 181.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="187.72 146.3583, 181.61 156.9411, 169.39 156.9411, 163.28 146.3583, 169.39 135.7755, 181.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="207.22 22.51666, 201.11 33.09949, 188.89 33.09949, 182.78 22.51666, 188.89 11.93383, 201.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="207.22 45.03332, 201.11 55.61615, 188.89 55.61615, 182.78 45.03332, 188.89 34.45049, 201.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="207.22 67.54998, 201.11 78.13281, 188.89 78.13281, 182.78 67.54998, 188.89 56.96715, 201.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="207.22 90.06664, 201.11 100.6495, 188.89 100.6495, 182.78 90.06664, 188.89 79.48381, 201.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="207.22 112.5833, 201.11 123.1661, 188.89 123.1661, 182.78 112.5833, 188.89 102.0005, 201.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="207.22 135.1, 201.11 145.6828, 188.89 145.6828, 182.78 135.1, 188.89 124.5171, 201.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="207.22 157.6166, 201.11 168.1995, 188.89 168.1995, 182.78 157.6166, 188.89 147.0338, 201.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="226.72 33.77499, 220.61 44.35782, 208.39 44.35782, 202.28 33.77499, 208.39 23.19216, 220.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="226.72 56.29165, 220.61 66.87448, 208.39 66.87448, 202.28 56.29165, 208.39 45.70882, 220.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="226.72 78.80831, 220.61 89.39114, 208.39 89.39114, 202.28 78.80831, 208.39 68.22548, 220.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="226.72 101.325, 220.61 111.9078, 208.39 111.9078, 202.28 101.325, 208.39 90.74214, 220.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="226.72 123.8416, 220.61 134.4245, 208.39 134.4245, 202.28 123.8416, 208.39 113.2588, 220.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="226.72 146.3583, 220.61 156.9411, 208.39 156.9411, 202.28 146.3583, 208.39 135.7755, 220.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="246.22 22.51666, 240.11 33.09949, 227.89 33.09949, 221.78 22.51666, 227.89 11.93383, 240.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="246.22 45.03332, 240.11 55.61615, 227.89 55.61615, 221.78 45.03332, 227.89 34.45049, 240.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="246.22 67.54998, 240.11 78.13281, 227.89 78.13281, 221.78 67.54998, 227.89 56.96715, 240.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="246.22 90.06664, 240.11 100.6495, 227.89 100.6495, 221.78 90.06664, 227.89 79.48381, 240.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="246.22 112.5833, 240.11 123.1661, 227.89 123.1661, 221.78 112.5833, 227.89 102.0005, 240.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="246.22 135.1, 240.11 145.6828, 227.89 145.6828, 221.78 135.1, 227.89 124.5171, 240.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="246.22 157.6166, 240.11 168.1995, 227.89 168.1995, 221.78 157.6166, 227.89 147.0338, 240.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="265.72 33.77499, 259.61 44.35782, 247.39 44.35782, 241.28 33.77499, 247.39 23.19216, 259.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="265.72 56.29165, 259.61 66.87448, 247.39 66.87448, 241.28 56.29165, 247.39 45.70882, 259.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="265.72 78.80831, 259.61 89.39114, 247.39 89.39114, 241.28 78.80831, 247.39 68.22548, 259.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="265.72 101.325, 259.61 111.9078, 247.39 111.9078, 241.28 101.325, 247.39 90.74214, 259.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="265.72 123.8416, 259.61 134.4245, 247.39 134.4245, 241.28 123.8416, 247.39 113.2588, 259.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="265.72 146.3583, 259.61 156.9411, 247.39 156.9411, 241.28 146.3583, 247.39 135.7755, 259.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="285.22 22.51666, 279.11 33.09949, 266.89 33.09949, 260.78 22.51666, 266.89 11.93383, 279.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="285.22 45.03332, 279.11 55.61615, 266.89 55.61615, 260.78 45.03332, 266.89 34.45049, 279.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="285.22 67.54998, 279.11 78.13281, 266.89 78.13281, 260.78 67.54998, 266.89 56.96715, 279.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="285.22 90.06664, 279.11 100.6495, 266.89 100.6495, 260.78 90.06664, 266.89 79.48381, 279.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="285.22 112.5833, 279.11 123.1661, 266.89 123.1661, 260.78 112.5833, 266.89 102.0005, 279.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="285.22 135.1, 279.11 145.6828, 266.89 145.6828, 260.78 135.1, 266.89 124.5171, 279.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="285.22 157.6166, 279.11 168.1995, 266.89 168.1995, 260.78 157.6166, 266.89 147.0338, 279.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="304.72 33.77499, 298.61 44.35782, 286.39 44.35782, 280.28 33.77499, 286.39 23.19216, 298.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="304.72 56.29165, 298.61 66.87448, 286.39 66.87448, 280.28 56.29165, 286.39 45.70882, 298.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="304.72 78.80831, 298.61 89.39114, 286.39 89.39114, 280.28 78.80831, 286.39 68.22548, 298.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="304.72 101.325, 298.61 111.9078, 286.39 111.9078, 280.28 101.325, 286.39 90.74214, 298.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="304.72 123.8416, 298.61 134.4245, 286.39 134.4245, 280.28 123.8416, 286.39 113.2588, 298.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="304.72 146.3583, 298.61 156.9411, 286.39 156.9411, 280.28 146.3583, 286.39 135.7755, 298.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="324.22 22.51666, 318.11 33.09949, 305.89 33.09949, 299.78 22.51666, 305.89 11.93383, 318.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="324.22 45.03332, 318.11 55.61615, 305.89 55.61615, 299.78 45.03332, 305.89 34.45049, 318.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="324.22 67.54998, 318.11 78.13281, 305.89 78.13281, 299.78 67.54998, 305.89 56.96715, 318.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="324.22 90.06664, 318.11 100.6495, 305.89 100.6495, 299.78 90.06664, 305.89 79.48381, 318.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="324.22 112.5833, 318.11 123.1661, 305.89 123.1661, 299.78 112.5833, 305.89 102.0005, 318.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="324.22 135.1, 318.11 145.6828, 305.89 145.6828, 299.78 135.1, 305.89 124.5171, 318.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="324.22 157.6166, 318.11 168.1995, 305.89 168.1995, 299.78 157.6166, 305.89 147.0338, 318.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="343.72 33.77499, 337.61 44.35782, 325.39 44.35782, 319.28 33.77499, 325.39 23.19216, 337.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="343.72 56.29165, 337.61 66.87448, 325.39 66.87448, 319.28 56.29165, 325.39 45.70882, 337.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="343.72 78.80831, 337.61 89.39114, 325.39 89.39114, 319.28 78.80831, 325.39 68.22548, 337.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="343.72 101.325, 337.61 111.9078, 325.39 111.9078, 319.28 101.325, 325.39 90.74214, 337.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="343.72 123.8416, 337.61 134.4245, 325.39 134.4245, 319.28 123.8416, 325.39 113.2588, 337.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="343.72 146.3583, 337.61 156.9411, 325.39 156.9411, 319.28 146.3583, 325.39 135.7755, 337.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="363.22 22.51666, 357.11 33.09949, 344.89 33.09949, 338.78 22.51666, 344.89 11.93383, 357.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="363.22 45.03332, 357.11 55.61615, 344.89 55.61615, 338.78 45.03332, 344.89 34.45049, 357.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="363.22 67.54998, 357.11 78.13281, 344.89 78.13281, 338.78 67.54998, 344.89 56.96715, 357.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="363.22 90.06664, 357.11 100.6495, 344.89 100.6495, 338.78 90.06664, 344.89 79.48381, 357.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="363.22 112.5833, 357.11 123.1661, 344.89 123.1661, 338.78 112.5833, 344.89 102.0005, 357.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="363.22 135.1, 357.11 145.6828, 344.89 145.6828, 338.78 135.1, 344.89 124.5171, 357.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="363.22 157.6166, 357.11 168.1995, 344.89 168.1995, 338.78 157.6166, 344.89 147.0338, 357.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="382.72 33.77499, 376.61 44.35782, 364.39 44.35782, 358.28 33.77499, 364.39 23.19216, 376.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="382.72 56.29165, 376.61 66.87448, 364.39 66.87448, 358.28 56.29165, 364.39 45.70882, 376.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="382.72 78.80831, 376.61 89.39114, 364.39 89.39114, 358.28 78.80831, 364.39 68.22548, 376.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="382.72 101.325, 376.61 111.9078, 364.39 111.9078, 358.28 101.325, 364.39 90.74214, 376.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="382.72 123.8416, 376.61 134.4245, 364.39 134.4245, 358.28 123.8416, 364.39 113.2588, 376.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="382.72 146.3583, 376.61 156.9411, 364.39 156.9411, 358.28 146.3583, 364.39 135.7755, 376.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="402.22 22.51666, 396.11 33.09949, 383.89 33.09949, 377.78 22.51666, 383.89 11.93383, 396.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="402.22 45.03332, 396.11 55.61615, 383.89 55.61615, 377.78 45.03332, 383.89 34.45049, 396.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="402.22 67.54998, 396.11 78.13281, 383.89 78.13281, 377.78 67.54998, 383.89 56.96715, 396.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="402.22 90.06664, 396.11 100.6495, 383.89 100.6495, 377.78 90.06664, 383.89 79.48381, 396.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="402.22 112.5833, 396.11 123.1661, 383.89 123.1661, 377.78 112.5833, 383.89 102.0005, 396.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="402.22 135.1, 396.11 145.6828, 383.89 145.6828, 377.78 135.1, 383.89 124.5171, 396.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="402.22 157.6166, 396.11 168.1995, 383.89 168.1995, 377.78 157.6166, 383.89 147.0338, 396.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="421.72 33.77499, 415.61 44.35782, 403.39 44.35782, 397.28 33.77499, 403.39 23.19216, 415.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="421.72 56.29165, 415.61 66.87448, 403.39 66.87448, 397.28 56.29165, 403.39 45.70882, 415.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="421.72 78.80831, 415.61 89.39114, 403.39 89.39114, 397.28 78.80831, 403.39 68.22548, 415.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="421.72 101.325, 415.61 111.9078, 403.39 111.9078, 397.28 101.325, 403.39 90.74214, 415.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="421.72 123.8416, 415.61 134.4245, 403.39 134.4245, 397.28 123.8416, 403.39 113.2588, 415.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="421.72 146.3583, 415.61 156.9411, 403.39 156.9411, 397.28 146.3583, 403.39 135.7755, 415.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="441.22 22.51666, 435.11 33.09949, 422.89 33.09949, 416.78 22.51666, 422.89 11.93383, 435.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="441.22 45.03332, 435.11 55.61615, 422.89 55.61615, 416.78 45.03332, 422.89 34.45049, 435.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="441.22 67.54998, 435.11 78.13281, 422.89 78.13281, 416.78 67.54998, 422.89 56.96715, 435.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="441.22 90.06664, 435.11 100.6495, 422.89 100.6495, 416.78 90.06664, 422.89 79.48381, 435.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="441.22 112.5833, 435.11 123.1661, 422.89 123.1661, 416.78 112.5833, 422.89 102.0005, 435.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="441.22 135.1, 435.11 145.6828, 422.89 145.6828, 416.78 135.1, 422.89 124.5171, 435.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="441.22 157.6166, 435.11 168.1995, 422.89 168.1995, 416.78 157.6166, 422.89 147.0338, 435.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="460.72 33.77499, 454.61 44.35782, 442.39 44.35782, 436.28 33.77499, 442.39 23.19216, 454.61 23.19216" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="460.72 56.29165, 454.61 66.87448, 442.39 66.87448, 436.28 56.29165, 442.39 45.70882, 454.61 45.70882" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="460.72 78.80831, 454.61 89.39114, 442.39 89.39114, 436.28 78.80831, 442.39 68.22548, 454.61 68.22548" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="460.72 101.325, 454.61 111.9078, 442.39 111.9078, 436.28 101.325, 442.39 90.74214, 454.61 90.74214" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="460.72 123.8416, 454.61 134.4245, 442.39 134.4245, 436.28 123.8416, 442.39 113.2588, 454.61 113.2588" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="460.72 146.3583, 454.61 156.9411, 442.39 156.9411, 436.28 146.3583, 442.39 135.7755, 454.61 135.7755" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="480.22 22.51666, 474.11 33.09949, 461.89 33.09949, 455.78 22.51666, 461.89 11.93383, 474.11 11.93383" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="480.22 45.03332, 474.11 55.61615, 461.89 55.61615, 455.78 45.03332, 461.89 34.45049, 474.11 34.45049" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="480.22 67.54998, 474.11 78.13281, 461.89 78.13281, 455.78 67.54998, 461.89 56.96715, 474.11 56.96715" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="480.22 90.06664, 474.11 100.6495, 461.89 100.6495, 455.78 90.06664, 461.89 79.48381, 474.11 79.48381" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="480.22 112.5833, 474.11 123.1661, 461.89 123.1661, 455.78 112.5833, 461.89 102.0005, 474.11 102.0005" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="480.22 135.1, 474.11 145.6828, 461.89 145.6828, 455.78 135.1, 461.89 124.5171, 474.11 124.5171" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<polygon points="480.22 157.6166, 474.11 168.1995, 461.89 168.1995, 455.78 157.6166, 461.89 147.0338, 474.11 147.0338" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
+			<text x="16" y="162" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.5px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,324) scale(1,-1)">PREUVE DE BOUCLE</text>
+			<text x="16" y="149" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,298) scale(1,-1)">Quatre tests avant de poser le premier nœud</text>
+			<rect x="16.0" y="42.0" width="100.0" height="92.0" rx="5" ry="5" style="stroke: rgb(18%,43%,62%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<circle cx="66" cy="112" r="3.8" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,63%,23%); fill-rule: evenodd;"/>
+			<path d="M 71.5,112 L 74.5,112 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<path d="M 69.889087,115.889087 L 72.010408,118.010408 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<path d="M 66,117.5 L 66,120.5 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<path d="M 62.110913,115.889087 L 59.989592,118.010408 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<path d="M 60.5,112 L 57.5,112 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<path d="M 62.110913,108.110913 L 59.989592,105.989592 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<path d="M 66,106.5 L 66,103.5 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<path d="M 69.889087,108.110913 L 72.010408,105.989592 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<text x="40.3035" y="88" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,176) scale(1,-1)">L'énergie tient</text>
+			<text x="43.0336" y="74.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,148) scale(1,-1)">bilan mesuré sur</text>
+			<text x="40.374399999999994" y="66.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,132) scale(1,-1)">jours défavorables</text>
+			<circle cx="66" cy="50" r="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(36%,63%,49%); fill-rule: evenodd;"/>
+			<path d="M 63,50 L 65.5,47.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<path d="M 65.5,47.5 L 69.5,52.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<rect x="132.0" y="42.0" width="100.0" height="92.0" rx="5" ry="5" style="stroke: rgb(18%,43%,62%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<circle cx="177.0" cy="112" r="1.7999999999999998" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,63%,23%); fill-rule: evenodd;"/>
+			<path d="M 180.4472,109.107456 L 180.52987,109.20894 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.52987,109.20894 L 180.609554,109.312786 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.609554,109.312786 L 180.686184,109.418906 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.686184,109.418906 L 180.759695,109.52721 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.759695,109.52721 L 180.830025,109.637605 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.830025,109.637605 L 180.897114,109.75 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.897114,109.75 L 180.960906,109.864298 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.960906,109.864298 L 181.021347,109.980404 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.021347,109.980404 L 181.078385,110.098218 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.078385,110.098218 L 181.131972,110.217641 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.131972,110.217641 L 181.182064,110.338572 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.182064,110.338572 L 181.228617,110.460909 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.228617,110.460909 L 181.271592,110.584549 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.271592,110.584549 L 181.310953,110.709385 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.310953,110.709385 L 181.346666,110.835314 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.346666,110.835314 L 181.378702,110.962229 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.378702,110.962229 L 181.407033,111.090021 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.407033,111.090021 L 181.431635,111.218583 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.431635,111.218583 L 181.452487,111.347807 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.452487,111.347807 L 181.469573,111.477582 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.469573,111.477582 L 181.482876,111.607799 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.482876,111.607799 L 181.492387,111.738348 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.492387,111.738348 L 181.498096,111.869119 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.498096,111.869119 L 181.5,112 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.5,112 L 181.498096,112.130881 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.498096,112.130881 L 181.492387,112.261652 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.492387,112.261652 L 181.482876,112.392201 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.482876,112.392201 L 181.469573,112.522418 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.469573,112.522418 L 181.452487,112.652193 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.452487,112.652193 L 181.431635,112.781417 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.431635,112.781417 L 181.407033,112.909979 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.407033,112.909979 L 181.378702,113.037771 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.378702,113.037771 L 181.346666,113.164686 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.346666,113.164686 L 181.310953,113.290615 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.310953,113.290615 L 181.271592,113.415451 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.271592,113.415451 L 181.228617,113.539091 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.228617,113.539091 L 181.182064,113.661428 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.182064,113.661428 L 181.131972,113.782359 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.131972,113.782359 L 181.078385,113.901782 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.078385,113.901782 L 181.021347,114.019596 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 181.021347,114.019596 L 180.960906,114.135702 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.960906,114.135702 L 180.897114,114.25 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.897114,114.25 L 180.830025,114.362395 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.830025,114.362395 L 180.759695,114.47279 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.759695,114.47279 L 180.686184,114.581094 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.686184,114.581094 L 180.609554,114.687214 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.609554,114.687214 L 180.52987,114.79106 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 180.52987,114.79106 L 180.4472,114.892544 Z" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.128356,106.857699 L 183.275325,107.038116 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.275325,107.038116 L 183.416986,107.222731 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.416986,107.222731 L 183.553216,107.411389 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.553216,107.411389 L 183.683902,107.603928 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.683902,107.603928 L 183.808933,107.800187 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.808933,107.800187 L 183.928203,108 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.928203,108 L 184.041611,108.203197 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.041611,108.203197 L 184.149061,108.409607 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.149061,108.409607 L 184.250462,108.619054 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.250462,108.619054 L 184.345729,108.831362 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.345729,108.831362 L 184.43478,109.046351 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.43478,109.046351 L 184.517541,109.263839 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.517541,109.263839 L 184.593941,109.483642 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.593941,109.483642 L 184.663916,109.705574 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.663916,109.705574 L 184.727407,109.929448 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.727407,109.929448 L 184.784359,110.155073 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.784359,110.155073 L 184.834725,110.382259 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.834725,110.382259 L 184.878462,110.610815 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.878462,110.610815 L 184.915533,110.840545 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.915533,110.840545 L 184.945907,111.071257 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.945907,111.071257 L 184.969558,111.302754 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.969558,111.302754 L 184.986465,111.534841 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.986465,111.534841 L 184.996616,111.767322 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.996616,111.767322 L 185,112 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 185,112 L 184.996616,112.232678 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.996616,112.232678 L 184.986465,112.465159 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.986465,112.465159 L 184.969558,112.697246 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.969558,112.697246 L 184.945907,112.928743 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.945907,112.928743 L 184.915533,113.159455 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.915533,113.159455 L 184.878462,113.389185 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.878462,113.389185 L 184.834725,113.617741 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.834725,113.617741 L 184.784359,113.844927 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.784359,113.844927 L 184.727407,114.070552 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.727407,114.070552 L 184.663916,114.294426 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.663916,114.294426 L 184.593941,114.516358 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.593941,114.516358 L 184.517541,114.736161 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.517541,114.736161 L 184.43478,114.953649 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.43478,114.953649 L 184.345729,115.168638 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.345729,115.168638 L 184.250462,115.380946 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.250462,115.380946 L 184.149061,115.590393 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.149061,115.590393 L 184.041611,115.796803 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 184.041611,115.796803 L 183.928203,116 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.928203,116 L 183.808933,116.199813 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.808933,116.199813 L 183.683902,116.396072 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.683902,116.396072 L 183.553216,116.588611 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.553216,116.588611 L 183.416986,116.777269 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.416986,116.777269 L 183.275325,116.961884 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 183.275325,116.961884 L 183.128356,117.142301 Z" style="stroke: rgb(69%,52%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 185.809511,104.607942 L 186.02078,104.867292 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.02078,104.867292 L 186.224417,105.132676 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.224417,105.132676 L 186.420249,105.403871 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.420249,105.403871 L 186.60811,105.680647 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.60811,105.680647 L 186.787842,105.962769 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.787842,105.962769 L 186.959292,106.25 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.959292,106.25 L 187.122316,106.542096 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.122316,106.542096 L 187.276775,106.838809 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.276775,106.838809 L 187.42254,107.13989 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.42254,107.13989 L 187.559485,107.445083 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.559485,107.445083 L 187.687497,107.754129 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.687497,107.754129 L 187.806465,108.066768 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.806465,108.066768 L 187.91629,108.382735 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.91629,108.382735 L 188.016879,108.701763 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.016879,108.701763 L 188.108147,109.023581 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.108147,109.023581 L 188.190016,109.347917 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.190016,109.347917 L 188.262417,109.674498 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.262417,109.674498 L 188.325289,110.003046 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.325289,110.003046 L 188.378579,110.333284 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.378579,110.333284 L 188.422241,110.664931 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.422241,110.664931 L 188.456239,110.997709 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.456239,110.997709 L 188.480544,111.331334 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.480544,111.331334 L 188.495135,111.665526 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.495135,111.665526 L 188.5,112 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.5,112 L 188.495135,112.334474 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.495135,112.334474 L 188.480544,112.668666 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.480544,112.668666 L 188.456239,113.002291 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.456239,113.002291 L 188.422241,113.335069 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.422241,113.335069 L 188.378579,113.666716 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.378579,113.666716 L 188.325289,113.996954 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.325289,113.996954 L 188.262417,114.325502 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.262417,114.325502 L 188.190016,114.652083 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.190016,114.652083 L 188.108147,114.976419 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.108147,114.976419 L 188.016879,115.298237 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 188.016879,115.298237 L 187.91629,115.617265 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.91629,115.617265 L 187.806465,115.933232 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.806465,115.933232 L 187.687497,116.245871 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.687497,116.245871 L 187.559485,116.554917 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.559485,116.554917 L 187.42254,116.86011 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.42254,116.86011 L 187.276775,117.161191 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.276775,117.161191 L 187.122316,117.457904 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 187.122316,117.457904 L 186.959292,117.75 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.959292,117.75 L 186.787842,118.037231 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.787842,118.037231 L 186.60811,118.319353 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.60811,118.319353 L 186.420249,118.596129 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.420249,118.596129 L 186.224417,118.867324 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.224417,118.867324 L 186.02078,119.132708 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 186.02078,119.132708 L 185.809511,119.392058 Z" style="stroke: rgb(48%,40%,23%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="146.8981" y="88" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,176) scale(1,-1)">La mesure est juste</text>
+			<text x="159.5936" y="74.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,148) scale(1,-1)">comparée à une</text>
+			<text x="168.8192" y="66.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,132) scale(1,-1)">référence</text>
+			<circle cx="182" cy="50" r="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(36%,63%,49%); fill-rule: evenodd;"/>
+			<path d="M 179,50 L 181.5,47.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<path d="M 181.5,47.5 L 185.5,52.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<rect x="248.0" y="42.0" width="100.0" height="92.0" rx="5" ry="5" style="stroke: rgb(18%,43%,62%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<polygon points="299.5 121, 293.5 111.5, 297.8 111.5, 296 103, 302.5 113.5, 298.2 113.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,63%,23%); fill-rule: evenodd;"/>
+			<text x="264.3596" y="88" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,176) scale(1,-1)">Le trigger est juste</text>
+			<text x="277.6" y="74.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,148) scale(1,-1)">ni battement ni</text>
+			<text x="288.2784" y="66.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,132) scale(1,-1)">silence</text>
+			<circle cx="298" cy="50" r="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(36%,63%,49%); fill-rule: evenodd;"/>
+			<path d="M 295,50 L 297.5,47.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<path d="M 297.5,47.5 L 301.5,52.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<rect x="364.0" y="42.0" width="100.0" height="92.0" rx="5" ry="5" style="stroke: rgb(18%,43%,62%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
+			<circle cx="414" cy="113.5" r="13.440000000000001" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,23%,23%); fill-rule: evenodd;"/>
+			<circle cx="414" cy="113.5" r="7.9799999999999995" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(31%,30%,23%); fill-rule: evenodd;"/>
+			<circle cx="414" cy="113.5" r="4.2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,63%,23%); fill-rule: evenodd;"/>
+			<rect x="411.8" y="104.5" width="4.399999999999977" height="3.5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(56%,44%,23%); fill-rule: evenodd;"/>
+			<text x="385.8467" y="88" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.4px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,176) scale(1,-1)">L'action est vue</text>
+			<text x="395.9648" y="74.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,148) scale(1,-1)">effet observé</text>
+			<text x="389.6832" y="66.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.4px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,132) scale(1,-1)">par une personne</text>
+			<circle cx="414" cy="50" r="6" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(36%,63%,49%); fill-rule: evenodd;"/>
+			<path d="M 411,50 L 413.5,47.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+			<path d="M 413.5,47.5 L 417.5,52.5 Z" style="stroke: rgb(5%,16%,23%); stroke-linecap: butt; stroke-width: 1.4;"/>
+		</g>
+	</g>
+</svg>

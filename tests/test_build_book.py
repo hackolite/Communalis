@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from reportlab.graphics.shapes import Drawing
 from reportlab.platypus import Paragraph, Preformatted, Table
 
 from build_book import (
@@ -37,36 +38,51 @@ class BookLayoutTests(unittest.TestCase):
         self.assertEqual(headings[0].toc_level, 0)
         self.assertEqual(headings[1].toc_level, 1)
 
-    def test_product_path_is_first_and_has_contents_entries(self):
-        self.assertEqual(SOURCES[1], "Livre_Parcours_Produit.txt")
-        self.assertEqual(len(TECHNICAL_SOURCES), 6)
+    def test_method_volume_comes_first_and_annexes_last(self):
+        self.assertEqual(SOURCES[0], "Livre_Introduction.txt")
+        self.assertEqual(SOURCES[1], "Livre_Partie_A.txt")
+        self.assertEqual(TECHNICAL_SOURCES[0], "Livre_Partie_C.txt")
+        self.assertEqual(len(TECHNICAL_SOURCES), 3)
         self.assertEqual(ANNEX_SOURCES, ("Livre_Annexes.txt",))
         self.assertEqual(SOURCES[-1], ANNEX_SOURCES[0])
-        self.assertEqual(SOURCES[2], "Livre_Partie_A.txt")
+
+    def test_title_block_is_stripped_and_plan_is_a_chapter(self):
         story = self.parse(
-            "PARCOURS PRODUIT — DE L'IDÉE À L'ADOPTION\n"
-            "CHAPITRE P1 — LE SERVICE AVANT LA TECHNOLOGIE\n"
+            "PENSER L'ESPACE, DÉPLOYER LE RÉEL\n"
+            "La méthode Spatial Intelligence : de l'atelier au terrain\n\n"
+            "PLAN DU LIVRE\n\nPARTIE B — LA MÉTHODE D'ATELIER\n\n"
+            "CHAPITRE 5 — CONCEVOIR L'ATELIER\n"
         )
         headings = [item for item in story if isinstance(item, Paragraph)]
         self.assertEqual([item.style.name for item in headings],
-                         ["PartHeading", "ChapterHeading"])
-        self.assertEqual(headings[0].toc_level, 0)
-        self.assertEqual(headings[1].toc_level, 1)
+                         ["ChapterHeading", "PartHeading", "ChapterHeading"])
+        self.assertEqual([item.toc_level for item in headings], [0, 0, 1])
 
     def test_box_drawing_is_not_a_table(self):
         story = self.parse("  Début → contrôle\n  │       ↓\n  └── résultat\n")
         self.assertEqual(sum(isinstance(item, Preformatted) for item in story), 1)
         self.assertFalse(any(isinstance(item, Table) for item in story))
         diagram = next(item for item in story if isinstance(item, Preformatted))
-        self.assertEqual(diagram.style.fontName, "Communalis-Mono")
+        self.assertEqual(diagram.style.fontName, "Book-Mono")
 
-    def test_wide_table_keeps_labelled_fields(self):
+    def test_wide_table_with_long_cells_becomes_labelled_fields(self):
+        prose = "Une phrase de description assez longue pour dépasser la limite " * 3
+        table = build_table(
+            ["Maillon | Électronique | Software | Design | Risque",
+             f"Énergie | {prose} | {prose} | {prose} | {prose}"], 480)
+        cells = [[cell.getPlainText() if isinstance(cell, Paragraph) else cell
+                  for cell in row] for row in table._cellvalues]
+        self.assertEqual([row[0] for row in cells[:5]],
+                         ["Maillon", "Électronique", "Software", "Design", "Risque"])
+        self.assertEqual(len(table._colWidths), 2)
+
+    def test_compact_matrix_keeps_its_columns(self):
         table = build_table(["Nom | État | Date | Source", "Lab | Prévu | 2026 | registre"], 480)
         cells = [[cell.getPlainText() if isinstance(cell, Paragraph) else cell
                   for cell in row] for row in table._cellvalues]
-        self.assertEqual(cells[:4], [["Nom", "Lab"], ["État", "Prévu"],
-                                    ["Date", "2026"], ["Source", "registre"]])
-        self.assertEqual(len(table._colWidths), 2)
+        self.assertEqual(cells, [["Nom", "État", "Date", "Source"],
+                                 ["Lab", "Prévu", "2026", "registre"]])
+        self.assertEqual(len(table._colWidths), 4)
 
     def test_wrapped_source_table_preserves_columns(self):
         table = build_table(
@@ -83,7 +99,7 @@ class BookLayoutTests(unittest.TestCase):
         self.assertIn("Peut-on poursuivre ?", values)
 
     def test_markdown_table_drops_separator(self):
-        table = build_table(["| Champ | Valeur |", "|---|---|", "| Site | Lomé |"], 480)
+        table = build_table(["| Champ | Valeur |", "|---|---|", "| Site | Place du marché |"], 480)
         self.assertEqual(len(table._cellvalues), 2)
         self.assertEqual(len(table._colWidths), 2)
         self.assertEqual(table.repeatRows, 1)
@@ -105,6 +121,18 @@ class BookLayoutTests(unittest.TestCase):
         form = next(item for item in story if isinstance(item, Table))
         self.assertEqual(len(form._cellvalues), 2)
         self.assertEqual(form._cellvalues[0][0].getPlainText(), "Version du service")
+
+    def test_illustration_caption_embeds_vector_drawing(self):
+        story = self.parse("Illustration 2.1 — La boucle terrain\n@boucle-terrain\n\nSuite.\n")
+        drawings = [item for item in story if isinstance(item, Drawing)]
+        self.assertEqual(len(drawings), 1)
+        self.assertAlmostEqual(drawings[0].width, 480)
+        index = story.index(drawings[0])
+        self.assertIn("Illustration 2.1", story[index + 1].text)
+
+    def test_illustration_with_unknown_key_fails_clearly(self):
+        with self.assertRaisesRegex(ValueError, "Illustration sans clé valide"):
+            self.parse("Illustration 1.1 — Inconnue\n@nexiste-pas\n")
 
     def test_caption_keeps_unindented_diagram(self):
         story = self.parse("Schéma 7.1 — Chemin\n\nQuestion\n   |\n   v\nRéponse\n")

@@ -1,66 +1,102 @@
-# Communalis
+# Penser l'Espace, Déployer le Réel
 
-## Guide de référence pour le Togo
+**La méthode Spatial Intelligence : de l'atelier collaboratif au déploiement
+terrain** — Loïc Lauréote
 
-Le [Guide de référence Communalis au Togo](Guide_Reference_Communalis_Togo.md)
-complète le livre de terrain par un cadre opérationnel pour un pilote à
-Baguida : services HubCity, architecture Code–Hardware–Design, indicateurs,
-apprentissage par renforcement sous contrôle, catalogue de projets,
-bootcamp, déploiement, gouvernance et réplication. Il distingue les méthodes
-proposées des résultats qui restent à établir sur le terrain.
+Ouvrage de méthode pour concevoir et animer des ateliers qui mènent de
+l'idéation terrain au déploiement opérationnel de systèmes intelligents
+situés (Edge AI, IoT, Spatial Intelligence). Il fait le pont entre le
+Design Thinking (ancrage humain et usage), l'ingénierie système
+(contraintes physiques et flux) et le prototypage rapide / déploiement
+frugal (exécution concrète sans dépendance cloud lourde).
 
-## Livre et édition PDF
+![La boucle terrain](illustrations/boucle-terrain.svg)
 
-Le cahier terrain complet suit une progression unique : parcours produit,
-dossiers techniques, puis annexes pratiques. Les sources texte sont
-assemblées dans cet ordre :
+## Ossature de la méthode
 
-1. [Avant-propos et introduction](Livre_Introduction.txt)
-2. [Parcours produit — de l'idée à l'adoption](Livre_Parcours_Produit.txt)
-3. [Partie A — Préparer](Livre_Partie_A.txt)
-4. [Partie B — Énergie et infrastructure](Livre_Partie_B.txt)
-5. [Partie C — Services linguistiques](Livre_Partie_C.txt)
-6. [Partie D — Capteurs et territoire](Livre_Partie_D.txt)
-7. [Partie E — Décider et agir en sécurité](Livre_Partie_E.txt)
-8. [Partie F — Maintenance et réplication](Livre_Partie_F.txt)
-9. [Annexes pratiques et registre de suivi](Livre_Annexes.txt)
+- **La boucle terrain** : Énergie → Capteur → Transmission → Modèle →
+  Trigger → Action, refermée par l'observation de l'effet sur le lieu.
+- **La double temporalité** : boucle chaude (donnée chaude → trigger
+  immédiat → action chaude) et boucle froide (stockage structuré → analyse
+  historique et spatiale → action froide : aménagement, politique publique).
+- **La matrice transversale des métiers** : six maillons × trois métiers
+  (Électronique, Software, Design), remplie en atelier par des profils
+  hétérogènes autour de la même grille.
+- **Les matrices sectorielles** : déclinaison de la même ossature sur
+  l'écologie, les villes, la santé, l'agroalimentaire et la sécurité.
+
+## Illustrations
+
+Le livre est illustré de 36 schémas vectoriels dans la même identité
+visuelle que l'ouvrage sur les RAG : fond bleu nuit, grille hexagonale
+façon H3, nœuds lumineux et accents ambrés. Ils sont dessinés en code dans
+[`figures.py`](figures.py), intégrés en vectoriel dans le PDF et exportés
+en SVG dans [`illustrations/`](illustrations).
+
+| | |
+|---|---|
+| ![Double boucle](illustrations/double-boucle.svg) | ![Matrice des métiers](illustrations/matrice-metiers.svg) |
+| ![Matrice morphologique](illustrations/matrice-morphologique.svg) | ![Abri bus végétalisé](illustrations/abri-bus.svg) |
+| ![Du nœud au quartier](illustrations/quartier.svg) | ![Matrices sectorielles](illustrations/secteurs.svg) |
+
+Pour régénérer les SVG après une modification de `figures.py` :
+
+```sh
+.venv-pdf/bin/python -c "import build_book, figures, pathlib; build_book.register_fonts(); figures.export_svg(pathlib.Path('illustrations'))"
+```
+
+## Plan du livre
+
+Les sources texte sont assemblées dans cet ordre :
+
+1. [Avant-propos, mode d'emploi, introduction et plan](Livre_Introduction.txt)
+2. [Partie A — Fondements : penser l'espace](Livre_Partie_A.txt)
+   (ch. 1 positionnement, 2 boucle terrain, 3 double temporalité,
+   4 matrice des métiers)
+3. [Partie B — La méthode d'atelier](Livre_Partie_B.txt) — chapitre
+   méthodologique central (ch. 5 concevoir : Quoi, Pourquoi, Comment, Où,
+   Quand ; 6 animer : règles, séquences, cartes ; 7 de l'atelier au
+   prototype et au plan de déploiement)
+4. [Partie C — Les briques de la boucle terrain](Livre_Partie_C.txt)
+   (ch. 8 énergie, 9 calcul en périphérie, 10 capteurs, 11 transmission,
+   modèle et trigger, 12 chaîne de décision sécurisée, 13 actionneurs)
+5. [Partie D — Matrices sectorielles](Livre_Partie_D.txt)
+   (ch. 14 écologie et abri bus végétalisé, 15 villes, 16 santé,
+   17 agroalimentaire, 18 sécurité)
+6. [Partie E — Déployer et faire durer](Livre_Partie_E.txt)
+   (ch. 19 équipe, 20 budget, 21 éthique et données, 22 maintenance,
+   23 apprentissage continu, 24 réseau de nœuds et réplication)
+7. [Annexes](Livre_Annexes.txt) : calendrier, matériel, schémas, code et
+   workflows, check-lists, gabarits, glossaire, **bibliographie et sources
+   méthodologiques** (Simon, Meadows, Zwicky, Weiser, Brown / IDEO, Radjou
+   et al., Tiles IoT Toolkit, IoT Design Kit), registre de suivi.
 
 Les repères « À ACTUALISER » signalent les éléments qui évoluent avec le
-projet ; « RÉSULTATS TOGO À INSÉRER » réserve les observations non encore
-disponibles. Le registre de suivi, en fin d'annexes, précise les responsables
-à désigner, les déclencheurs et les preuves à réunir. Il ne crée pas de
-notification automatique.
+projet ; « RÉSULTATS TERRAIN À INSÉRER » réserve les observations non encore
+disponibles. Le registre de suivi, en fin d'annexes, précise les
+responsables à désigner, les déclencheurs et les preuves à réunir.
 
-Le [cahier terrain PDF](Communalis_Cahier_Terrain.pdf) est le volume complet,
-destiné aux institutions, équipes produit et participants du bootcamp. Il
-ouvre sur l'adoption et l'usage, poursuit avec les dossiers techniques, puis
-termine par les annexes. Une édition
-[séparée des dossiers techniques](Communalis_Dossiers_Techniques.pdf) est
-aussi générée pour consultation ciblée. Le cahier principal inclut les
-services HubCity, 26 pistes de projets, les jalons de déploiement et un
-gabarit d'équipe. Ses champs signalent les informations à confirmer ;
-aucun résultat de terrain n'est inventé. Le
-[guide de référence détaillé pour le Togo](Guide_Reference_Communalis_Togo.md)
-reste disponible comme ressource complémentaire. Le
-[manuscrit initial](Manuscrit_Communalis.txt) est conservé comme version
-antérieure.
+## Édition PDF
 
-### Édition imprimable
+`build_book.py` génère deux fichiers :
 
-Le cahier est mis en page pour l'impression recto verso au format A4 :
-couverture, sommaire cliquable et signets, ouverture de chaque partie sur une
-page de droite avec un bandeau, chapitres sur une nouvelle page, en-têtes
-courants et numéros de page côté extérieur. Le texte est justifié avec césure
-française ; les tableaux, fiches « Champ : [à compléter] », check-lists et
-grilles vierges offrent de l'espace pour écrire à la main. Les pages blanches
-éventuelles sont volontaires (alignement recto verso). Si une fin de chapitre
-ne laisse que quelques lignes sur une page, le générateur resserre légèrement
-ce chapitre et relance la mise en page.
+- `Penser_l_Espace_Deployer_le_Reel.pdf` : l'édition complète
+  (introduction, parties A à E, annexes) ;
+- `Penser_l_Espace_Deployer_le_Reel_Extrait_Technique.pdf` : les parties
+  C à E seules, pour une consultation maillon par maillon et secteur par
+  secteur.
 
-Pour imprimer : A4, recto verso (reliure bord long), échelle 100 % sans
-« ajuster à la page ».
+Les PDF ne sont pas versionnés ; ils se régénèrent à partir des sources.
 
-Pour régénérer le PDF avec les polices FreeFont (FreeSerif, FreeSans,
+Le livre est mis en page pour l'impression recto verso au format A4 :
+couverture bleu nuit à motif hexagonal, sommaire cliquable et signets, ouverture de chaque partie sur
+une page de droite, chapitres sur une nouvelle page, en-têtes courants et
+numéros de page côté extérieur. Le texte est justifié avec césure
+française ; les tableaux matriciels, schémas de flux, fiches
+« Champ : [à compléter] », check-lists et grilles vierges offrent de
+l'espace pour écrire à la main.
+
+Pour régénérer les PDF avec les polices FreeFont (FreeSerif, FreeSans,
 FreeMono) installées :
 
 ```sh
@@ -69,14 +105,19 @@ python3 -m venv .venv-pdf
 .venv-pdf/bin/python build_book.py
 ```
 
-La commande génère le cahier complet et l'édition technique séparée. La
-pagination découle du contenu ; aucun nombre de pages n'est imposé. Les
-annexes contiennent des gabarits, un glossaire et des références à compléter
-avec les sources effectivement utilisées et les preuves de terrain. Les
-anciens exports suffixés `300p` ne sont pas les éditions de référence.
-
-Les contrôles du générateur peuvent être lancés avec :
+Les contrôles du générateur se lancent avec :
 
 ```sh
 .venv-pdf/bin/python -m unittest discover -s tests
 ```
+
+## Conventions des sources
+
+Chaque fichier commence par le bloc de titre de l'ouvrage, retiré à la
+génération. Le générateur reconnaît : `PARTIE X — …` suivi d'une ligne
+d'accroche, `CHAPITRE N — …`, `N.M — Titre`, `Tableau N.M — …` avant un
+tableau à barres verticales, `Schéma N.M — …` ou `Figure N.M — …` avant
+un bloc indenté, `Illustration N.M — …` suivi d'une ligne `@clé` désignant un
+schéma de `figures.py` (par exemple `@boucle-terrain`), `Encadré — Titre`,
+les listes `• `, `□ `, `1. ` et les
+fiches `Champ : [à compléter]`.

@@ -24,12 +24,22 @@ frugal (exécution concrète sans dépendance cloud lourde).
   hétérogènes autour de la même grille.
 - **Les matrices sectorielles** : déclinaison de la même ossature sur
   l'écologie, les villes, la santé, l'agroalimentaire et la sécurité.
+- **La fusion multimodale** : capteurs physiques, textes de terrain
+  (carnets, signalements), images et sons, structurés au besoin par des
+  LLM, VLM ou modèles audio, se rejoignent par une clé commune (lieu,
+  fenêtre, thème) pour nourrir la conscience spatiale : percevoir,
+  comprendre, projeter. Chaque sortie de modèle reste une observation
+  dérivée, sourcée et versionnée, jamais un ordre.
+
+![Fusion multimodale](illustrations/fusion-multimodale.svg)
 
 ## Illustrations
 
-Le livre est illustré de 36 schémas vectoriels dans la même identité
-visuelle que l'ouvrage sur les RAG : fond bleu nuit, grille hexagonale
-façon H3, nœuds lumineux et accents ambrés. Ils sont dessinés en code dans
+Le livre est illustré de 37 schémas vectoriels : fond bleu nuit, grille
+hexagonale façon H3, nœuds lumineux et accents ambrés. La couverture a sa
+propre identité, distincte de l'ouvrage sur les RAG : fond papier, courbes
+de niveau, rayons de capteurs et quatre témoins (mesure, texte, image, son)
+convergeant vers un point fusionné. Ils sont dessinés en code dans
 [`figures.py`](figures.py), intégrés en vectoriel dans le PDF et exportés
 en SVG dans [`illustrations/`](illustrations).
 
@@ -59,17 +69,22 @@ Les sources texte sont assemblées dans cet ordre :
    prototype et au plan de déploiement)
 4. [Partie C — Les briques de la boucle terrain](Livre_Partie_C.txt)
    (ch. 8 énergie, 9 calcul en périphérie, 10 capteurs, 11 transmission,
-   modèle et trigger, 12 chaîne de décision sécurisée, 13 actionneurs)
+   modèle, trigger et fusion multimodale capteurs / texte / image / son,
+   12 chaîne de décision sécurisée, 13 actionneurs)
 5. [Partie D — Matrices sectorielles](Livre_Partie_D.txt)
    (ch. 14 écologie et abri bus végétalisé, 15 villes, 16 santé,
-   17 agroalimentaire, 18 sécurité)
+   17 agroalimentaire, 18 sécurité), chacun avec un encadré « Fusion
+   multimodale »
 6. [Partie E — Déployer et faire durer](Livre_Partie_E.txt)
    (ch. 19 équipe, 20 budget, 21 éthique et données, 22 maintenance,
    23 apprentissage continu, 24 réseau de nœuds et réplication)
 7. [Annexes](Livre_Annexes.txt) : calendrier, matériel, schémas, code et
    workflows, check-lists, gabarits, glossaire, **bibliographie et sources
    méthodologiques** (Simon, Meadows, Zwicky, Weiser, Brown / IDEO, Radjou
-   et al., Tiles IoT Toolkit, IoT Design Kit), registre de suivi.
+   et al., Tiles IoT Toolkit, IoT Design Kit ; fusion et conscience
+   spatiale : Hall et Llinas, JDL, Endsley, Goodchild, SONYC ; modèles :
+   RAG, CLIP, LLaVA, Whisper, AudioSet ; standards SSN / SOSA,
+   SensorThings, H3), registre de suivi.
 
 Les repères « À ACTUALISER » signalent les éléments qui évoluent avec le
 projet ; « RÉSULTATS TERRAIN À INSÉRER » réserve les observations non encore
@@ -92,7 +107,7 @@ Les PDF sont versionnés à la racine du dépôt :
 Régénérez-les après toute modification des sources.
 
 Le livre est mis en page pour l'impression recto verso au format A4 :
-couverture bleu nuit à motif hexagonal, sommaire cliquable et signets, ouverture de chaque partie sur
+couverture papier à courbes de niveau et témoins fusionnés, sommaire cliquable et signets, ouverture de chaque partie sur
 une page de droite, chapitres sur une nouvelle page, en-têtes courants et
 numéros de page côté extérieur. Le texte est justifié avec césure
 française ; les tableaux matriciels, schémas de flux, fiches

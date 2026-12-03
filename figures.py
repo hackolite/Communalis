@@ -4,6 +4,8 @@ Every illustration is a reportlab ``Drawing`` built on the same visual
 identity as the author's RAG book: a night-blue panel, a faint hexagonal
 grid (H3-like), luminous white nodes and amber highlights. Drawings are
 embedded as vectors in the PDF and can be exported to SVG for the README.
+The cover has its own identity (warm paper, contour lines, sensor rings and
+converging witnesses) so that it is not mistaken for the RAG book.
 
 Colours are blended by hand over the navy background instead of relying on
 opacity, so that the PDF and SVG renderings stay identical.
@@ -348,6 +350,33 @@ def icon_tool(f: Figure, x: float, y: float, s: float, c: colors.Color) -> None:
     f.ring(x + s * 0.45, y + s * 0.45, s * 0.3, c, 1.6)
 
 
+def icon_text(f: Figure, x: float, y: float, s: float, c: colors.Color) -> None:
+    f.drawing.add(Rect(x - s * 0.6, y - s * 0.8, s * 1.2, s * 1.6, rx=s * 0.12,
+                       ry=s * 0.12, fillColor=mix(c, 0.25), strokeColor=c,
+                       strokeWidth=0.8))
+    for k, length in enumerate((0.8, 0.8, 0.55)):
+        row = y + s * 0.4 - k * s * 0.4
+        f.line([(x - s * 0.4, row), (x - s * 0.4 + s * length, row)], c, 0.9)
+
+
+def icon_image(f: Figure, x: float, y: float, s: float, c: colors.Color) -> None:
+    f.drawing.add(Rect(x - s * 0.8, y - s * 0.6, s * 1.6, s * 1.2, rx=s * 0.12,
+                       ry=s * 0.12, fillColor=mix(c, 0.25), strokeColor=c,
+                       strokeWidth=0.8))
+    f.drawing.add(Polygon(
+        [x - s * 0.65, y - s * 0.45, x - s * 0.15, y + s * 0.2, x + s * 0.15,
+         y - s * 0.1, x + s * 0.35, y + s * 0.1, x + s * 0.65, y - s * 0.45],
+        fillColor=c, strokeColor=None,
+    ))
+    f.dot(x + s * 0.4, y + s * 0.3, s * 0.13, c)
+
+
+def icon_sound(f: Figure, x: float, y: float, s: float, c: colors.Color) -> None:
+    for k, height in enumerate((0.3, 0.7, 1.0, 0.55, 0.85, 0.4, 0.2)):
+        bx = x - s * 0.75 + k * s * 0.25
+        f.line([(bx, y - s * 0.8 * height), (bx, y + s * 0.8 * height)], c, 1.3)
+
+
 ICONS: dict[str, Callable[[Figure, float, float, float, colors.Color], None]] = {
     "energie": icon_energy,
     "capteur": icon_sensor,
@@ -361,6 +390,9 @@ ICONS: dict[str, Callable[[Figure, float, float, float, colors.Color], None]] = 
     "lieu": icon_pin,
     "bouclier": icon_shield,
     "outil": icon_tool,
+    "texte": icon_text,
+    "image": icon_image,
+    "son": icon_sound,
 }
 
 LOOP = (
@@ -1293,6 +1325,44 @@ def fig_plan_livre() -> Drawing:
     return f.build()
 
 
+def fig_fusion_multimodale() -> Drawing:
+    f = Figure(300)
+    f.title("Capteurs, texte, image, son : une même clé spatiale", "Fusion multimodale")
+    sources = (
+        ("capteur", "CAPTEURS", "T°, PM, radar, dB", "filtrage", 226),
+        ("texte", "TEXTE TERRAIN", "carnets, signalements", "LLM", 178),
+        ("image", "IMAGE", "photos de suivi", "VLM", 130),
+        ("son", "SON", "niveaux, événements", "modèle audio", 82),
+    )
+    hx, hy = 300.0, 154.0
+    for icon, title, sub, extractor, y in sources:
+        f.icon(icon, 26, y, 8, AMBER if icon == "capteur" else SKY)
+        f.box(86, y, 92, 34, title, (sub,), size=7)
+        f.arrow(133, y, 141, y, SKY, 0.9, head=4)
+        f.box(178, y, 70, 24, extractor, size=7, accent=extractor != "filtrage")
+        f.curve((214, y), (240, y), (236, hy + (y - hy) * 0.25),
+                (252, hy + (y - hy) * 0.25), mix(AMBER, 0.85), 0.9)
+    f.hexnode(hx, hy, 50, accent=True)
+    f.text(hx, hy + 22, "MAILLE H3", 7.6, AMBER, True)
+    f.text(hx, hy + 8, "lieu · fenêtre · thème", 6.4, MIST)
+    for k, colour in enumerate((AMBER, SKY, SKY, SKY, WHITE)):
+        a = math.radians(90 + 72 * k)
+        f.dot(hx + 17 * math.cos(a), hy - 14 + 9 * math.sin(a), 2.2, colour)
+    f.pill(hx, hy - 66, "observé · inféré · à vérifier", AMBER, 6.2)
+    levels = (
+        ("PERCEVOIR", ("quoi, où, quand", "capteurs en continu"), 214),
+        ("COMPRENDRE", ("pourquoi", "texte, image, son"), 154),
+        ("PROJETER", ("et ensuite ?", "séries + événements"), 94),
+    )
+    for title, sub, y in levels:
+        f.arrow(hx + 46, hy + (y - hy) * 0.3, 368, y, SKY, 0.9, head=4)
+        f.box(420, y, 100, 42, title, sub, size=7.4, accent=title == "COMPRENDRE")
+    f.text(420, 252, "conscience spatiale", 6.6, AMBER, True)
+    f.note("Une sortie de modèle est une observation dérivée, jamais un ordre "
+           "— d'après Hall et Llinas (fusion), Endsley (conscience)")
+    return f.build()
+
+
 FIGURES: dict[str, Callable[[], Drawing]] = {
     "plan-livre": fig_plan_livre,
     "trois-cultures": fig_trois_cultures,
@@ -1330,6 +1400,7 @@ FIGURES: dict[str, Callable[[], Drawing]] = {
     "maintenance": fig_maintenance,
     "apprentissage": fig_apprentissage,
     "reseau": fig_reseau,
+    "fusion-multimodale": fig_fusion_multimodale,
 }
 
 
@@ -1343,41 +1414,130 @@ def figure(key: str, width: float = DEFAULT_WIDTH) -> Drawing:
     return drawing
 
 
-def cover_motif(width: float, height: float, focus: Point, seed: int = 42
+PAPER = colors.HexColor("#f3eee4")
+INK_DARK = colors.HexColor("#1d2b2f")
+SAGE = colors.HexColor("#2f6b5e")
+TERRA = colors.HexColor("#c2562d")
+
+
+def contour_segments(field: Callable[[float, float], float], width: float,
+                     height: float, level: float, step: float
+                     ) -> list[tuple[Point, Point]]:
+    """Marching squares: segments where ``field`` crosses ``level``."""
+    cols, rows = int(width / step) + 1, int(height / step) + 1
+    values = [[field(i * step, j * step) for j in range(rows + 1)]
+              for i in range(cols + 1)]
+
+    def cross(p: Point, q: Point, a: float, b: float) -> Point:
+        ratio = (level - a) / (b - a)
+        return p[0] + (q[0] - p[0]) * ratio, p[1] + (q[1] - p[1]) * ratio
+
+    segments = []
+    for i in range(cols):
+        for j in range(rows):
+            corners = [(i * step, j * step), ((i + 1) * step, j * step),
+                       ((i + 1) * step, (j + 1) * step), (i * step, (j + 1) * step)]
+            vals = [values[i][j], values[i + 1][j], values[i + 1][j + 1],
+                    values[i][j + 1]]
+            points = [
+                cross(corners[k], corners[(k + 1) % 4], vals[k], vals[(k + 1) % 4])
+                for k in range(4)
+                if (vals[k] >= level) != (vals[(k + 1) % 4] >= level)
+            ]
+            for a, b in zip(points[::2], points[1::2]):
+                segments.append((a, b))
+    return segments
+
+
+def cover_field(width: float, height: float, focus: Point, seed: int = 11
                 ) -> Drawing:
-    """Hexagonal grid and luminous nodes for the cover, in the RAG style."""
+    """Topographic field, sensor nodes and converging field witnesses.
+
+    Drawn on warm paper to set this book apart from the night-blue,
+    hexagonal identity of the RAG book: contour lines evoke the territory,
+    dashed rings the reach of sensors, and four glyphs (measure, text,
+    image, sound) converge on a single fused point.
+    """
     drawing = Drawing(width, height)
     rng = random.Random(seed)
-    radius = 19.0
-    col_step, row_step = 1.5 * radius, math.sqrt(3) * radius
-    for col in range(int(width / col_step) + 2):
-        for row in range(int(height / row_step) + 2):
-            cx = col * col_step
-            cy = row * row_step + (row_step / 2 if col % 2 else 0)
-            dist = math.hypot(cx - focus[0], cy - focus[1])
-            fade = min(1.0, max(0.0, (cy - height * 0.05) / (height * 0.35)))
-            if dist < 2.2 * radius:
-                fill = mix(AMBER, 0.55 * fade)
-            elif dist < 4.2 * radius:
-                fill = mix(AMBER, 0.16 * fade)
-            elif rng.random() < 0.08:
-                fill = mix(BLUE, 0.35 * fade)
-            else:
-                fill = None
-            drawing.add(Polygon(hexagon_points(cx, cy, radius * 0.94), fillColor=fill,
-                                strokeColor=mix(GRID, fade), strokeWidth=0.5))
-    dots = [(rng.uniform(6, width - 6), rng.uniform(height * 0.1, height - 6))
-            for _ in range(90)]
-    nearest = sorted(dots, key=lambda p: math.hypot(p[0] - focus[0], p[1] - focus[1]))
-    for x, y in nearest[:6]:
-        drawing.add(Line(focus[0], focus[1], x, y, strokeColor=AMBER, strokeWidth=0.7))
-    for index, (x, y) in enumerate(dots):
-        fade = min(1.0, max(0.0, (y - height * 0.05) / (height * 0.35)))
-        colour = mix(WHITE if index % 3 else SKY, fade)
-        drawing.add(Circle(x, y, 1.5 if index % 3 else 1.1, fillColor=colour,
+    peaks = [(focus[0], focus[1], 1.0, 120.0)] + [
+        (rng.uniform(0, width), rng.uniform(height * 0.2, height), rng.uniform(0.4, 0.9),
+         rng.uniform(70, 150))
+        for _ in range(6)
+    ]
+
+    def field(x: float, y: float) -> float:
+        return sum(a * math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * s * s))
+                   for px, py, a, s in peaks)
+
+    def fade(y: float) -> float:
+        return min(1.0, max(0.0, (y - height * 0.04) / (height * 0.3)))
+
+    for index, level in enumerate([0.08 + 0.075 * k for k in range(14)]):
+        tone = SAGE if index % 4 else TERRA
+        for (x1, y1), (x2, y2) in contour_segments(field, width, height, level, 9.0):
+            alpha = (0.42 if index % 4 else 0.5) * fade((y1 + y2) / 2)
+            if alpha > 0.02:
+                drawing.add(Line(x1, y1, x2, y2, strokeColor=mix(tone, alpha, PAPER),
+                                 strokeWidth=0.55 if index % 4 else 0.8))
+
+    streets = [((0, height * 0.62), (width, height * 0.78)),
+               ((width * 0.18, height), (width * 0.42, height * 0.12)),
+               ((width * 0.7, height), (width * 0.92, height * 0.18))]
+    for (x1, y1), (x2, y2) in streets:
+        drawing.add(Line(x1, y1, x2, y2, strokeColor=mix(INK_DARK, 0.12, PAPER),
+                         strokeWidth=5))
+
+    nodes = [(rng.uniform(30, width - 30), rng.uniform(height * 0.3, height - 30))
+             for _ in range(9)]
+    for x, y in nodes:
+        for radius in (14, 26):
+            drawing.add(Circle(x, y, radius, fillColor=None, strokeDashArray=(2, 2.5),
+                               strokeColor=mix(TERRA, 0.45 * fade(y), PAPER),
+                               strokeWidth=0.6))
+        drawing.add(Line(x, y, *focus, strokeColor=mix(INK_DARK, 0.3 * fade(y), PAPER),
+                         strokeWidth=0.5, strokeDashArray=(1, 2.5)))
+        drawing.add(Circle(x, y, 2.6, fillColor=mix(INK_DARK, fade(y), PAPER),
                            strokeColor=None))
-    drawing.add(Circle(*focus, 6.5, fillColor=None, strokeColor=AMBER, strokeWidth=1))
-    drawing.add(Circle(*focus, 3.4, fillColor=AMBER, strokeColor=None))
+
+    def frame(x: float, y: float) -> None:
+        drawing.add(Rect(x - 15, y - 15, 30, 30, rx=4, ry=4, fillColor=PAPER,
+                         strokeColor=INK_DARK, strokeWidth=0.9))
+
+    witnesses = [(focus[0] - 150, focus[1] + 95), (focus[0] + 120, focus[1] + 120),
+                 (focus[0] - 175, focus[1] - 35), (focus[0] + 150, focus[1] - 10)]
+    for x, y in witnesses:
+        drawing.add(Line(x, y, *focus, strokeColor=TERRA, strokeWidth=0.9))
+    (mx, my), (tx, ty), (ix, iy), (sx, sy) = witnesses
+    frame(mx, my)
+    for radius in (5, 9, 13):
+        points = [(mx - 6 + radius * math.cos(math.radians(a)),
+                   my + radius * math.sin(math.radians(a))) for a in range(-40, 41, 8)]
+        for (x1, y1), (x2, y2) in zip(points, points[1:]):
+            drawing.add(Line(x1, y1, x2, y2, strokeColor=INK_DARK, strokeWidth=0.9))
+    drawing.add(Circle(mx - 6, my, 1.8, fillColor=INK_DARK, strokeColor=None))
+    frame(tx, ty)
+    for k, length in enumerate((18, 18, 12, 15)):
+        drawing.add(Line(tx - 9, ty + 7.5 - k * 5, tx - 9 + length, ty + 7.5 - k * 5,
+                         strokeColor=INK_DARK, strokeWidth=1.1))
+    frame(ix, iy)
+    drawing.add(Polygon([ix - 11, iy - 9, ix - 3, iy + 3, ix + 2, iy - 2, ix + 6,
+                         iy + 2, ix + 11, iy - 9], fillColor=SAGE, strokeColor=None))
+    drawing.add(Circle(ix + 6, iy + 7, 2.4, fillColor=TERRA, strokeColor=None))
+    frame(sx, sy)
+    for k, h in enumerate((3, 7, 11, 6, 9, 4, 2)):
+        bx = sx - 10.5 + k * 3.5
+        drawing.add(Line(bx, sy - h, bx, sy + h, strokeColor=INK_DARK, strokeWidth=1.4))
+
+    for radius, alpha in ((34, 0.18), (22, 0.35)):
+        drawing.add(Circle(*focus, radius, fillColor=mix(TERRA, alpha, PAPER),
+                           strokeColor=None))
+    drawing.add(Circle(*focus, 46, fillColor=None, strokeColor=TERRA, strokeWidth=0.8))
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        drawing.add(Line(focus[0] + dx * 50, focus[1] + dy * 50,
+                         focus[0] + dx * 60, focus[1] + dy * 60,
+                         strokeColor=TERRA, strokeWidth=1.1))
+    drawing.add(Circle(*focus, 7, fillColor=TERRA, strokeColor=PAPER, strokeWidth=1.5))
     return drawing
 
 

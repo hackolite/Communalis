@@ -173,6 +173,37 @@ droits avant toute redistribution. Un lien vers un dépôt ou un modèle ne
 confirme ni son maintien, ni sa licence future, ni son adéquation au lieu.
 [À ACTUALISER — liens et identifiants réellement utilisés par le projet.]
 
+Observation dérivée d'un modèle
+
+Une sortie de LLM, de VLM ou de modèle audio entre dans la base comme
+une observation dérivée, rattachée à son matériau d'origine et fusionnable
+avec les mesures par sa clé commune (lieu, fenêtre, thème). Le format
+ci-dessous est indicatif ; adaptez les noms au dictionnaire du projet
+(tableau 11.1) ou à un standard comme SOSA / SSN ou OGC SensorThings.
+
+Figure D.1 — Exemple d'observation dérivée (format indicatif)
+
+  {
+    "id": "obs-2025-06-12-abri-03-txt-0041",
+    "statut": "inféré",
+    "lieu": {"site": "abri-03", "maille_h3": "[index de maille]"},
+    "periode": {"debut": "2025-06-12T14:00+02:00", "fin": "...T15:00+02:00"},
+    "theme": "ombrage",
+    "valeur": "toile déchirée côté sud",
+    "modalite": "texte",
+    "producteur": {"type": "modèle", "nom": "[LLM local]",
+                   "version": "[x.y]", "consigne": "extraction-v3"},
+    "confiance": 0.82,
+    "origine": "carnet-tournee/2025-06-12/7 (accès restreint)",
+    "corrobore_par": ["obs-...-temp-ecart", "obs-...-photo-0012"],
+    "droits": {"finalite": "entretien", "conservation": "12 mois"},
+    "valide_par": "[rôle, date] ou null"
+  }
+
+Les valeurs sont fictives. Le champ « valide_par » reste vide tant
+qu'une personne n'a pas relu l'observation ; une observation non validée
+peut éclairer la boucle froide, jamais déclencher une action.
+
 ANNEXE E — CHECK-LISTS
 
 Avant l'atelier
@@ -298,12 +329,26 @@ Carte de maillon : carte d'atelier portant une option pour un maillon et,
 au verso, ses questions de vérification.
 Chemin morphologique : solution obtenue en prenant une option par ligne de
 la matrice morphologique.
+Conscience situationnelle : perception des éléments d'un lieu,
+compréhension de leur sens et projection de leur évolution proche
+(Endsley) ; sa déclinaison spatiale est la conscience spatiale.
 Edge : calcul réalisé près du lieu de collecte ou d'utilisation.
 État sûr : comportement défini par une analyse des risques pour un procédé.
 Fiche de maillon : document d'une page qui suit un maillon du prototype
 au déploiement : responsable, spécification, grandeur, défaillance, test.
+Fusion de capteurs : combinaison de plusieurs mesures pour obtenir une
+estimation plus fiable, complète ou robuste qu'une mesure isolée ;
+précoce, intermédiaire ou tardive selon le moment de la combinaison.
+Fusion multimodale : fusion de témoins de nature différente (mesures,
+textes, images, sons) autour d'une clé commune de lieu, de temps et de
+thème.
+H3 : grille hexagonale hiérarchique de découpage du territoire, utile
+comme clé commune pour agréger et fusionner des observations.
 Hystérésis : écart entre la valeur de déclenchement et la valeur de retour
 à la normale, qui évite le battement d'un trigger.
+LLM : grand modèle de langage ; dans la méthode, il structure ou résume
+des textes de terrain et produit des observations dérivées, jamais des
+ordres à un équipement.
 LoRa : technologie radio longue portée bas débit ; ne décrit pas à elle
 seule toute une architecture réseau.
 Matrice morphologique : tableau des options par maillon, servant à
@@ -315,6 +360,9 @@ software, design) remplie en atelier.
 Modèle : tout traitement qui transforme des mesures en information :
 filtrage, détection, prévision, corrélation.
 MQTT : protocole de publication et d'abonnement à des messages.
+Observation dérivée : observation produite par un modèle à partir d'un
+matériau d'origine ; elle porte la version du modèle, la confiance, le
+statut « inféré » et le lien vers l'original.
 Passerelle : équipement de proximité qui reçoit les nœuds par radio,
 filtre, déclenche, stocke en tampon et synchronise vers la base froide.
 Persistance : durée minimale pendant laquelle une condition doit être
@@ -336,6 +384,8 @@ Traçabilité : possibilité de relier une donnée ou une décision à son
 origine et aux opérations qu'elle a subies.
 Trigger : règle écrite qui transforme une sortie de modèle en événement :
 condition, hystérésis, persistance, fenêtre, combinaison, destination.
+VLM : modèle vision-langage, capable de décrire une image ou de répondre
+à une question à son sujet ; ses sorties sont des propositions à valider.
 Workflow orienté nœuds : pipeline de traitement composé de nœuds typés et
 versionnés, lisible par un non-développeur.
 
@@ -407,6 +457,79 @@ Boîtes à outils IoT et design ouvertes
   par cartes (capteurs, déclencheurs, actions, contraintes). Filiation
   pour la mécanique d'atelier par cartes et pour la carte Contrainte.
   [À ACTUALISER — édition, auteurs et adresse de la version consultée.]
+
+Fusion de capteurs, multimodalité et conscience spatiale
+
+• David L. Hall et James Llinas, « An Introduction to Multisensor Data
+  Fusion », Proceedings of the IEEE, vol. 85, n° 1, janvier 1997,
+  p. 6-23. Texte fondateur de la fusion multicapteur : architectures,
+  niveaux de fusion et modèle du JDL. Fonde la distinction entre fusion
+  précoce, intermédiaire et tardive de la section 11.9.
+• Alan N. Steinberg, Christopher L. Bowman et Franklin E. White,
+  « Revisions to the JDL Data Fusion Model », Proceedings of SPIE,
+  vol. 3719, Sensor Fusion: Architectures, Algorithms, and Applications
+  III, 1999. Élargit le modèle JDL au-delà du militaire : évaluation de
+  situation et d'impact. Fonde le passage de la mesure à la situation.
+• Mica R. Endsley, « Toward a Theory of Situation Awareness in Dynamic
+  Systems », Human Factors, vol. 37, n° 1, 1995, p. 32-64. Les trois
+  niveaux de la conscience de la situation : percevoir, comprendre,
+  projeter. Fonde la lecture « quoi / pourquoi / ensuite » des modalités.
+• Michael F. Goodchild, « Citizens as Sensors: The World of Volunteered
+  Geography », GeoJournal, vol. 69, n° 4, 2007, p. 211-221. Les
+  personnes comme capteurs situés et l'information géographique
+  volontaire. Fonde le traitement des signalements et carnets comme
+  observations de terrain.
+• Jeff Burke et al., « Participatory Sensing », Workshop on World-Sensor-
+  Web (WSW'06), ACM SenSys, 2006. Collecte participative par des
+  personnes équipées de capteurs et de téléphones. Fonde les canaux de
+  remontée des témoins de terrain.
+• Tadas Baltrušaitis, Chaitanya Ahuja et Louis-Philippe Morency,
+  « Multimodal Machine Learning: A Survey and Taxonomy », IEEE
+  Transactions on Pattern Analysis and Machine Intelligence, vol. 41,
+  n° 2, 2019, p. 423-443 : https://arxiv.org/abs/1705.09406 —
+  Taxonomie de l'apprentissage multimodal : représentation, alignement,
+  fusion. Fonde la clé commune et l'alignement des modalités.
+• Juan Pablo Bello et al., « SONYC: A System for Monitoring, Analyzing,
+  and Mitigating Urban Noise Pollution », Communications of the ACM,
+  vol. 62, n° 2, 2019, p. 68-77. Capteurs acoustiques urbains, étiquetage
+  d'événements sonores et signalements citoyens croisés. Exemple réel de
+  fusion capteurs + son + texte en milieu urbain.
+• Gengchen Mai et al., « On the Opportunities and Challenges of
+  Foundation Models for Geospatial Artificial Intelligence », 2023 :
+  https://arxiv.org/abs/2304.06798 — Usages et limites des grands modèles
+  pour les données géospatiales. Fonde la prudence sur les LLM et VLM
+  appliqués au territoire.
+
+Modèles de langage, de vision et d'audio
+
+• Patrick Lewis et al., « Retrieval-Augmented Generation for
+  Knowledge-Intensive NLP Tasks », NeurIPS, 2020 :
+  https://arxiv.org/abs/2005.11401 — Fonde la recherche assistée de la
+  section 11.7.
+• Alec Radford et al., « Learning Transferable Visual Models From
+  Natural Language Supervision » (CLIP), ICML, 2021 :
+  https://arxiv.org/abs/2103.00020 — Alignement image-texte, base de
+  nombreux modèles vision-langage.
+• Haotian Liu, Chunyuan Li, Qingyang Wu et Yong Jae Lee, « Visual
+  Instruction Tuning » (LLaVA), NeurIPS, 2023 :
+  https://arxiv.org/abs/2304.08485 — Modèle vision-langage ouvert capable
+  de décrire une image et de répondre à une question visuelle.
+• Alec Radford et al., « Robust Speech Recognition via Large-Scale Weak
+  Supervision » (Whisper), 2022 : https://arxiv.org/abs/2212.04356 —
+  Transcription de la parole, utilisée pour les notes vocales de terrain.
+• Jort F. Gemmeke et al., « Audio Set: An Ontology and Human-Labeled
+  Dataset for Audio Events », ICASSP, 2017. Ontologie d'événements
+  sonores, référence pour l'étiquetage audio sur le nœud.
+
+Standards de données capteurs et de maillage
+
+• W3C et OGC, Semantic Sensor Network Ontology (SSN / SOSA), 2017 :
+  https://www.w3.org/TR/vocab-ssn/ — Vocabulaire commun pour décrire
+  capteurs, observations, procédures et résultats.
+• OGC, SensorThings API : https://www.ogc.org/standards/sensorthings/ —
+  Interface ouverte pour publier des observations situées et datées.
+• H3, système de maillage hexagonal hiérarchique : https://h3geo.org/ —
+  Clé spatiale commune pour agréger et fusionner des observations.
 
 Références complémentaires utilisées dans les parties C et E
 

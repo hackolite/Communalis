@@ -1078,6 +1078,17 @@ sur place ne remplace ni une base juridique valable ni les autres autorisations.
 compétente, durée de conservation et procédure de réclamation, vérifiées
 localement avec un conseil compétent.]
 
+Encadré — Le terrain est aussi un capteur
+Le carnet de l'agent d'entretien, le signalement d'une habitante, la
+photo prise lors d'une tournée ou la note vocale d'un exploitant sont des
+observations situées, au même titre qu'une sonde. Ils sont moins
+réguliers, mais ils disent ce qu'aucune sonde ne mesure : la cause d'une
+anomalie, l'usage réel d'un lieu, la gêne ressentie. Dès la fiche de
+cadrage, prévoyez donc le canal par lequel ces témoins seront recueillis,
+avec leur date, leur lieu et leur droit d'usage. Le chapitre 11 montre
+comment les fusionner avec les mesures, y compris à l'aide de modèles de
+langage, de vision ou d'audio.
+
 10.2 — De la grandeur au chiffre
 --------------------------------
 
@@ -1400,7 +1411,9 @@ ni une copie exhaustive du territoire ni un arbitre qui tranche seul entre
 les personnes. Pensez-y plutôt comme à la mémoire de la boucle terrain. Le
 chapitre couvre trois maillons qui se conçoivent ensemble : la
 transmission qui achemine la mesure, le modèle qui la transforme en
-information, et le trigger qui en fait un événement.
+information, et le trigger qui en fait un événement. Il montre enfin comment
+faire converger capteurs, textes, images et sons du terrain vers une même
+description située : la fusion multimodale.
 
 Matériel et compétences
 -----------------------
@@ -1451,6 +1464,7 @@ Tableau 11.1 — Dictionnaire minimal d'une observation
 | Temps de réception | Date d'entrée dans le système, distincte de l'observation |
 | Source | Instrument ou document, responsable, méthode et version |
 | Qualité | Contrôles, incertitude connue, drapeau et motif |
+| Modalité et producteur | Mesure, texte, image ou son ; personne, instrument ou modèle (nom, version, confiance) |
 | Droits | Finalité, accès, durée et conditions de partage |
 | Transformation | Lien vers les données d'origine et la méthode appliquée |
 
@@ -1789,8 +1803,156 @@ trop petit ou non représentatif ne permet pas de généraliser. Si l'accès aux
 images ne peut être justifié ou leur validation assurée, renoncez à
 déployer cette fonction : le projet n'en sera que plus digne de confiance.
 
-11.9 — Pas à pas : du flux à une réponse vérifiable
----------------------------------------------------
+11.9 — Fusion multimodale : capteurs, texte, image et son
+---------------------------------------------------------
+
+Revenons à la serre du début de ce chapitre. La sonde du fond se tait
+depuis minuit, celle de l'entrée indique un sol qui s'assèche. Le
+maraîcher, lui, a laissé un message vocal la veille : « j'ai débranché la
+pompe du fond pour réparer un raccord ». Une photo prise à 8 h montre des
+feuilles légèrement flétries près de l'entrée, pas au fond. Aucun de ces
+éléments, pris seul, ne raconte la matinée. Ensemble, ils dessinent une
+situation : un capteur muet pour une raison connue, un assèchement réel à
+l'entrée, une réparation en cours. C'est cela, la fusion multimodale :
+faire converger des témoins de nature différente vers une description
+située plus complète que chacun d'eux.
+
+La fusion de capteurs (sensor fusion) est une discipline ancienne de
+l'ingénierie : combiner plusieurs mesures pour obtenir une estimation plus
+fiable, plus complète ou plus robuste qu'une mesure isolée. Le modèle de
+référence du JDL (Joint Directors of Laboratories), décrit par Hall et
+Llinas puis révisé par Steinberg, Bowman et White, distingue plusieurs
+niveaux : raffiner un signal, identifier un objet, évaluer une situation,
+anticiper un impact. Ce qui change aujourd'hui, c'est la nature des
+témoins. À côté des grandeurs physiques, le terrain produit des textes
+(carnets, signalements, comptes rendus, formulaires), des images (photos
+de suivi, caméras à traitement local) et des sons (niveaux, événements
+acoustiques, notes vocales). Les grands modèles de langage (LLM), les
+modèles vision-langage (VLM) et les modèles audio savent désormais
+transformer ces matériaux en propositions structurées. La méthode les
+accueille, à une condition : chaque sortie de modèle devient une
+observation dérivée, avec sa source, sa version et sa confiance, jamais un
+fait établi.
+
+Illustration 11.5 — Fusionner des témoins de nature différente
+@fusion-multimodale
+
+Tableau 11.6 — Les modalités du terrain et ce qu'elles apportent
+
+| Modalité | Exemples de sources | Extraction possible | Apport à l'intelligence spatiale | Précaution |
+|---|---|---|---|---|
+| Grandeur physique | Température, humidité, PM2.5, niveau sonore, présence radar, contact de porte | Filtrage, détection, prévision (chapitre 11.5) | Quantifie, date et localise ; continu, comparable d'un site à l'autre | Mesure située : emplacement, étalonnage, horloge |
+| Texte de terrain | Carnet d'entretien, signalement d'habitant, compte rendu d'atelier, formulaire ODK, cahier de liaison | LLM : extraction de lieu, période, thème, sentiment, urgence ; classement ; résumé | Donne le pourquoi, le contexte et les événements que les capteurs ignorent (chantier, livraison, réparation) | Données personnelles, ambiguïté des lieux, hallucination d'un champ absent |
+| Image | Photo de suivi de végétation, de mobilier, de vitrine ; caméra à traitement local | VLM : description, réponse à une question visuelle ; détection, comptage non individuel | Montre l'état d'un objet ou d'un lieu ; vérifie l'installation d'un capteur | Visages, plaques, domiciles ; traitement sur place, conservation minimale |
+| Son | Niveau en dB(A), événements acoustiques (klaxon, chantier, écoulement, verre brisé), note vocale | Modèle audio : étiquetage d'événements ; transcription d'une note vocale | Caractérise une ambiance, signale un événement bref, libère les mains sur le terrain | Jamais d'enregistrement de conversation ; étiquettes calculées sur le nœud |
+| Référentiel spatial | Cadastre, OpenStreetMap, plan local, grille hexagonale H3 | Jointure spatiale, agrégation par maille | Donne la clé commune : où se rejoignent les témoins | Licence, date et précision du référentiel |
+
+Trois façons de fusionner
+
+On distingue habituellement trois niveaux de fusion, selon le moment où
+les témoins se rejoignent. Ils ne s'excluent pas : une même boucle les
+combine souvent.
+
+Tableau 11.7 — Trois niveaux de fusion
+
+| Niveau | Principe | Exemple terrain | Où le calculer |
+|---|---|---|---|
+| Précoce (données) | Combiner les signaux bruts de même nature avant toute interprétation | Moyenne pondérée de deux sondes de température ; compensation de l'humidité sur un capteur de particules | Sur le nœud, boucle chaude |
+| Intermédiaire (caractéristiques) | Rapprocher des descripteurs extraits de chaque modalité dans un même espace | Niveau sonore, étiquette « chantier » et comptage radar agrégés par maille et par quart d'heure | Sur la passerelle |
+| Tardive (décisions) | Chaque modalité produit sa proposition ; une règle explicite les confronte | Sonde d'eau + étiquette audio « écoulement » → alerte confirmée ; désaccord → « à vérifier » | Passerelle ou base froide, règle écrite dans le registre des triggers |
+
+Dans la boucle chaude, préférez la fusion précoce et la fusion tardive par
+règles explicites : elles sont lisibles, testables et frugales. La fusion
+intermédiaire et les grands modèles trouvent naturellement leur place
+dans la boucle froide, où l'on dispose du temps, du calcul et d'une
+personne pour relire. Un LLM ou un VLM, même petit et exécuté sur une
+passerelle, n'est jamais placé entre un trigger et un actionneur : il
+propose une observation, la chaîne de décision du chapitre 12 dispose.
+
+Du capteur à la conscience situationnelle
+
+Mica Endsley décrit la conscience de la situation (situation awareness)
+en trois niveaux : percevoir les éléments de l'environnement, comprendre
+leur signification, projeter leur évolution proche. Transposée à
+l'espace, cette grille éclaire ce que chaque modalité apporte à la
+conscience spatiale (spatial awareness) d'une équipe ou d'un quartier.
+
+• Percevoir : les capteurs physiques excellent ici. Ils voient en continu,
+  la nuit, sans fatigue, ce qu'aucun observateur ne peut suivre. Le
+  comptage radar d'une rue commerçante, la température d'un abri, le
+  niveau sonore d'un carrefour décrivent le « quoi » et le « quand ».
+• Comprendre : le texte de terrain et les images apportent le « pourquoi ».
+  Le signalement « livraisons en double file tous les matins » explique
+  le pic de bruit de 7 h ; la photo d'une toile déchirée explique l'écart
+  de température disparu. Sans ce contexte, une anomalie reste une
+  énigme ; avec lui, elle devient une question de service.
+• Projeter : la série longue des capteurs, croisée avec les événements
+  extraits des textes (marché, travaux, fermeture d'une boutique),
+  permet d'anticiper : la boucle froide sait que le jeudi de marché
+  sature l'aire de livraison et propose d'en déplacer un créneau.
+
+L'apport est réciproque. Les capteurs donnent au texte de terrain ce qui
+lui manque souvent : une date précise, une mesure, une comparaison. Une
+plainte « il fait étouffant sous l'abri » devient un fait discuté lorsque
+la sonde confirme l'écart, ou une question ouverte lorsqu'elle ne le
+confirme pas. Le texte de terrain, lui, sert de vérité de terrain :
+il permet d'étiqueter des épisodes, d'évaluer un détecteur, de repérer un
+capteur mal placé. Michael Goodchild parlait de « citoyens capteurs » :
+des personnes qui, par leurs contributions, deviennent des témoins
+situés. La méthode les traite avec le même dictionnaire que les
+instruments, et avec plus de respect encore.
+
+Règles de fusion de la méthode
+
+1. Une clé commune avant tout. Les témoins se rejoignent par un lieu (site,
+   maille H3, tronçon de rue), une fenêtre temporelle et un thème du
+   dictionnaire. Sans clé commune explicite, pas de fusion.
+
+2. Chaque sortie de modèle est une observation dérivée. Elle porte le lien
+   vers le matériau d'origine autorisé, le nom et la version du modèle, la
+   consigne utilisée, un indice de confiance et le statut « inféré » du
+   tableau 11.5. Elle ne remplace jamais l'original.
+
+3. Le texte est une donnée, pas une instruction. Un signalement ou un
+   compte rendu traité par un LLM peut contenir des consignes ou des
+   données personnelles ; on extrait des champs définis, on ne suit pas
+   d'ordres.
+
+4. Des témoins indépendants pour confirmer. Deux sorties du même capteur
+   ne se confirment pas ; une sonde et une photo, ou un niveau sonore et
+   un signalement, si. La règle de corroboration est écrite et testée.
+
+5. Le désaccord est une information. Lorsque les modalités divergent, la
+   fusion affiche « à vérifier » et montre les deux témoins ; elle ne
+   choisit pas silencieusement le plus fluide ou le plus récent.
+
+6. Minimiser par modalité. Son : niveaux et étiquettes calculés sur le
+   nœud, jamais de conversation enregistrée. Image : traitement local,
+   conservation de la description ou du comptage plutôt que de l'image.
+   Texte : pseudonymisation avant traitement, conservation limitée.
+
+7. Évaluer chaque extracteur sur le terrain. Un VLM qui décrit bien des
+   photos de catalogue peut se tromper sur un feuillage à contre-jour ; un
+   modèle audio entraîné sur une autre ville peut confondre un tramway et
+   un chantier. Un jeu local annoté, distinct du réglage, est indispensable.
+
+Encadré — Exemple : une rue commerçante qui se raconte
+Une rue commerçante d'un quartier en mutation. Trois nœuds comptent les
+passages par radar basse résolution et mesurent le niveau sonore ; un
+petit modèle audio, sur le nœud, n'émet que des étiquettes (« livraison »,
+« klaxon », « chantier »). Les commerçants envoient des signalements
+courts par formulaire ; un LLM, sur la passerelle de la collectivité, en
+extrait le lieu, la période et le thème, sans conserver les noms. Chaque
+mois, des photos de vitrines vacantes, prises depuis l'espace public sans
+personnes, sont décrites par un VLM puis vérifiées par un agent. En revue
+froide, la carte par maille montre une baisse de passages là où trois
+signalements évoquent un trottoir encombré par un chantier, confirmée
+par les étiquettes audio. La décision, humaine, est simple : un
+cheminement provisoire et un panneau « commerces ouverts ». Aucun
+modèle n'a décidé ; tous ont aidé à comprendre.
+
+11.10 — Pas à pas : du flux à une réponse vérifiable
+----------------------------------------------------
 
 Récapitulons le chemin parcouru en sept étapes, à suivre dans l'ordre, du
 premier inventaire des sources jusqu'à la relecture vivante des réponses.
@@ -1814,7 +1976,9 @@ premier inventaire des sources jusqu'à la relecture vivante des réponses.
 
 5. Construire une vue située. Choisir les données compatibles avec une
    question précise, afficher période, couverture et incertitude ; marquer
-   les données périmées, contradictoires ou insuffisantes.
+   les données périmées, contradictoires ou insuffisantes. Pour
+   plusieurs modalités, fixer la clé commune (lieu, fenêtre, thème) et la
+   règle de corroboration, et garder chaque observation dérivée à part.
 
 6. Tester la recherche et la réponse. Préparer des questions dont certaines
    n'ont pas de réponse dans les données, d'autres ont des lieux ambigus ou
@@ -1826,7 +1990,7 @@ premier inventaire des sources jusqu'à la relecture vivante des réponses.
    inutilement les requêtes personnelles ; réévaluer après changement de
    source, méthode, périmètre ou modèle.
 
-11.10 — Résultats mesurés et protocole d'évaluation
+11.11 — Résultats mesurés et protocole d'évaluation
 --------------------------------------------------
 
 [RÉSULTATS TERRAIN À INSÉRER]
@@ -1838,7 +2002,7 @@ la composition du jeu de questions, les droits simulés, les critères établis
 avant l'essai et les réponses examinées. Rapporter aussi les erreurs, les
 questions sans réponse et les désaccords entre évaluateurs.
 
-Tableau 11.6 — Évaluation à renseigner, sans seuil universel
+Tableau 11.8 — Évaluation à renseigner, sans seuil universel
 
 | Aspect | Indicateur possible | Précaution |
 |---|---|---|
@@ -1857,7 +2021,7 @@ questions choisies par les concepteurs ne démontrent pas la fiabilité en
 conditions réelles. Prévoyez un examen indépendant lorsque l'enjeu le
 justifie.
 
-11.11 — Limites et échecs
+11.12 — Limites et échecs
 -------------------------
 
 Même bien conçue, une chaîne peut se tromper ; l'important est qu'elle le
@@ -1889,6 +2053,9 @@ Check-list du chapitre 11
 □ Les droits sont appliqués avant recherche, génération et restitution.
 □ Les documents retrouvés sont traités comme données, pas comme instructions.
 □ Les observations, inférences, contradictions et inconnues sont distinguées.
+□ Chaque sortie de LLM, VLM ou modèle audio est une observation dérivée, versionnée et sourcée.
+□ Les modalités fusionnées partagent une clé commune : lieu, fenêtre temporelle, thème.
+□ Son et image sont réduits sur le nœud à des niveaux, étiquettes ou comptages.
 □ Les tests incluent abstentions, erreurs, accès et conditions locales.
 □ Une personne peut contester, corriger ou suspendre la publication.
 

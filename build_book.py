@@ -1005,33 +1005,43 @@ class BookDocTemplate(BaseDocTemplate):
 def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
     cover = doc.cover
     style = styles()
+    ink = figures.INK_DARK
     canvas.saveState()
-    canvas.setFillColor(TEAL)
+    canvas.setFillColor(figures.PAPER)
     canvas.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, stroke=0, fill=1)
-    motif = figures.cover_motif(PAGE_WIDTH, PAGE_HEIGHT * 0.5,
-                                (PAGE_WIDTH * 0.68, PAGE_HEIGHT * 0.25))
-    renderPDF.draw(motif, canvas, 0, PAGE_HEIGHT * 0.5)
-    canvas.setFillColor(ACCENT_SOFT)
+    art_bottom = PAGE_HEIGHT * 0.47
+    art = figures.cover_field(PAGE_WIDTH, PAGE_HEIGHT - art_bottom,
+                              (PAGE_WIDTH * 0.6, (PAGE_HEIGHT - art_bottom) * 0.5))
+    renderPDF.draw(art, canvas, 0, art_bottom)
+    canvas.setFillColor(figures.TERRA)
+    canvas.rect(0, PAGE_HEIGHT - 9 * mm, PAGE_WIDTH, 9 * mm, stroke=0, fill=1)
+    canvas.setFillColor(figures.PAPER)
+    canvas.setFont("Book-SansBold", 8.5)
+    canvas.drawString(24 * mm, PAGE_HEIGHT - 6 * mm, "SPATIAL INTELLIGENCE · SENSOR FUSION · EDGE AI")
+    canvas.setFillColor(figures.TERRA)
     canvas.setFont("Book-SansBold", 10)
-    canvas.drawString(24 * mm, PAGE_HEIGHT * 0.5 - 22 * mm, cover["label"])
-    y = PAGE_HEIGHT * 0.5 - 32 * mm
-    for key in ("title", "subtitle"):
-        paragraph = Paragraph(cover[key], style[key])
+    canvas.drawString(24 * mm, art_bottom - 10 * mm, cover["label"])
+    y = art_bottom - 17 * mm
+    title_style = ParagraphStyle("CoverTitle", parent=style["title"], textColor=ink)
+    subtitle_style = ParagraphStyle("CoverSubtitle", parent=style["subtitle"],
+                                    textColor=figures.SAGE)
+    for key, paragraph_style in (("title", title_style), ("subtitle", subtitle_style)):
+        paragraph = Paragraph(cover[key], paragraph_style)
         _, height = paragraph.wrap(PAGE_WIDTH - 48 * mm, PAGE_HEIGHT)
         paragraph.drawOn(canvas, 24 * mm, y - height)
         y -= height + 7 * mm
-    canvas.setFillColor(ACCENT_SOFT)
+    canvas.setFillColor(figures.TERRA)
     canvas.rect(24 * mm, y + 2 * mm, 18 * mm, 0.9 * mm, stroke=0, fill=1)
     note = Paragraph(cover["note"], ParagraphStyle(
         "CoverNote", parent=style["small"], fontSize=10, leading=14.5,
-        textColor=colors.HexColor("#B9C9D4"),
+        textColor=colors.HexColor("#4E5B5E"),
     ))
     _, height = note.wrap(PAGE_WIDTH - 48 * mm, PAGE_HEIGHT)
     note.drawOn(canvas, 24 * mm, y - 4 * mm - height)
-    canvas.setStrokeColor(colors.HexColor("#2F5A78"))
+    canvas.setStrokeColor(ink)
     canvas.setLineWidth(0.5)
     canvas.line(24 * mm, 26 * mm, PAGE_WIDTH - 24 * mm, 26 * mm)
-    canvas.setFillColor(colors.white)
+    canvas.setFillColor(ink)
     canvas.setFont("Book-SansBold", 10)
     canvas.drawString(24 * mm, 19 * mm, BOOK_AUTHOR)
     canvas.drawRightString(PAGE_WIDTH - 24 * mm, 19 * mm, cover["edition"])
@@ -1239,10 +1249,12 @@ def build(
         "place": BOOK_AUTHOR,
         "note": (
             "Chapitres de conception à consulter maillon par maillon et secteur "
-            "par secteur. Ils complètent la méthode d'atelier et ne remplacent "
+            "par secteur, fusion multimodale comprise. Ils complètent la méthode "
+            "d'atelier et ne remplacent "
             "pas les validations locales ou professionnelles."
             if technical else
             "Fondements, méthode d'atelier, briques de la boucle terrain, "
+            "fusion de capteurs et de témoins de terrain (texte, image, son), "
             "matrices sectorielles, déploiement et annexes. Les résultats de "
             "terrain restent à valider par les personnes concernées."
         ),

@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from reportlab.graphics.shapes import Drawing
 from reportlab.platypus import Paragraph, Preformatted, Table
 
 from build_book import (
@@ -120,6 +121,18 @@ class BookLayoutTests(unittest.TestCase):
         form = next(item for item in story if isinstance(item, Table))
         self.assertEqual(len(form._cellvalues), 2)
         self.assertEqual(form._cellvalues[0][0].getPlainText(), "Version du service")
+
+    def test_illustration_caption_embeds_vector_drawing(self):
+        story = self.parse("Illustration 2.1 — La boucle terrain\n@boucle-terrain\n\nSuite.\n")
+        drawings = [item for item in story if isinstance(item, Drawing)]
+        self.assertEqual(len(drawings), 1)
+        self.assertAlmostEqual(drawings[0].width, 480)
+        index = story.index(drawings[0])
+        self.assertIn("Illustration 2.1", story[index + 1].text)
+
+    def test_illustration_with_unknown_key_fails_clearly(self):
+        with self.assertRaisesRegex(ValueError, "Illustration sans clé valide"):
+            self.parse("Illustration 1.1 — Inconnue\n@nexiste-pas\n")
 
     def test_caption_keeps_unindented_diagram(self):
         story = self.parse("Schéma 7.1 — Chemin\n\nQuestion\n   |\n   v\nRéponse\n")

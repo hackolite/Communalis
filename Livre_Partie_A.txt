@@ -5,12 +5,17 @@ PARTIE A — FONDEMENTS : PENSER L'ESPACE
 
 Un pont entre l'usage, la physique et l'exécution
 
-Cette partie pose le cadre que le reste du livre applique. Elle répond à
-quatre questions : d'où vient la méthode et à quoi s'oppose-t-elle ;
-quelle chaîne physique et logique elle décrit ; pourquoi une donnée a
-deux temporalités ; comment des métiers différents peuvent travailler
-sur la même grille. Les chapitres suivants ne demandent aucune compétence
-préalable en électronique, en logiciel ou en design : ils construisent le
+Imaginez une table de montage. D'un côté, les récits d'un lieu : une rue
+commerçante, un square, un quai de livraison. De l'autre, des composants, des
+lignes de code, des croquis. Au milieu, une grille qui permet d'assembler le
+tout. Cette partie construit cette table, et pose le cadre que le reste du
+livre applique.
+
+Elle répond à quatre questions : d'où vient la méthode et à quoi
+s'oppose-t-elle ; quelle chaîne physique et logique elle décrit ; pourquoi une
+donnée a deux temporalités ; comment des métiers différents peuvent travailler
+sur la même grille. Nul besoin de compétence préalable en électronique, en
+logiciel ou en design : les chapitres suivants construisent, pas à pas, le
 vocabulaire commun dont les ateliers de la partie B ont besoin.
 
   Situation vécue ──► Boucle terrain ──► Deux temporalités ──► Matrice des métiers
@@ -22,42 +27,48 @@ vocabulaire commun dont les ateliers de la partie B ont besoin.
 
 CHAPITRE 1 — LE POSITIONNEMENT MÉTHODOLOGIQUE
 
+Une rue commerçante, un mardi de juin. La designer voit des passants qui
+pressent le pas sous le soleil ; l'ingénieur voit une façade plein sud et un
+mât d'éclairage qui pourrait alimenter un nœud ; le développeur imagine
+déjà un flux de mesures. Tous trois ont raison, et aucun n'a l'image complète. Ce
+chapitre montre comment réunir ces regards.
+
 OBJECTIF
 
-Situer la méthode Spatial Intelligence entre trois traditions qui
-abordent les mêmes objets avec des vocabulaires différents, et montrer ce
-que chacune apporte et ce qu'elle laisse de côté. À la fin du chapitre, une
-équipe doit pouvoir dire de quel côté penche son propre projet, et quelle
-discipline manquante il faut inviter à la table.
+Situer la méthode Spatial Intelligence entre trois traditions qui abordent les
+mêmes objets avec des vocabulaires différents, et montrer ce que chacune
+apporte et ce qu'elle laisse de côté. À la fin du chapitre, vous saurez dire
+de quel côté penche votre propre projet, et quelle discipline manquante
+inviter à la table.
 
 1.1 — Trois traditions et leurs angles morts
 
-Le Design Thinking, tel que l'a popularisé IDEO, part de l'empathie avec
-les personnes, définit un problème depuis leur point de vue, génère des
-idées en quantité, prototype à bas coût et teste tôt. Ses forces sont
-l'ancrage humain et l'itération rapide. Ses limites apparaissent dès
-qu'un prototype doit tenir dehors : les contraintes d'énergie, de
-transmission et de sécurité ne sont ni des idées ni des usages, ce sont des
-lois physiques et des obligations. Un atelier de Design Thinking produit
-volontiers des concepts brillants et des maquettes en carton qui ne
-survivent pas au premier bilan énergétique.
+Le Design Thinking, tel que l'a popularisé IDEO, part de l'empathie avec les
+personnes, définit un problème depuis leur point de vue, génère des idées en
+quantité, prototype à bas coût et teste tôt. Ses forces sont l'ancrage humain
+et l'itération rapide. Ses limites apparaissent dès qu'un prototype doit tenir
+dehors : les contraintes d'énergie, de transmission et de sécurité ne sont ni
+des idées ni des usages, ce sont des lois physiques et des obligations. Un
+atelier de Design Thinking produit volontiers des concepts brillants et des
+maquettes en carton qui ne survivent ni au premier bilan énergétique, ni à la
+première averse sur le parvis.
 
-L'ingénierie système raisonne en exigences, en interfaces, en flux et en
-modes de défaillance. Elle sait décomposer un système complexe en
-sous-systèmes vérifiables et garantir qu'un ensemble se comporte comme
-prévu. Sa limite est symétrique : elle part souvent d'un besoin déjà
-formulé, par un commanditaire, et le traite comme une donnée d'entrée.
-Lorsque ce besoin est mal posé, l'ingénierie produit un système parfait
-pour un problème qui n'existe pas, ou qui n'est pas celui des personnes
-concernées.
+L'ingénierie système raisonne en exigences, en interfaces, en flux et en modes
+de défaillance. Elle sait décomposer un système complexe en sous-systèmes
+vérifiables et garantir qu'un ensemble se comporte comme prévu. Sa limite est
+symétrique : elle part souvent d'un besoin déjà formulé par un commanditaire,
+et le traite comme une donnée d'entrée. Lorsque ce besoin est mal posé, elle
+produit un système parfait pour un problème qui n'existe pas, ou qui n'est pas
+celui des personnes concernées.
 
 Le prototypage rapide et l'ingénierie frugale, nourris par les cartes
-ouvertes, les fablabs et la culture du « faire avec ce que l'on a »,
-apportent la vitesse et la sobriété. Un objet existe en quelques jours,
-avec des composants disponibles, sans infrastructure lourde. Mais sans
-cadre, cette culture multiplie les démonstrateurs : des objets qui
-fonctionnent sur une table de salon, filmés une fois, puis oubliés faute
-de maintenance, d'intégration et de responsable.
+ouvertes, les ateliers de fabrication partagés et la culture du « faire avec
+ce que l'on a », apportent la vitesse, la sobriété et une énergie
+communicative. Un objet existe en quelques jours, avec des composants
+disponibles, sans infrastructure lourde. Mais sans cadre, cette culture
+multiplie les démonstrateurs : des objets qui fonctionnent sur une table de
+salon, filmés une fois, puis oubliés faute de maintenance, d'intégration et de
+responsable.
 
 Tableau 1.1 — Ce que chaque tradition apporte et ce qu'elle oublie
 
@@ -68,26 +79,32 @@ Prototypage frugal | Avec quoi, et dès quand ? | Vitesse, sobriété, composant
 
 1.2 — Le pont : une méthode en trois mouvements
 
-La méthode Spatial Intelligence n'est pas une quatrième tradition ; c'est
-un enchaînement explicite des trois précédentes, dans un ordre et avec des
-points de passage définis.
+La méthode Spatial Intelligence n'est pas une quatrième tradition ; c'est un
+enchaînement explicite des trois précédentes, dans un ordre et avec des points
+de passage définis. Pensez à une course de relais : chaque tradition court la
+portion où elle excelle, puis passe le témoin au bon moment.
+
+Illustration 1.1 — Trois cultures qui se tendent la main
+@trois-cultures
+
 
 Le premier mouvement est l'ancrage. On part d'une situation vécue dans un
-lieu : une attente sous le soleil, une odeur, un bruit, une chambre froide
-qui dérive, une salle qui s'étouffe. On l'observe avec les méthodes du
-Design Thinking et on la formule comme une question de service, pas comme
-une solution technique.
+lieu : une attente sous le soleil, une odeur, un bruit, une chambre froide qui
+dérive, une salle qui s'étouffe, une allée de magasin où les clients font
+demi-tour. On l'observe avec les méthodes du Design Thinking et on la formule
+comme une question de service, pas comme une solution technique.
 
 Le deuxième mouvement est la chaîne. On traduit la situation en boucle
-terrain : quelle énergie, quel capteur, quelle transmission, quel modèle,
-quel déclencheur, quelle action. Ici l'ingénierie système impose ses
-contraintes et ses vérifications. Rien n'est acquis tant qu'un maillon n'a
-pas de responsable, de bilan et de mode de panne.
+terrain : quelle énergie, quel capteur, quelle transmission, quel modèle, quel
+déclencheur, quelle action. Ici l'ingénierie système impose ses contraintes et
+ses vérifications, et c'est une bonne nouvelle : rien n'est acquis tant qu'un
+maillon n'a pas de responsable, de bilan et de mode de panne.
 
 Le troisième mouvement est l'exécution frugale. On prototype la chaîne
 complète, même grossièrement, avec des composants disponibles et sans
 dépendance à une plateforme distante. On déploie un premier nœud, on mesure
-son effet, et on décide : poursuivre, corriger ou arrêter.
+son effet, et on décide : poursuivre, corriger ou arrêter. C'est souvent le
+moment le plus gratifiant, celui où le lieu commence à répondre.
 
 Schéma 1.1 — Les trois mouvements et leurs points de passage
 
@@ -103,19 +120,21 @@ Schéma 1.1 — Les trois mouvements et leurs points de passage
   est-il situé et         a un responsable, un       corriger ou arrêter,
   partagé ?               bilan, un mode de panne ?  avec preuve
 
-Les portes ne sont pas des formalités : une équipe qui ne peut pas répondre
-à la question de la porte revient au mouvement précédent. Un atelier bien
-mené franchit souvent les deux premières portes en une journée ; la
-troisième demande des semaines et un terrain.
+Les portes ne sont pas des formalités. Une équipe qui ne peut pas répondre à
+la question de la porte revient au mouvement précédent, sans honte : c'est là
+que se gagne le temps. Un atelier bien mené franchit souvent les deux
+premières portes en une journée ; la troisième demande des semaines et un
+terrain.
 
 1.3 — Pourquoi « spatial » et pourquoi « situé »
 
 Un système d'information classique traite des enregistrements ; un système
-situé traite des lieux. La différence n'est pas cosmétique. Une
-température n'a de sens qu'avec une position, une hauteur, une exposition
-et une heure. Une alerte n'a de sens que si quelqu'un, quelque part, peut
-agir. Une décision d'aménagement n'a de sens qu'à l'échelle d'un îlot, d'une
-rue ou d'un bassin versant.
+situé traite des lieux. La différence n'est pas cosmétique. Une température
+n'a de sens qu'avec une position, une hauteur, une exposition et une heure.
+Une alerte n'a de sens que si quelqu'un, quelque part, peut agir. Une décision
+d'aménagement n'a de sens qu'à l'échelle d'un îlot, d'une rue ou d'un bassin
+versant. C'est ce qui rend le terrain si passionnant : chaque coin de rue est
+un cas particulier.
 
 « Spatial Intelligence » désigne donc la capacité d'un dispositif, et de
 l'organisation qui le porte, à raisonner avec l'espace : où mesurer, où
@@ -128,20 +147,21 @@ et un environnement extérieur.
 Encadré — Ce que la méthode refuse
 
 Elle refuse le démonstrateur sans responsable, le tableau de bord sans
-décision, la plateforme sans mode dégradé, le capteur sans question, le
-modèle sans borne, l'actionneur sans analyse de risques et l'atelier sans
-suite. Chaque refus correspond à un échec observé ; chaque chapitre
-suivant propose la règle qui l'évite.
+décision, la plateforme sans mode dégradé, le capteur sans question, le modèle
+sans borne, l'actionneur sans analyse de risques et l'atelier sans suite.
+Chaque refus correspond à un échec observé ; chaque chapitre suivant propose
+la règle qui l'évite. Derrière chaque refus se cache une promesse : celle d'un
+dispositif qui sert vraiment.
 
 1.4 — Quatre lecteurs, une même grille
 
 La méthode est conçue pour être utilisée simultanément par un décideur, un
 designer, un électronicien et un développeur. Chacun lit la boucle terrain
-avec ses propres mots, mais remplit la même grille. Le décideur y voit des
-coûts, des responsabilités et des effets. Le designer y voit des usages,
-des objets et une signalétique. L'électronicien y voit des bilans, des
-interfaces et des protections. Le développeur y voit des flux, des nœuds
-de traitement et des API.
+avec ses propres mots, mais tous remplissent la même grille, et c'est là que
+les choses se débloquent. Le décideur y voit des coûts, des responsabilités et
+des effets. Le designer y voit des usages, des objets et une signalétique.
+L'électronicien y voit des bilans, des interfaces et des protections. Le
+développeur y voit des flux, des nœuds de traitement et des API.
 
 Tableau 1.2 — Un même maillon, quatre lectures
 
@@ -153,32 +173,59 @@ Modèle | Ce qu'on lui confie, ce qu'on lui interdit | Explication à l'usager |
 Trigger | Qui est prévenu, à quel seuil | Forme de l'alerte, compréhension | Hystérésis, temporisation matérielle | Seuils, fenêtres, combinaisons, journal
 Action | Responsabilité, réversibilité | Voyant, notification, objet, geste | Actionneur, sécurité, état sûr | Commande bornée, accusé, traçabilité
 
-Le chapitre 4 développe cette matrice pour les trois métiers techniques.
-Le chapitre 5 explique comment la remplir en atelier avec les décideurs et
-les usagers présents.
+Le chapitre 4 développe cette matrice pour les trois métiers techniques. Le
+chapitre 5 explique comment la remplir en atelier avec les décideurs et les
+usagers présents.
+
+Encadré — Sur le terrain
+Scénario type, imaginé pour illustrer. Une commune souhaite rendre sa place de
+marché plus agréable l'été. Le décideur parle de budget et d'image ; la
+designer remarque que les clients désertent le côté sud dès la fin de
+matinée ; l'électronicien repère un coffret d'éclairage public utilisable ; la
+développeuse demande qui recevra l'information, et à quel moment. Posés sur la
+même grille, ces quatre regards cessent de se concurrencer. Ensemble, ils
+dessinent une première boucle : des capteurs de température sous les auvents,
+un relevé partagé avec les placiers, et une décision d'ombrage discutée en fin
+de saison.
 
 LIMITES DU POSITIONNEMENT
 
 La méthode ne garantit pas la réussite d'un projet ; elle rend ses échecs
-visibles plus tôt. Elle n'est pas adaptée aux systèmes critiques régis par
-des normes de sûreté spécifiques, qui exigent des processus certifiés dont
-ce livre ne traite pas. Elle suppose qu'une équipe accepte de travailler
-avec des métiers dont elle ne partage pas le langage ; lorsque cette
-condition n'est pas réunie, aucune grille ne la remplace.
+visibles plus tôt, ce qui est déjà un précieux cadeau. Elle n'est pas adaptée
+aux systèmes critiques régis par des normes de sûreté spécifiques, qui exigent
+des processus certifiés dont ce livre ne traite pas. Elle suppose qu'une
+équipe accepte de travailler avec des métiers dont elle ne partage pas le
+langage ; lorsque cette condition n'est pas réunie, aucune grille ne la
+remplace.
+
+Vous savez maintenant situer votre projet entre les trois traditions et
+repérer la discipline qui manque autour de la table. Reste à apprendre la
+langue commune : la boucle terrain, que le chapitre suivant déroule maillon
+par maillon.
 
 
 CHAPITRE 2 — LA BOUCLE TERRAIN : ÉNERGIE, CAPTEUR, TRANSMISSION, MODÈLE, TRIGGER, ACTION
 
+Un quai de livraison, cinq heures du matin. Une palette de produits frais
+attend le transpalette. Au-dessus, un boîtier gris guère plus grand qu'un jeu
+de cartes mesure la température et l'envoie à la passerelle du bâtiment, qui
+filtre, compare, puis allume un voyant vert au bout du quai : la marchandise
+peut entrer. Six gestes invisibles viennent de s'enchaîner. Ce chapitre les
+rend visibles.
+
 OBJECTIF
 
-Décrire la chaîne physique et logique complète d'un système intelligent
-situé, maillon par maillon, avec pour chacun les questions à poser, les
-grandeurs à mesurer et les erreurs fréquentes. Cette chaîne est la colonne
-vertébrale des ateliers, des fiches de maillon et des matrices
-sectorielles. Elle doit pouvoir être dessinée au tableau par n'importe quel
-membre de l'équipe.
+Décrire la chaîne physique et logique complète d'un système intelligent situé,
+maillon par maillon, avec pour chacun les questions à poser, les grandeurs à
+mesurer et les erreurs fréquentes. Cette chaîne est la colonne vertébrale des
+ateliers, des fiches de maillon et des matrices sectorielles. Visez ceci : que
+n'importe quel membre de l'équipe puisse la dessiner au tableau, de mémoire.
 
 2.1 — Lire la chaîne de gauche à droite, puis la refermer
+
+Illustration 2.1 — La boucle terrain, de l'énergie à l'action
+@boucle-terrain
+
 
 Schéma 2.1 — La boucle terrain
 
@@ -192,21 +239,23 @@ Schéma 2.1 — La boucle terrain
         ▲                                                                        │
         └───────────────────── effet mesuré sur le lieu ◄────────────────────────┘
 
-La lecture de gauche à droite suit le trajet de la donnée. La flèche de
-retour rappelle que l'action modifie le lieu, donc les mesures suivantes.
-Un système qui ignore cette flèche ne peut pas savoir s'il a servi à
-quelque chose.
+La lecture de gauche à droite suit le trajet de la donnée. La flèche de retour
+rappelle que l'action modifie le lieu, donc les mesures suivantes. Un système
+qui ignore cette flèche ne peut pas savoir s'il a servi à quelque chose : il
+parle, mais n'écoute pas.
 
-Une règle d'atelier en découle : on ne discute jamais d'un maillon isolé.
-Proposer un capteur oblige à dire qui l'alimente, comment la mesure
-voyage, qui l'interprète, ce qui la déclenche et ce qui change ensuite.
+Une règle d'atelier en découle, simple et redoutablement efficace : on ne
+discute jamais d'un maillon isolé. Proposer un capteur oblige à dire qui
+l'alimente, comment la mesure voyage, qui l'interprète, ce qui la déclenche et
+ce qui change ensuite.
 
 2.2 — Énergie : autonomie, solaire, stockage, sobriété
 
-L'énergie est le premier maillon parce qu'elle borne tous les autres. Un
-capteur qui échantillonne chaque seconde, une radio qui émet en continu et
-un modèle qui tourne en permanence imposent une batterie et un panneau que
-le lieu ne peut parfois ni accueillir ni financer.
+L'énergie est le premier maillon parce qu'elle borne tous les autres ; c'est,
+en quelque sorte, le souffle du système. Un capteur qui échantillonne chaque
+seconde, une radio qui émet en continu et un modèle qui tourne en permanence
+imposent une batterie et un panneau que le lieu ne peut parfois ni accueillir
+ni financer.
 
 Les questions à poser sont simples : quelle source est disponible sur le
 lieu (réseau, solaire, batterie remplaçable, récupération) ; quelle
@@ -214,12 +263,13 @@ autonomie est attendue sans cette source ; quel stockage est acceptable en
 volume, en poids, en sécurité et en coût ; quelle sobriété permet de
 réduire tout le reste.
 
-La sobriété est le levier le plus puissant et le moins coûteux. Mesurer
-toutes les dix minutes au lieu de chaque seconde divise la consommation
-du capteur et de la radio par plusieurs centaines ; traiter localement et
-ne transmettre que les événements réduit encore ; endormir la carte entre
-deux cycles fait le reste. Le chapitre 8 détaille le bilan énergétique ;
-ici, il suffit de retenir que chaque choix en aval se paie en amont.
+La sobriété est le levier le plus puissant et le moins coûteux, ce qui est une
+excellente nouvelle pour les projets frugaux. Mesurer toutes les dix minutes
+au lieu de chaque seconde divise la consommation du capteur et de la radio par
+plusieurs centaines ; traiter localement et ne transmettre que les événements
+réduit encore ; endormir la carte entre deux cycles fait le reste. Le
+chapitre 8 détaille le bilan énergétique ; retenez ici que chaque choix en
+aval se paie en amont.
 
 Tableau 2.1 — Questions d'énergie à l'atelier
 
@@ -231,13 +281,13 @@ Quel mode dégradé ? | Fonctions maintenues, fonctions suspendues, arrêt sûr 
 
 2.3 — Capteur : mesure physique, environnementale, audio, visuelle
 
-Le capteur transforme une grandeur du monde en nombre. Quatre familles
-couvrent la plupart des cas : les mesures physiques (température,
-humidité, pression, courant, vibration, niveau), les mesures
-environnementales (particules, gaz, luminosité, bruit en niveau, humidité
-du sol), les mesures audio (détection d'événements sonores, pas
-enregistrement de paroles) et les mesures visuelles (comptage, présence,
-état d'une surface, sans identification des personnes).
+Le capteur est le témoin du système : il transforme une grandeur du monde en
+nombre. Quatre familles couvrent la plupart des cas : les mesures physiques
+(température, humidité, pression, courant, vibration, niveau), les mesures
+environnementales (particules, gaz, luminosité, bruit en niveau, humidité du
+sol), les mesures audio (détection d'événements sonores, pas enregistrement de
+paroles) et les mesures visuelles (comptage, présence, état d'une surface,
+sans identification des personnes).
 
 Un capteur ne dit jamais « la qualité de l'air est mauvaise ». Il dit « ce
 composant, à cet endroit, à cette hauteur, à cette heure, a renvoyé cette
@@ -247,15 +297,17 @@ n'est pas une question de dignité mais de domaine d'emploi : le second
 excelle pour détecter des tendances, des contrastes et des événements, le
 premier pour établir une valeur opposable.
 
-Les questions d'atelier : quelle grandeur répond réellement à la question
-posée ; où placer le capteur pour qu'il mesure ce que l'on croit ; comment
-il dérive et comment on le vérifie ; quelles personnes il observe, même
-indirectement, et avec quel droit.
+En atelier, quatre questions font le tri : quelle grandeur répond réellement à
+la question posée ; où placer le capteur pour qu'il mesure ce que l'on croit
+(une sonde collée à une vitrine ensoleillée mesure la vitrine, pas l'air du
+rayon) ; comment il dérive et comment on le vérifie ; quelles personnes il
+observe, même indirectement, et avec quel droit.
 
 2.4 — Transmission : bus local, radio, réseau, push
 
-La donnée doit voyager du capteur vers le lieu où elle sera traitée, puis
-vers celui où elle déclenchera quelque chose. Quatre étages se combinent :
+La donnée doit voyager, un peu comme un message passé de main en main : du
+capteur vers le lieu où elle sera traitée, puis vers celui où elle déclenchera
+quelque chose. Quatre étages se combinent :
 le bus local relie les capteurs à la carte sur quelques centimètres ou
 mètres (I2C, SPI, UART, RS-485, 1-Wire) ; la radio relie le nœud à une
 passerelle sur quelques dizaines de mètres à quelques kilomètres (Bluetooth
@@ -265,11 +317,11 @@ relie la passerelle à un serveur local ou distant ; le push porte un
 appel d'API, webhook).
 
 Chaque étage a sa portée, sa consommation, son débit, sa latence et sa
-dépendance à un opérateur. La méthode privilégie le traitement au plus
-près : ce qui peut être décidé sur le nœud n'a pas besoin de voyager ; ce
-qui peut être décidé sur la passerelle n'a pas besoin du cloud. Le réseau
-distant devient alors une option de confort, pas une condition de
-fonctionnement.
+dépendance à un opérateur. La méthode privilégie le traitement au plus près :
+ce qui peut être décidé sur le nœud n'a pas besoin de voyager ; ce qui peut
+être décidé sur la passerelle n'a pas besoin du cloud. Le réseau distant
+devient alors une option de confort, pas une condition de fonctionnement. Le
+voyant de l'abri bus continue de veiller, même quand la connexion flanche.
 
 Tableau 2.2 — Choisir un étage de transmission
 
@@ -287,9 +339,9 @@ transforme des mesures en information. Quatre niveaux suffisent à
 structurer les choix d'atelier.
 
 Le filtrage nettoie : moyenne glissante, médiane, rejet des valeurs
-aberrantes, compensation d'un capteur par un autre. C'est le modèle le
-plus utile et le plus négligé ; la moitié des « détections » d'un système
-mal conçu sont du bruit non filtré.
+aberrantes, compensation d'un capteur par un autre. C'est le modèle le plus
+utile et le plus négligé, l'humble héros de la chaîne ; la moitié des
+« détections » d'un système mal conçu sont du bruit non filtré.
 
 La détection reconnaît un état : seuil adaptatif, classification d'un
 son, présence dans une image, écart à un profil journalier. Elle peut être
@@ -300,10 +352,11 @@ La prévision anticipe : tendance d'humidité du sol, saturation de l'air
 dans une heure, pic thermique de l'après-midi. Elle permet d'agir avant
 plutôt qu'après, au prix d'une incertitude qu'il faut afficher.
 
-La corrélation d'anomalies croise des sources : une hausse de température
-avec une baisse de débit, un bruit avec une vibration, une dérive sur
-plusieurs nœuds voisins. Elle distingue un capteur défaillant d'un
-phénomène réel, ce qu'aucun capteur isolé ne peut faire.
+La corrélation d'anomalies croise des sources : une hausse de température avec
+une baisse de débit, un bruit avec une vibration, une dérive sur plusieurs
+nœuds voisins. Elle distingue un capteur défaillant d'un phénomène réel, ce
+qu'aucun capteur isolé ne peut faire. C'est le regard d'ensemble, celui du
+voisinage.
 
 Encadré — Un modèle ne commande jamais directement
 
@@ -315,13 +368,14 @@ Cette séparation est développée au chapitre 12.
 
 2.6 — Trigger : seuils, événements, fenêtres temporelles
 
-Le trigger est le maillon que les équipes oublient de concevoir, parce
-qu'il paraît trivial. Il ne l'est pas. Un seuil fixe déclenche en rafale
-autour de sa valeur ; il faut une hystérésis. Un événement isolé peut être
-un artefact ; il faut une persistance ou une confirmation. Une alerte à
-trois heures du matin ne sert à rien si personne ne peut agir ; il faut
-des fenêtres temporelles. Deux conditions peuvent être nécessaires
-ensemble ; il faut des combinaisons.
+Le trigger est le maillon que les équipes oublient de concevoir, parce qu'il
+paraît trivial. Il ne l'est pas : c'est lui qui transforme une information en
+événement, et il mérite toute votre attention. Un seuil fixe déclenche en
+rafale autour de sa valeur : une hystérésis l'apaise. Un événement isolé peut
+être un artefact : une persistance ou une confirmation le filtre. Une alerte à
+trois heures du matin ne sert à rien si personne ne peut agir : des fenêtres
+temporelles la placent au bon moment. Et lorsque deux conditions doivent être
+réunies, des combinaisons les croisent.
 
 Le trigger est aussi le lieu où la gouvernance devient du code : qui a
 fixé le seuil, selon quelle référence, avec quelle date de révision. Un
@@ -338,14 +392,21 @@ Combinaison | Croiser des conditions | et température > 30 °C
 Destination | Qui ou quoi est déclenché | voyant de l'abri, message à l'agent
 Propriétaire | Qui révise le seuil | [à désigner], révision [date]
 
+Encadré — Le déclic
+Le jour où une équipe écrit son premier trigger complet, ligne par ligne, avec
+condition, hystérésis, persistance, fenêtre, combinaison, destination et
+propriétaire, quelque chose change. Le voyant de l'abri bus n'est plus un
+gadget qui clignote : c'est une règle lisible et discutable, que chacun peut
+relire et améliorer. La technique devient une conversation.
+
 2.7 — Action : du voyant à l'aménagement
 
-L'action est ce qui change dans le monde. Elle va du plus léger au plus
-lourd : un voyant qui change de couleur, une notification, une information
-affichée, un actionneur (ventilateur, vanne, store, pompe, verrou), une
-intervention humaine déclenchée, et, à l'autre extrémité, une décision
-d'aménagement ou de politique publique qui ne se produit qu'après des mois
-d'observation.
+L'action est ce qui change dans le monde, le moment où le système rend enfin
+service. Elle va du plus léger au plus lourd : un voyant qui change de
+couleur, une notification, une information affichée, un actionneur
+(ventilateur, vanne, store, pompe, verrou), une intervention humaine
+déclenchée, et, à l'autre extrémité, une décision d'aménagement ou de
+politique publique qui ne se produit qu'après des mois d'observation.
 
 La méthode demande pour chaque action trois choses : sa réversibilité
 (peut-on l'annuler, et à quel prix), sa responsabilité (qui répond de
@@ -355,13 +416,13 @@ pari, pas une action.
 
 2.8 — La chaîne comme outil d'audit
 
-Dessiner la chaîne d'un système existant révèle ses faiblesses plus vite
-qu'un audit formel. Les maillons manquants sautent aux yeux : un capteur
-sans énergie prévue, une transmission sans mode dégradé, un modèle sans
-borne, un trigger sans propriétaire, une action sans observation d'effet.
-La partie B utilise cette propriété : l'atelier consiste, pour l'essentiel,
-à remplir la chaîne case par case et à refuser de passer à la suite tant
-qu'une case est vide ou contestée.
+Dessiner la chaîne d'un système existant révèle ses faiblesses plus vite qu'un
+audit formel, et l'exercice a quelque chose de ludique. Les maillons manquants
+sautent aux yeux : un capteur sans énergie prévue, une transmission sans mode
+dégradé, un modèle sans borne, un trigger sans propriétaire, une action sans
+observation d'effet. La partie B utilise cette propriété : l'atelier consiste,
+pour l'essentiel, à remplir la chaîne case par case et à ne passer à la suite
+qu'une fois chaque case remplie et acceptée.
 
 Check-list — La chaîne est-elle complète ?
 
@@ -371,29 +432,44 @@ Check-list — La chaîne est-elle complète ?
 □ La flèche de retour existe : l'effet de l'action est observé par la chaîne ou par une personne.
 □ Aucun maillon ne dépend d'un service distant pour la fonction de base.
 
+Vous savez désormais lire, dessiner et auditer une boucle terrain. Une
+question reste ouverte : toutes les données n'ont pas le même rythme. Le
+chapitre suivant distingue le réflexe de la mémoire.
+
 
 CHAPITRE 3 — LA DOUBLE TEMPORALITÉ : BOUCLE CHAUDE ET BOUCLE FROIDE
+
+Juillet, 14 h, sur un parvis minéral. Le voyant de l'abri bus vire à
+l'orange : c'est la boucle chaude, elle a réagi en quelques minutes. Six mois
+plus tard, dans une salle de réunion, une carte des températures relevées dans
+tout le quartier aide l'équipe à décider où planter une rangée d'arbres :
+c'est la boucle froide, elle a pris son temps. Mêmes capteurs, mêmes données,
+deux vies très différentes.
 
 OBJECTIF
 
 Distinguer deux régimes de données et d'action qui coexistent dans tout
 système situé : le réflexe, qui agit en secondes ou en minutes sur un lieu
-précis, et la gouvernance, qui décide en mois ou en années sur un
-territoire. Montrer comment les séparer sans les couper, et comment la
-boucle froide gouverne les seuils de la boucle chaude.
+précis, et la gouvernance, qui décide en mois ou en années sur un territoire.
+Montrer comment les séparer sans les couper, et comment la boucle froide
+gouverne les seuils de la boucle chaude.
 
 3.1 — Deux boucles, deux promesses
 
-La boucle chaude promet un réflexe : une donnée fraîche, un trigger
-immédiat, une action locale. Elle a besoin de peu de données, de peu de
-calcul et de beaucoup de fiabilité. Elle vit sur le nœud ou la passerelle,
-sans attendre personne.
+La boucle chaude promet un réflexe, comme la main qui se retire d'une plaque
+brûlante : une donnée fraîche, un trigger immédiat, une action locale. Elle a
+besoin de peu de données, de peu de calcul et de beaucoup de fiabilité. Elle
+vit sur le nœud ou la passerelle, sans attendre personne.
+
+Illustration 3.1 — Un réflexe sur le lieu, une mémoire pour la gouvernance
+@double-boucle
+
 
 La boucle froide promet une compréhension : des données accumulées,
 structurées, croisées avec l'espace et avec d'autres sources, analysées sur
-des saisons ; puis une action lente, délibérée, qui engage des budgets et
-des responsabilités collectives. Elle vit dans une base de données, des
-cartes, des réunions.
+des saisons ; puis une action lente, délibérée, qui engage des budgets et des
+responsabilités collectives. Elle vit dans une base de données, des cartes,
+des réunions. C'est la mémoire du lieu.
 
 Schéma 3.1 — Les deux boucles et leur articulation
 
@@ -414,13 +490,17 @@ Schéma 3.1 — Les deux boucles et leur articulation
   └────────────────────────────────────────────────────────────┘
   BOUCLE FROIDE (semaines – années, sur le territoire)
 
-La flèche descendante alimente la boucle froide avec les traces de la
-boucle chaude. La flèche montante est la plus importante et la plus
+La flèche descendante alimente la boucle froide avec les traces de la boucle
+chaude. La flèche montante est la plus importante et, curieusement, la plus
 souvent absente : c'est la boucle froide qui, après analyse, fixe et révise
-les seuils, les fenêtres et les règles de la boucle chaude. Un seuil n'est
-pas une constante physique ; c'est une décision périodiquement réexaminée.
+les seuils, les fenêtres et les règles de la boucle chaude. Un seuil n'est pas
+une constante physique ; c'est une décision périodiquement réexaminée.
 
 3.2 — Ce qui distingue les deux boucles
+
+Illustration 3.2 — Chaque décision a son horloge
+@horloges
+
 
 Tableau 3.1 — Comparaison des deux boucles
 
@@ -437,8 +517,8 @@ Preuve attendue | Journal d'événements et d'actions | Analyse documentée, lim
 3.3 — Concevoir la boucle chaude
 
 La boucle chaude se conçoit pour l'absence : absence de réseau, absence de
-personne, absence d'énergie. Elle doit fonctionner avec ce qui est présent
-sur le lieu. Trois règles la gouvernent.
+personne, absence d'énergie. Elle doit fonctionner avec ce qui est présent sur
+le lieu, un dimanche soir comme un jour de marché. Trois règles la gouvernent.
 
 D'abord, elle est bornée : elle ne connaît que des actions prévues, dans
 des limites prévues, avec un état sûr prévu. Ensuite, elle est explicable
@@ -466,10 +546,10 @@ périodes sont trompeuses.
 
 L'analyse historique cherche des tendances, des cycles et des ruptures ;
 l'analyse spatiale cherche des contrastes, des gradients et des voisinages.
-Les deux se font avec des outils ordinaires : une base de données
-relationnelle avec extension spatiale, un tableur discipliné, un système
-d'information géographique libre. Un modèle plus lourd n'est justifié que
-si la question le demande.
+Bonne nouvelle : les deux se font avec des outils ordinaires, comme une base
+de données relationnelle avec extension spatiale, un tableur discipliné ou un
+système d'information géographique libre. Un modèle plus lourd n'est justifié
+que si la question le demande.
 
 L'action froide est une décision : planter, réaménager, modifier un
 horaire, déplacer un service, revoir une règle, arrêter un dispositif. Elle
@@ -488,13 +568,13 @@ Action froide | Décision tracée, budget, responsable, période de suivi | L'ef
 
 3.5 — L'articulation : la gouvernance des seuils
 
-Le point de rencontre des deux boucles est le seuil. Qui le fixe, sur
-quelle base, quand le révise-t-on ? La méthode impose qu'un seuil chaud ait
-un propriétaire froid : une personne ou une instance qui, à intervalle
-fixé, regarde les événements déclenchés, les actions prises, les plaintes
-reçues et les effets observés, puis confirme ou modifie le seuil. Cette
-revue est une séance de la boucle froide ; son compte rendu est une entrée
-de la boucle chaude.
+Le point de rencontre des deux boucles est le seuil. Qui le fixe, sur quelle
+base, quand le révise-t-on ? La méthode impose qu'un seuil chaud ait un
+propriétaire froid : une personne ou une instance qui, à intervalle fixé,
+regarde les événements déclenchés, les actions prises, les plaintes reçues et
+les effets observés, puis confirme ou modifie le seuil. Cette revue est une
+séance de la boucle froide ; son compte rendu est une entrée de la boucle
+chaude. Ainsi, le réflexe s'affine au fil des saisons.
 
 Encadré — Un exemple d'articulation
 
@@ -505,6 +585,12 @@ froide, les séries de plusieurs abris sont croisées avec le trafic, le vent
 et la végétation ; une revue trimestrielle ajuste le seuil, propose des
 emplacements pour de nouveaux abris et nourrit une politique de
 reverdissement. Le chapitre 14 développe ce cas.
+
+Encadré — Idée à emporter
+Un seuil n'est pas une constante physique : c'est une décision, avec un
+propriétaire et une date de revue. Le réflexe agit ; la mémoire corrige le
+réflexe. Un lieu bien équipé n'est pas celui qui mesure le plus, c'est celui
+qui apprend de ce qu'il mesure.
 
 3.6 — Erreurs de temporalité
 
@@ -525,24 +611,35 @@ Check-list — La double temporalité est-elle conçue ?
 □ Chaque seuil a un propriétaire et une date de revue.
 □ La boucle froide produit des décisions tracées et des périodes de suivi.
 
+Vous savez maintenant séparer le réflexe de la mémoire, et les faire dialoguer
+par le seuil. Il est temps de réunir les métiers autour d'une même grille :
+c'est l'objet du chapitre 4.
+
 
 CHAPITRE 4 — LA MATRICE TRANSVERSALE DES MÉTIERS
 
+Une réserve de magasin, en fin de journée. Sur une table, une carte
+électronique, un capteur de présence, un pot de feutres et une grande feuille.
+L'électronicien parle de milliampères, la développeuse de files d'attente, le
+designer de ce que verra la cliente en entrant. Pendant une demi-heure, chacun
+parle sa langue. Puis quelqu'un trace six lignes et trois colonnes, et tout le
+monde se met à écrire au même endroit.
+
 OBJECTIF
 
-Donner à des profils hétérogènes une grille unique sur laquelle chacun
-inscrit sa contribution, maillon par maillon. Trois métiers sont retenus :
+Donner à des profils hétérogènes une grille unique sur laquelle chacun inscrit
+sa contribution, maillon par maillon. Trois métiers sont retenus :
 l'électronique, le logiciel et le design. Les décideurs et les usagers ne
-constituent pas une colonne : ils valident les lignes. La matrice est
-l'outil de travail principal de l'atelier de conception (chapitre 6) et la
-base des fiches de maillon de la partie C.
+constituent pas une colonne : ils valident les lignes. La matrice est l'outil
+de travail principal de l'atelier de conception (chapitre 6) et la base des
+fiches de maillon de la partie C : une véritable table de montage.
 
 4.1 — Trois colonnes et ce qu'elles recouvrent
 
-L'électronique couvre les cartes, les interfaces capteurs, la régulation
-d'énergie, les actionneurs, les boîtiers, les protections et les
-raccordements. Elle répond à la question « que faut-il pour que la chaîne
-existe physiquement et ne mette personne en danger ».
+Trois colonnes, trois questions. L'électronique couvre les cartes, les
+interfaces capteurs, la régulation d'énergie, les actionneurs, les boîtiers,
+les protections et les raccordements. Elle répond à la question « que faut-il
+pour que la chaîne existe physiquement et ne mette personne en danger ».
 
 Le logiciel couvre les pipelines de données, les workflows modulaires
 orientés nœuds, le stockage, les API, les modèles, les triggers, la
@@ -556,6 +653,10 @@ comprennent et l'acceptent ».
 
 4.2 — La matrice
 
+Illustration 4.1 — Trois métiers, six maillons, une seule grille
+@matrice-metiers
+
+
 Tableau 4.1 — Matrice transversale : six maillons, trois métiers
 
 Maillon | Électronique | Software | Design
@@ -567,8 +668,9 @@ Trigger | Temporisation matérielle, hystérésis analogique le cas échéant, c
 Action | Actionneur, relais, état sûr, arrêt d'urgence, protections indépendantes | Commande bornée, accusé de réception, traçabilité, API vers tiers | Objet, voyant, geste attendu, réversibilité perçue, information après action
 
 Chaque case est un livrable potentiel. En atelier, une case vide signifie
-qu'un métier n'a pas encore pris position ; une case contestée signifie
-qu'il faut un arbitrage. La matrice ne se remplit pas en une fois ; elle
+qu'un métier n'a pas encore pris position ; une case contestée signifie qu'il
+faut un arbitrage. Ni l'une ni l'autre n'est un échec : ce sont des
+invitations à travailler. La matrice ne se remplit pas en une fois ; elle
 s'affine à chaque itération.
 
 4.3 — Lire la matrice en colonne : le point de vue de chaque métier
@@ -588,10 +690,10 @@ stockage local, de trigger, d'action et de synchronisation différée. Les
 API exposent les événements et l'état, jamais la commande brute.
 
 Pour le designer, la colonne décrit une rencontre. Où l'usager voit-il
-l'objet, que comprend-il de ce qui est mesuré, comment sait-il qu'une
-action a eu lieu, peut-il refuser ou se plaindre. L'intégration urbaine ou
-humaine n'est pas un habillage final : elle décide de la position du
-capteur, de la forme du signal et de la réversibilité perçue.
+l'objet, que comprend-il de ce qui est mesuré, comment sait-il qu'une action a
+eu lieu, peut-il refuser ou se plaindre ? L'intégration urbaine ou humaine
+n'est pas un habillage final : elle décide de la position du capteur, de la
+forme du signal et de la réversibilité perçue.
 
 Schéma 4.1 — Workflow orienté nœuds d'un nœud de terrain
 
@@ -607,9 +709,9 @@ Schéma 4.1 — Workflow orienté nœuds d'un nœud de terrain
 
 4.4 — Lire la matrice en ligne : le point de vue du maillon
 
-La lecture horizontale est celle de l'atelier. Pour un maillon donné, les
-trois métiers doivent produire des réponses compatibles. Un exemple suffit
-à montrer la mécanique.
+La lecture horizontale est celle de l'atelier, et c'est là que la matrice
+devient vivante. Pour un maillon donné, les trois métiers doivent produire des
+réponses compatibles. Un exemple suffit à montrer la mécanique.
 
 Tableau 4.2 — Lecture en ligne : le maillon « Trigger » d'un abri bus
 
@@ -620,20 +722,26 @@ Design | Pictogramme compréhensible sans texte, pas d'alarme sonore, message d'
 
 4.5 — Les deux lignes implicites : décision et usage
 
-Les décideurs et les usagers ne remplissent pas de colonne, mais ils
-valident chaque ligne. Pour chaque maillon, l'atelier leur pose deux
-questions : acceptez-vous le coût et la responsabilité de ce maillon ;
-acceptez-vous sa présence dans votre lieu et votre quotidien. Une ligne
-peut être techniquement complète et socialement refusée ; dans ce cas, on
-revient au maillon avec une autre proposition, ou on renonce.
+Les décideurs et les usagers ne remplissent pas de colonne, mais ils valident
+chaque ligne. Pour chaque maillon, l'atelier leur pose deux questions :
+acceptez-vous le coût et la responsabilité de ce maillon ; acceptez-vous sa
+présence dans votre lieu et votre quotidien. Une ligne peut être techniquement
+complète et socialement refusée ; dans ce cas, on revient au maillon avec une
+autre proposition, ou on renonce. Ce refus n'est pas un revers : il évite
+d'installer un objet que le lieu aurait rejeté.
 
 4.6 — La matrice morphologique : combiner les options
 
-La matrice transversale décrit un système ; la matrice morphologique,
-héritée de l'analyse morphologique de Zwicky, permet d'en explorer les
-variantes. Pour chaque maillon, on liste les options plausibles ; une
-solution est un chemin qui prend une option par ligne. L'atelier génère
-plusieurs chemins, élimine les incompatibles et compare les survivants.
+La matrice transversale décrit un système ; la matrice morphologique, héritée
+de l'analyse morphologique de Zwicky, permet d'en explorer les variantes, et
+c'est l'un des moments les plus créatifs de l'atelier. Pour chaque maillon, on
+liste les options plausibles ; une solution est un chemin qui prend une option
+par ligne. L'atelier génère plusieurs chemins, élimine les incompatibles et
+compare les survivants.
+
+Illustration 4.2 — Tracer un chemin frugal dans la matrice de Zwicky
+@matrice-morphologique
+
 
 Tableau 4.3 — Matrice morphologique d'un nœud de qualité de l'air
 
@@ -650,6 +758,14 @@ filtrage et seuil, hystérésis et persistance, voyant. Un chemin de
 gouvernance : réseau de l'éclairage, particules + météo, Wi-Fi, corrélation
 entre nœuds, fenêtre horaire, rapport mensuel. Les deux peuvent coexister
 dans le même objet : c'est la double temporalité appliquée à la matrice.
+
+Encadré — Essayez demain matin
+Reprenez la matrice morphologique du tableau 4.3 et tracez au surligneur deux
+chemins, l'un frugal, l'autre de gouvernance, pour un lieu que vous
+connaissez : l'entrée d'une galerie commerciale, une allée de parc, un quai de
+chargement. Pour chacun, notez la première question à laquelle vous ne savez
+pas répondre. En moins d'une heure, vous tenez la liste des fiches de maillon
+à ouvrir en premier.
 
 4.7 — De la matrice aux fiches de maillon
 
@@ -677,3 +793,8 @@ Check-list — La matrice est-elle exploitable ?
 □ Chaque ligne a été acceptée par les décideurs et par les usagers présents.
 □ Au moins deux chemins morphologiques ont été comparés.
 □ Chaque case retenue a une fiche de maillon ouverte.
+
+Vous voici équipés d'un vocabulaire commun : une boucle, deux temporalités,
+une matrice qui fait travailler ensemble l'électronique, le logiciel et le
+design. La partie B passe à la pratique : réunir des personnes autour de cette
+table de montage, et en sortir avec un prototype.

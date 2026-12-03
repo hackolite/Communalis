@@ -3,10 +3,12 @@ La méthode Spatial Intelligence : de l'atelier collaboratif au déploiement ter
 
 ANNEXES — GABARITS, CHECK-LISTS, GLOSSAIRE ET SOURCES
 
-Les annexes sont des outils à photocopier et à adapter, pas des preuves
-d'un déploiement. Les données, dates, noms, coûts, accords et mesures
-restent à compléter après vérification et avec les autorisations
-nécessaires.
+Voici votre boîte à outils. Ces annexes sont faites pour être
+photocopiées, annotées, punaisées au mur de l'atelier et adaptées à
+votre terrain. Ce sont des outils, pas des preuves d'un déploiement :
+les données, dates, noms, coûts, accords et mesures restent à compléter
+après vérification et avec les autorisations nécessaires. Servez-vous
+librement, et faites-les vôtres.
 
 ANNEXE A — CALENDRIER TYPE DE DÉPLOIEMENT
 
@@ -339,10 +341,13 @@ versionnés, lisible par un non-développeur.
 
 ANNEXE H — BIBLIOGRAPHIE ET SOURCES MÉTHODOLOGIQUES
 
-La méthode Spatial Intelligence s'appuie sur des fondements théoriques et
-pratiques que cette section cite et situe. Chaque référence est suivie de
-ce qu'elle apporte à la méthode. Les éditions et traductions disponibles
-varient ; vérifier l'édition consultée au moment de citer.
+Aucune méthode ne naît seule. La méthode Spatial Intelligence s'appuie
+sur des fondements théoriques et pratiques que cette section cite et
+situe, comme on remercie celles et ceux sur les épaules de qui l'on se
+tient. Chaque référence est suivie de ce qu'elle apporte à la méthode,
+pour vous donner envie d'aller lire à la source. Les éditions et
+traductions disponibles varient ; vérifiez l'édition consultée au moment
+de citer.
 
 Fondements théoriques
 

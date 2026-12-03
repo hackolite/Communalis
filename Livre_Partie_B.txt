@@ -5,13 +5,18 @@ PARTIE B — LA MÉTHODE D'ATELIER
 
 De l'idéation terrain au plan de déploiement, en trois séquences
 
+Des murs couverts de grandes feuilles, des cartes colorées sur les tables, un
+capteur qui passe de main en main, une élue qui prend des notes, une riveraine
+qui corrige un schéma : voilà à quoi ressemble un bon atelier. Vivant,
+concret, et tourné vers une décision.
+
 Cette partie est le cœur méthodologique du livre. Elle décrit comment
-concevoir, animer et conclure un atelier qui conduit des personnes aux
-métiers différents, en un à trois jours, d'une situation vécue sur un lieu
-à un prototype de boucle terrain et à un plan de déploiement frugal. La
-méthode est universelle : les mêmes règles s'appliquent à un quartier, une
-exploitation agricole, un service hospitalier, un entrepôt ou un site
-industriel. Seules les matrices sectorielles de la partie D changent.
+concevoir, animer et conclure un atelier qui conduit des personnes aux métiers
+différents, en un à trois jours, d'une situation vécue sur un lieu à un
+prototype de boucle terrain et à un plan de déploiement frugal. La méthode est
+universelle : les mêmes règles s'appliquent à une rue commerçante, un
+quartier, une exploitation agricole, un service hospitalier, un entrepôt ou un
+site industriel. Seules les matrices sectorielles de la partie D changent.
 
   Chapitre 5 — Concevoir : Quoi, Pourquoi, Comment, Où, Quand
         │
@@ -21,27 +26,40 @@ industriel. Seules les matrices sectorielles de la partie D changent.
         ▼
   Chapitre 7 — Sortir : prototype de boucle, fiches de maillon, plan de déploiement
 
-Un atelier n'est pas une réunion d'idées. C'est un dispositif de production
-dont les livrables sont connus à l'avance : une chaîne complète dessinée,
-une matrice des métiers remplie, deux temporalités séparées, des fiches de
-maillon ouvertes, et une décision de passage au prototype. Si ces
-livrables ne sortent pas, l'atelier a échoué, quelle que soit l'ambiance.
+Un atelier n'est pas une réunion d'idées. C'est un dispositif de production,
+chaleureux mais exigeant, dont les livrables sont connus à l'avance : une
+chaîne complète dessinée, une matrice des métiers remplie, deux temporalités
+séparées, des fiches de maillon ouvertes, et une décision de passage au
+prototype. Si ces livrables ne sortent pas, l'atelier a échoué, quelle que
+soit l'ambiance. La bonne nouvelle : une belle ambiance et des livrables
+solides vont très bien ensemble.
 
 
 CHAPITRE 5 — CONCEVOIR L'ATELIER : QUOI, POURQUOI, COMMENT, OÙ, QUAND
 
+Un mercredi matin, trois semaines avant l'atelier. La future animatrice
+arpente une rue piétonne avec un carnet. Elle note les zones d'ombre, observe
+les passants qui ralentissent devant les vitrines, écoute le gérant d'un café
+se plaindre de la chaleur sur sa terrasse. Rien n'est encore décidé, et
+pourtant l'atelier se joue déjà ici.
+
 OBJECTIF
 
 Préparer un atelier qui produira une boucle terrain complète et un plan de
-déploiement, en répondant à cinq questions avant d'inviter qui que ce
-soit. La préparation représente la moitié du travail : un atelier mal cadré
-produit des idées sans suite ; un atelier bien cadré produit des décisions.
+déploiement, en répondant à cinq questions avant d'inviter qui que ce soit. La
+préparation représente la moitié du travail, et c'est un investissement qui
+rapporte : un atelier mal cadré produit des idées sans suite ; un atelier bien
+cadré produit des décisions.
 
 5.1 — La règle des cinq questions
 
-Toute séquence d'atelier, et l'atelier dans son ensemble, se décrit par
-cinq questions. Elles sont posées à la préparation, affichées pendant la
-session, et vérifiées à la clôture.
+Toute séquence d'atelier, et l'atelier dans son ensemble, se décrit par cinq
+questions, aussi simples que celles d'un reporter. Elles sont posées à la
+préparation, affichées pendant la session, et vérifiées à la clôture.
+
+Illustration 5.1 — Cinq questions qui font un bon atelier
+@cinq-questions
+
 
 Tableau 5.1 — Les cinq questions appliquées à l'atelier entier
 
@@ -52,15 +70,17 @@ Comment | Les séquences, les cartes, les règles de parole | Trois séquences (
 Où | Le lieu de l'atelier et le lieu du système | Un espace de travail avec murs, et un passage sur le terrain concerné
 Quand | Durée, moment, rythme | Un à trois jours ; au moment où une décision est possible ; avec une date de revue fixée
 
-Un atelier dont la réponse au « Pourquoi » est « explorer les possibilités
-de l'IoT » n'a pas de pourquoi. Un atelier dont la réponse au « Quoi » est
-« des idées » n'a pas de quoi. La préparation consiste à transformer ces
-réponses vagues en réponses situées.
+Un atelier dont la réponse au « Pourquoi » est « explorer les possibilités de
+l'IoT » n'a pas de pourquoi. Un atelier dont la réponse au « Quoi » est « des
+idées » n'a pas de quoi. La préparation consiste à transformer ces réponses
+vagues en réponses situées. Ce travail prend rarement plus de quelques heures,
+et il change tout.
 
 5.2 — Quoi : les livrables de l'atelier
 
-Les livrables sont au nombre de six et tiennent sur les murs de la salle
-à la fin de la session.
+Les livrables sont au nombre de six. À la fin de la session, ils tiennent sur
+les murs de la salle, et les voir alignés procure une vraie satisfaction
+collective.
 
 Tableau 5.2 — Livrables attendus
 
@@ -74,31 +94,43 @@ Décision de passage | Prototype oui / non / sous conditions, calendrier, budget
 
 5.3 — Pourquoi : partir d'une situation, pas d'une technologie
 
-La situation vécue est l'entrée de la méthode. Elle se formule en une
+La situation vécue est la porte d'entrée de la méthode. Elle se formule en une
 phrase qui contient un lieu, des personnes, un moment et une gêne ou un
 risque : « les personnes qui attendent le bus de 13 h sur l'avenue sont en
-plein soleil et respirent les gaz des véhicules à l'arrêt » ; « les
-plateaux-repas de la cuisine centrale restent parfois deux heures sur un
-quai non réfrigéré » ; « la salle d'attente du centre de soins devient
-irrespirable les matins d'hiver ».
+plein soleil et respirent les gaz des véhicules à l'arrêt » ; « les clients de
+la halle désertent l'allée sud dès que le soleil chauffe la verrière » ; « les
+plateaux-repas de la cuisine centrale restent parfois deux heures sur un quai
+non réfrigéré » ; « la salle d'attente du centre de soins devient irrespirable
+les matins d'hiver ».
 
 La situation est documentée avant l'atelier par une visite, des photos,
 quelques entretiens courts et, si possible, une mesure exploratoire. Cette
-préparation n'est pas une étude ; elle donne à l'atelier une réalité
-partagée à laquelle revenir quand la discussion s'égare vers les
+préparation n'est pas une étude ; elle donne à l'atelier une réalité partagée,
+un point d'ancrage auquel revenir quand la discussion s'égare vers les
 composants.
 
 Encadré — Trois signaux d'un mauvais « pourquoi »
 
 La situation est formulée comme une solution (« il faut des capteurs de
 CO₂ »). La situation ne nomme aucune personne concernée. La situation ne
-peut être observée par personne dans la salle. Dans les trois cas,
-reporter l'atelier et retourner sur le lieu.
+peut être observée par personne dans la salle. Dans les trois cas, mieux vaut
+reporter l'atelier et retourner sur le lieu : quelques heures de terrain
+épargneront des jours de discussion.
+
+Encadré — Sur le terrain
+Scénario type, imaginé pour illustrer. L'équipe d'une enseigne de centre-ville
+souhaite « mettre des capteurs » dans son magasin. À la préparation,
+l'animateur pose trois questions : pour qui, à quel moment, quelle gêne ? Une
+matinée sur place suffit à reformuler : « en fin d'après-midi d'été, l'espace
+caisses devient étouffant et des clients renoncent à faire la queue ». La
+phrase nomme désormais un lieu, des personnes et un moment. L'atelier peut
+commencer.
 
 5.4 — Comment : les trois séquences et les portes
 
 L'atelier reprend les trois mouvements du chapitre 1 et les traduit en
-séquences de travail, chacune close par une porte de décision.
+séquences de travail, chacune close par une porte de décision. Voici le
+déroulé type.
 
 Schéma 5.1 — Déroulé type d'un atelier
 
@@ -124,17 +156,23 @@ qui tiendra chaque porte.
 5.5 — Où : deux lieux, pas un
 
 Un atelier Spatial Intelligence se tient dans deux lieux. Le premier est la
-salle : des murs pour afficher la boucle et la matrice, une table par
-métier et une table commune, des cartes imprimées, des feutres, et si
-possible quelques composants réels à manipuler (une carte, un capteur, un
-module radio, un panneau solaire portatif, un voyant). Manipuler un objet
-change la qualité des discussions : les contraintes deviennent concrètes.
+salle : des murs pour afficher la boucle et la matrice, une table par métier
+et une table commune, des cartes imprimées, des feutres, et si possible
+quelques composants réels à manipuler (une carte, un capteur, un module radio,
+un panneau solaire portatif, un voyant). Manipuler un objet change la qualité
+des discussions : les contraintes deviennent concrètes, et les sourires
+arrivent vite quand le premier voyant s'allume sur la table.
 
-Le second lieu est le terrain. Une séquence d'ancrage qui ne passe pas par
-le lieu concerné produit des situations imaginées. Prévoir une visite, même
-courte, au début de l'atelier ou la veille ; emporter de quoi mesurer
-sommairement (température, bruit, luminosité, un compteur manuel) et de
-quoi noter ce que les personnes présentes disent sans les enregistrer.
+Illustration 5.2 — Deux lieux : la salle et le terrain
+@salle-atelier
+
+
+Le second lieu est le terrain. Une séquence d'ancrage qui ne passe pas par le
+lieu concerné produit des situations imaginées. Prévoyez une visite, même
+courte, au début de l'atelier ou la veille ; emportez de quoi mesurer
+sommairement (température, bruit, luminosité, un compteur manuel) et de quoi
+noter ce que les personnes présentes disent, sans les enregistrer. Rien ne
+remplace dix minutes sur le trottoir.
 
 Tableau 5.3 — Matériel de l'atelier
 
@@ -158,10 +196,10 @@ peut autoriser une installation, une date de revue peut être fixée. Un
 atelier tenu sans possibilité de décision produit de la frustration et des
 livrables orphelins.
 
-Le rythme alterne travail par métier et travail en plénière. Les séquences
-par métier produisent les propositions ; les plénières produisent les
-arbitrages. Une règle simple : jamais plus de quarante-cinq minutes sans
-revenir au mur commun.
+Le rythme alterne travail par métier et travail en plénière. Les séquences par
+métier produisent les propositions ; les plénières produisent les arbitrages.
+Une règle simple garde l'énergie de la salle intacte : jamais plus de
+quarante-cinq minutes sans revenir au mur commun.
 
 Tableau 5.4 — Trois formats d'atelier
 
@@ -180,9 +218,10 @@ ou de médiation, et une personne qui connaît les obligations (sécurité,
 données, droit du lieu). Une même personne peut tenir deux rôles ; aucun
 rôle ne peut être absent.
 
-L'animateur n'appartient à aucune colonne. Il tient les portes, protège
-les cinq questions et refuse les raccourcis. Un second animateur, ou un
-secrétaire, tient les gabarits à jour sur les murs.
+L'animateur n'appartient à aucune colonne. Gardien du cadre, il tient les
+portes, protège les cinq questions et refuse les raccourcis, avec
+bienveillance et fermeté. Un second animateur, ou un secrétaire, tient les
+gabarits à jour sur les murs.
 
 Fiche de préparation d'atelier
 
@@ -205,19 +244,36 @@ Check-list — L'atelier est-il prêt ?
 □ Une décision est possible à la sortie : budget, autorisation, date de revue.
 □ Chaque colonne de la matrice et chaque ligne implicite sont représentées.
 
+Votre atelier est cadré : un pourquoi situé, des livrables connus, deux lieux,
+le bon moment, une salle complète. Place à l'animation, là où la méthode prend
+vie.
+
 
 CHAPITRE 6 — ANIMER L'ATELIER : SÉQUENCES, CARTES ET MATRICES
+
+Neuf heures dix. Sur le mur, la boucle terrain dessinée en grand attend ses
+cartes. Autour de la table commune, une gérante de boutique, un technicien de
+la voirie, une développeuse, un designer et une élue s'observent un peu en
+biais. Une heure plus tard, ils débattront avec passion de l'emplacement d'un
+capteur sur un abri bus. Entre les deux, il y aura eu des règles, des cartes
+et un animateur.
 
 OBJECTIF
 
 Conduire les trois séquences de l'atelier avec des outils simples et des
-règles de parole explicites, de façon que des profils hétérogènes
-produisent ensemble une boucle terrain complète. Ce chapitre est écrit
-pour l'animateur ; il peut être lu la veille et gardé à portée de main.
+règles de parole explicites, de façon que des profils hétérogènes produisent
+ensemble une boucle terrain complète. Ce chapitre est écrit pour l'animateur :
+lisez-le la veille et gardez-le à portée de main.
 
 6.1 — Règles de parole et d'arbitrage
 
-Cinq règles sont affichées et rappelées à l'ouverture.
+Cinq règles sont affichées et rappelées à l'ouverture. Elles tiennent sur une
+affiche et protègent tout le monde, à commencer par les voix les plus
+discrètes.
+
+Illustration 6.1 — Trois séquences, trois portes
+@sequence-atelier
+
 
 Tableau 6.1 — Règles d'animation
 
@@ -229,13 +285,15 @@ Chaud ou froid, pas les deux sans le dire | Toute donnée et toute action sont c
 Une case vide est une décision à prendre | On ne passe pas la porte avec une case vide non assumée | Produire des livrables complets
 
 L'animateur arbitre par la question, pas par l'opinion : « quelle grandeur
-permettrait de trancher ? », « qui serait responsable de ce maillon ? »,
-« que se passe-t-il si ce maillon tombe ? ».
+permettrait de trancher ? », « qui serait responsable de ce maillon ? », « que
+se passe-t-il si ce maillon tombe ? ». Une bonne question désamorce plus de
+tensions qu'un long argument.
 
 6.2 — Séquence 1 : l'ancrage
 
-La séquence d'ancrage dure un quart du temps. Elle part de la visite du
-lieu ou de son récit par les personnes qui le vivent.
+La séquence d'ancrage dure un quart du temps. Elle part de la visite du lieu
+ou de son récit par les personnes qui le vivent : c'est le moment où la salle
+apprend à regarder.
 
 Étape 1 — Raconter la situation. Les personnes concernées décrivent ce qui
 se passe, quand, pour qui. Les métiers écoutent et notent sur des cartes
@@ -247,8 +305,9 @@ mur. Ce que l'on ignore devient la première liste de grandeurs à mesurer ;
 ce que l'on sait devient la première liste de contraintes.
 
 Étape 3 — Formuler la question de service. Une phrase qui dit ce que le
-système doit permettre, pour qui, et ce qui changera si cela fonctionne.
-Pas de composant dans cette phrase.
+système doit permettre, pour qui, et ce qui changera si cela fonctionne. Aucun
+composant dans cette phrase : c'est une promesse faite aux personnes, pas
+encore une solution.
 
 Tableau 6.2 — Fiche de situation produite en séquence 1
 
@@ -264,7 +323,11 @@ Porte 1 | Question située, partagée par les usagers présents, observable : fr
 6.3 — Séquence 2 : la chaîne
 
 La séquence de la chaîne occupe la moitié du temps. Elle se joue avec des
-cartes et se conclut sur la matrice.
+cartes, comme un jeu de construction, et se conclut sur la matrice.
+
+Illustration 6.2 — Les cartes de maillon, à poser sur la table
+@cartes
+
 
 Étape 4 — Distribuer les cartes de maillon. Chaque jeu correspond à un
 maillon : cartes Énergie (réseau, solaire, batterie remplaçable, mixte,
@@ -314,6 +377,14 @@ Schéma 6.1 — Exemple de chaîne frugale composée en séquence 2
        ↑                                                                               │
        └────────────────── chaud : voyant sur place ; froid : séries vers la base ◄────┘
 
+Encadré — Le déclic
+Il survient souvent à l'étape 5. Un groupe pose fièrement cinq cartes ;
+l'animateur demande où est la sixième. Un silence, puis des rires : personne
+n'a pensé à l'énergie. La carte « Batterie remplaçable » rejoint la ligne, et
+avec elle une question toute neuve : qui passera la changer, et à quelle
+fréquence ? C'est pour ce genre de moment que la règle « jamais un maillon
+seul » existe.
+
 Tableau 6.3 — Carte de maillon : recto et verso
 
 Face | Contenu | Exemple (carte « Radio longue portée bas débit »)
@@ -323,7 +394,8 @@ Verso | Incompatibilités fréquentes | Images, audio brut, cadence inférieure 
 
 6.4 — Séquence 3 : l'exécution
 
-La dernière séquence transforme la chaîne retenue en engagements.
+La dernière séquence transforme la chaîne retenue en engagements. C'est le
+moment où l'enthousiasme devient un plan.
 
 Étape 10 — Ouvrir les fiches de maillon. Pour chaque maillon du chemin
 retenu, le responsable désigné remplit la fiche : spécification, grandeur
@@ -345,8 +417,8 @@ date de revue. La décision est écrite sur la fiche de décision et signée.
 
 6.5 — Animer des profils hétérogènes
 
-Les difficultés d'animation sont prévisibles et se traitent par les
-outils, pas par la persuasion.
+Les difficultés d'animation sont prévisibles, ce qui est plutôt rassurant :
+elles se traitent par les outils, pas par la persuasion.
 
 Tableau 6.4 — Situations d'animation et réponses
 
@@ -362,10 +434,12 @@ Une case reste vide | La nommer explicitement comme décision à prendre, avec u
 
 La méthode se décline selon l'objet. Un atelier d'audit prend un système
 existant et redessine sa chaîne pour trouver les maillons manquants. Un
-atelier de réplication part d'une chaîne validée sur un site et l'adapte à
-un autre, maillon par maillon. Un atelier sectoriel utilise les matrices de
-la partie D comme cartes de départ. Dans tous les cas, les trois
-séquences, les cinq questions et les trois portes restent les mêmes.
+atelier de réplication part d'une chaîne validée sur un site et l'adapte à un
+autre, maillon par maillon : d'une place de marché à la suivante, d'un magasin
+à toute une rue. Un atelier sectoriel utilise les matrices de la partie D
+comme cartes de départ. Dans tous les cas, les trois séquences, les cinq
+questions et les trois portes restent les mêmes ; une fois maîtrisées, elles
+vous accompagnent partout.
 
 Check-list — L'animation a-t-elle tenu la méthode ?
 
@@ -377,8 +451,18 @@ Check-list — L'animation a-t-elle tenu la méthode ?
 □ Chaque seuil a reçu un propriétaire.
 □ La décision de passage a été écrite et signée.
 
+Vous savez désormais tenir une salle hétérogène, faire composer des chaînes
+complètes et conduire l'équipe jusqu'à une décision signée. Reste le plus
+excitant : faire sortir la boucle de la salle.
+
 
 CHAPITRE 7 — DE L'ATELIER AU PROTOTYPE ET AU PLAN DE DÉPLOIEMENT
+
+Trois semaines après l'atelier, un mardi soir, sur la place du marché. Un
+boîtier provisoire est sanglé à un poteau, relié à une batterie USB ; sur le
+rebord d'une fenêtre voisine, une passerelle clignote. Le voyant s'allume pour
+la première fois en conditions réelles. Le prototype est grossier, un peu
+bancal, et c'est exactement ce qu'il fallait.
 
 OBJECTIF
 
@@ -389,13 +473,17 @@ les briques de la partie C et les conditions d'exploitation de la partie E.
 
 7.1 — Le prototype de boucle complète
 
-Le premier prototype n'a pas pour but de bien mesurer ; il a pour but de
-faire exister les six maillons ensemble, sur le lieu ou à proximité, et de
-découvrir les problèmes d'interface que l'atelier n'a pas vus. Un capteur
-sur une carte de développement, alimenté par une batterie USB, émettant en
-LoRa vers une passerelle posée sur une fenêtre, avec un seuil fixe et un
-voyant : c'est un prototype de boucle complète. Un capteur étalonné en
-laboratoire sans transmission ni action n'en est pas un.
+Le premier prototype n'a pas pour but de bien mesurer ; il a pour but de faire
+exister les six maillons ensemble, sur le lieu ou à proximité, et de découvrir
+les problèmes d'interface que l'atelier n'a pas vus. Un capteur sur une carte
+de développement, alimenté par une batterie USB, émettant en LoRa vers une
+passerelle posée sur une fenêtre, avec un seuil fixe et un voyant : c'est un
+prototype de boucle complète, modeste et précieux. Un capteur soigneusement
+étalonné sur un banc d'essai, sans transmission ni action, n'en est pas un.
+
+Illustration 7.1 — Resserrer sans se fermer
+@entonnoir
+
 
 Tableau 7.1 — Ce qui est réel et ce qui est simulé au premier prototype
 
@@ -409,8 +497,13 @@ Action | Le signal ou l'actionneur en vraie grandeur | Actuation remplacée par 
 
 7.2 — Les tests de boucle
 
-Le prototype est soumis à quatre tests qui correspondent aux quatre
-échecs les plus fréquents.
+Le prototype est soumis à quatre tests, qui correspondent aux quatre échecs
+les plus fréquents. Chacun se prépare simplement, et chacun vous épargnera une
+mauvaise surprise sur le terrain.
+
+Illustration 7.2 — Quatre preuves avant le premier nœud
+@tests-boucle
+
 
 Le test de nuit : le système fonctionne-t-il sans intervention et sans
 réseau distant pendant une nuit complète, et le journal le prouve-t-il ?
@@ -458,9 +551,10 @@ disponibles localement et documentés, dont une personne du territoire
 peut assurer le remplacement. Un composant unique et introuvable est une
 dette.
 
-La responsabilité locale désigne, pour chaque nœud, une personne qui le
-voit, le nettoie, remplace la batterie et signale les anomalies. Sans cette
-personne, le nœud mourra en silence.
+La responsabilité locale désigne, pour chaque nœud, une personne qui le voit,
+le nettoie, remplace la batterie et signale les anomalies : le gardien du
+nœud, qui peut être un commerçant voisin, un agent de site ou un jardinier.
+Sans cette personne, le nœud mourra en silence.
 
 Schéma 7.1 — Architecture de déploiement frugal
 
@@ -494,12 +588,18 @@ Critères d'arrêt | Conditions qui conduisent à suspendre ou retirer, et proc�
 7.5 — Les critères d'arrêt
 
 Un plan sans critères d'arrêt est une promesse de persistance. La méthode
-exige que l'on décide, avant d'installer, ce qui conduirait à retirer :
-une fausse alerte par jour pendant un mois, une plainte non résolue, une
-batterie à remplacer plus d'une fois par trimestre, un responsable local
-parti sans remplaçant, un effet attendu non observé après la période
-convenue. Retirer un nœud dans ces conditions n'est pas un échec de la
-méthode ; c'est la méthode.
+exige que l'on décide, avant d'installer, ce qui conduirait à retirer : une
+fausse alerte par jour pendant un mois, une plainte non résolue, une batterie
+à remplacer plus d'une fois par trimestre, un responsable local parti sans
+remplaçant, un effet attendu non observé après la période convenue. Retirer un
+nœud dans ces conditions n'est pas un échec de la méthode ; c'est la méthode.
+Et c'est justement cette liberté de retirer qui permet d'oser installer.
+
+Encadré — Idée à emporter
+Une boucle complète et modeste vaut mieux qu'un maillon parfait. Chaque nœud a
+un gardien. Chaque plan a ses critères d'arrêt, écrits avant d'installer. Avec
+ces trois réflexes, un premier prototype a toutes ses chances de devenir un
+service qui dure.
 
 7.6 — Le budget par maillon
 
@@ -523,13 +623,14 @@ Humain (revues, information, relectures) | [ ] | [ ] | [ ] | [ ] | [ ]
 
 7.7 — Passer la main aux briques et aux secteurs
 
-À la sortie de ce chapitre, l'équipe dispose d'une chaîne, d'une matrice,
-de fiches, d'un prototype et d'un plan. La partie C approfondit chaque
-maillon pour celles et ceux qui doivent le construire : énergie autonome,
-calcul en périphérie, capteurs, flux et état du monde, chaîne de décision
-sécurisée, actionneurs. La partie D montre comment la même ossature se
-remplit dans cinq secteurs. La partie E traite de ce qui fait durer :
-équipe, budget, éthique, maintenance, apprentissage et réplication.
+À la sortie de ce chapitre, l'équipe dispose d'une chaîne, d'une matrice, de
+fiches, d'un prototype et d'un plan : de quoi faire d'un coin de rue, d'un
+rayon ou d'un quai un véritable terrain d'apprentissage. La partie C
+approfondit chaque maillon pour celles et ceux qui doivent le construire :
+énergie autonome, calcul en périphérie, capteurs, flux et état du monde,
+chaîne de décision sécurisée, actionneurs. La partie D montre comment la même
+ossature se remplit dans cinq secteurs. La partie E traite de ce qui fait
+durer : équipe, budget, éthique, maintenance, apprentissage et réplication.
 
 Check-list — L'atelier a-t-il une suite ?
 
@@ -539,3 +640,7 @@ Check-list — L'atelier a-t-il une suite ?
 □ Les critères d'arrêt sont écrits avant l'installation.
 □ Le budget suit la chaîne et inclut le coût humain et le retrait.
 □ La date de revue froide est fixée et son instance désignée.
+
+La salle est rangée, les murs sont photographiés, la date de revue est dans
+les agendas. Quelque part, sur un trottoir ou au bout d'un quai, un premier
+voyant attend son premier jour. Bonne route.

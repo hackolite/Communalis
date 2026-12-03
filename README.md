@@ -10,6 +10,8 @@ Design Thinking (ancrage humain et usage), l'ingénierie système
 (contraintes physiques et flux) et le prototypage rapide / déploiement
 frugal (exécution concrète sans dépendance cloud lourde).
 
+![La boucle terrain](illustrations/boucle-terrain.svg)
+
 ## Ossature de la méthode
 
 - **La boucle terrain** : Énergie → Capteur → Transmission → Modèle →
@@ -22,6 +24,26 @@ frugal (exécution concrète sans dépendance cloud lourde).
   hétérogènes autour de la même grille.
 - **Les matrices sectorielles** : déclinaison de la même ossature sur
   l'écologie, les villes, la santé, l'agroalimentaire et la sécurité.
+
+## Illustrations
+
+Le livre est illustré de 36 schémas vectoriels dans la même identité
+visuelle que l'ouvrage sur les RAG : fond bleu nuit, grille hexagonale
+façon H3, nœuds lumineux et accents ambrés. Ils sont dessinés en code dans
+[`figures.py`](figures.py), intégrés en vectoriel dans le PDF et exportés
+en SVG dans [`illustrations/`](illustrations).
+
+| | |
+|---|---|
+| ![Double boucle](illustrations/double-boucle.svg) | ![Matrice des métiers](illustrations/matrice-metiers.svg) |
+| ![Matrice morphologique](illustrations/matrice-morphologique.svg) | ![Abri bus végétalisé](illustrations/abri-bus.svg) |
+| ![Du nœud au quartier](illustrations/quartier.svg) | ![Matrices sectorielles](illustrations/secteurs.svg) |
+
+Pour régénérer les SVG après une modification de `figures.py` :
+
+```sh
+.venv-pdf/bin/python -c "import build_book, figures, pathlib; build_book.register_fonts(); figures.export_svg(pathlib.Path('illustrations'))"
+```
 
 ## Plan du livre
 
@@ -67,7 +89,7 @@ responsables à désigner, les déclencheurs et les preuves à réunir.
 Les PDF ne sont pas versionnés ; ils se régénèrent à partir des sources.
 
 Le livre est mis en page pour l'impression recto verso au format A4 :
-couverture, sommaire cliquable et signets, ouverture de chaque partie sur
+couverture bleu nuit à motif hexagonal, sommaire cliquable et signets, ouverture de chaque partie sur
 une page de droite, chapitres sur une nouvelle page, en-têtes courants et
 numéros de page côté extérieur. Le texte est justifié avec césure
 française ; les tableaux matriciels, schémas de flux, fiches
@@ -95,5 +117,7 @@ Chaque fichier commence par le bloc de titre de l'ouvrage, retiré à la
 génération. Le générateur reconnaît : `PARTIE X — …` suivi d'une ligne
 d'accroche, `CHAPITRE N — …`, `N.M — Titre`, `Tableau N.M — …` avant un
 tableau à barres verticales, `Schéma N.M — …` ou `Figure N.M — …` avant
-un bloc indenté, `Encadré — Titre`, les listes `• `, `□ `, `1. ` et les
+un bloc indenté, `Illustration N.M — …` suivi d'une ligne `@clé` désignant un
+schéma de `figures.py` (par exemple `@boucle-terrain`), `Encadré — Titre`,
+les listes `• `, `□ `, `1. ` et les
 fiches `Champ : [à compléter]`.

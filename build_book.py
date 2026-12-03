@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+from reportlab.graphics import renderPDF
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -32,6 +33,8 @@ from reportlab.platypus import (
 )
 from reportlab.platypus.flowables import DocIf
 from reportlab.platypus.tableofcontents import TableOfContents
+
+import figures
 
 ROOT = Path(__file__).resolve().parent
 BOOK_TITLE = "PENSER L'ESPACE, DÉPLOYER LE RÉEL"
@@ -74,8 +77,10 @@ UNNUMBERED_CHAPTER = re.compile(
 )
 NUMBERED_SECTION = re.compile(r"^(\d+(?:\.\d+)+)\s*(?:[—–-]\s*|\s)(\S.*)$")
 CAPTION = re.compile(
-    r"^(TABLEAU|Tableau|SCHÉMA|Schéma|FIGURE|Figure)\s+([\w.]+)\s*[—–-]\s*(.+)$"
+    r"^(TABLEAU|Tableau|SCHÉMA|Schéma|FIGURE|Figure|ILLUSTRATION|Illustration)"
+    r"\s+([\w.]+)\s*[—–-]\s*(.+)$"
 )
+ILLUSTRATION_KEY = re.compile(r"^@([a-z0-9-]+)$")
 BOX_CAPTION = re.compile(r"^(?:Encadré|ENCADRÉ)(?:\s+[\w.]+)?\s*[—–-]\s*(.+)$")
 FORM_LINE = re.compile(r"^([A-ZÀ-ÖØ-Ý][^:|•□\[\]]{1,70}?) : (.+)$")
 LIST_ITEM = re.compile(r"^(?:[•□]|\d+\.\s)")
@@ -90,14 +95,16 @@ MARGIN_BOTTOM = 22 * mm
 TEXT_WIDTH = PAGE_WIDTH - 2 * MARGIN_X
 
 INK = colors.HexColor("#1F292E")
-TEAL = colors.HexColor("#164A57")
-TEAL_MID = colors.HexColor("#2C6A78")
-TEAL_SOFT = colors.HexColor("#E7F0F1")
-TEAL_FAINT = colors.HexColor("#F4F8F8")
-ACCENT = colors.HexColor("#C2622A")
-ACCENT_SOFT = colors.HexColor("#F3B58C")
-MUTED = colors.HexColor("#5F6E74")
-RULE = colors.HexColor("#C5D3D6")
+# Palette shared with the illustrations: night blue and amber (RAG identity).
+TEAL = colors.HexColor("#0F2A3D")
+TEAL_MID = colors.HexColor("#2F6F9F")
+TEAL_SOFT = colors.HexColor("#E6EEF4")
+TEAL_FAINT = colors.HexColor("#F3F7FA")
+ACCENT = colors.HexColor("#B8741A")
+ACCENT_SOFT = colors.HexColor("#E8A33D")
+ACCENT_HEX = "#B8741A"
+MUTED = colors.HexColor("#5B6B78")
+RULE = colors.HexColor("#C9D6DF")
 NOTE_BG = colors.HexColor("#FCF3E6")
 NOTE_BORDER = colors.HexColor("#E4B57E")
 NOTE_TEXT = "#8A4512"
@@ -429,14 +436,14 @@ class BookHeading(Paragraph):
             return markup
         if self.kind == "chapter" and self.label:
             return (
-                f'<font name="Book-SansBold" size="10.5" color="#C2622A">'
+                f'<font name="Book-SansBold" size="10.5" color="{ACCENT_HEX}">'
                 f"{escape(self.label)}</font><br/>{title}"
             )
         if self.kind == "subheading":
             number = NUMBERED_SECTION.match(self.title)
             if number:
                 return (
-                    f'<font color="#C2622A">{escape(number.group(1))}</font>'
+                    f'<font color="{ACCENT_HEX}">{escape(number.group(1))}</font>'
                     f"&nbsp;&nbsp;{paragraph_markup(number.group(2))}"
                 )
         return title
@@ -724,10 +731,28 @@ def build_diagram(lines: list[str], width: float) -> list[Flowable]:
 def caption_paragraph(match: re.Match[str], style: dict[str, ParagraphStyle]) -> Paragraph:
     kind = match.group(1).capitalize()
     return Paragraph(
-        f'<font color="#C2622A">{escape(kind)} {escape(match.group(2))}</font>'
+        f'<font color="{ACCENT_HEX}">{escape(kind)} {escape(match.group(2))}</font>'
         f"&nbsp;&nbsp;{paragraph_markup(match.group(3))}",
         style["caption"],
     )
+
+
+def build_illustration(block: list[str], caption: Paragraph,
+                       width: float) -> list[Flowable]:
+    """Embed the vector illustration named by the ``@key`` line after a caption."""
+    key = ILLUSTRATION_KEY.match(block[0].strip()) if block else None
+    if not key or key.group(1) not in figures.FIGURES:
+        found = block[0].strip() if block else "(rien)"
+        raise ValueError(f"Illustration sans clé valide : {found}. "
+                         f"Clés possibles : {', '.join(figures.FIGURES)}")
+    drawing = figures.figure(key.group(1), width)
+    return [
+        CondPageBreak(drawing.height + 14 * mm),
+        Spacer(1, 4),
+        drawing,
+        caption,
+        Spacer(1, 8),
+    ]
 
 
 def strip_preamble(lines: list[str]) -> list[str]:
@@ -812,7 +837,10 @@ def parse_lines(lines: list[str], style: dict[str, ParagraphStyle],
         if not paragraph and (match := CAPTION.match(stripped)):
             caption = caption_paragraph(match, style)
             index += 1
-            if match.group(1).upper() in {"SCHÉMA", "FIGURE"}:
+            if match.group(1).upper() == "ILLUSTRATION":
+                block, index = take_block(lines, index)
+                story.extend(build_illustration(block, caption, width))
+            elif match.group(1).upper() in {"SCHÉMA", "FIGURE"}:
                 block, index = take_block(lines, index)
                 if block and "|" in block[0] and not any(
                     c in "".join(block) for c in DIAGRAM_CHARS + "+v"
@@ -979,36 +1007,32 @@ def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
     style = styles()
     canvas.saveState()
     canvas.setFillColor(TEAL)
-    canvas.rect(0, PAGE_HEIGHT * 0.36, PAGE_WIDTH, PAGE_HEIGHT * 0.64, stroke=0, fill=1)
-    canvas.setFillColor(ACCENT)
-    canvas.rect(0, PAGE_HEIGHT * 0.36, PAGE_WIDTH, 3 * mm, stroke=0, fill=1)
-    canvas.setStrokeColor(colors.HexColor("#245F6D"))
-    canvas.setLineWidth(0.8)
-    for step in range(9):
-        radius = (30 + step * 14) * mm
-        canvas.circle(PAGE_WIDTH + 5 * mm, PAGE_HEIGHT - 10 * mm, radius, stroke=1, fill=0)
+    canvas.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, stroke=0, fill=1)
+    motif = figures.cover_motif(PAGE_WIDTH, PAGE_HEIGHT * 0.5,
+                                (PAGE_WIDTH * 0.68, PAGE_HEIGHT * 0.25))
+    renderPDF.draw(motif, canvas, 0, PAGE_HEIGHT * 0.5)
     canvas.setFillColor(ACCENT_SOFT)
     canvas.setFont("Book-SansBold", 10)
-    canvas.drawString(24 * mm, PAGE_HEIGHT - 34 * mm, cover["label"])
-    y = PAGE_HEIGHT - 70 * mm
+    canvas.drawString(24 * mm, PAGE_HEIGHT * 0.5 - 22 * mm, cover["label"])
+    y = PAGE_HEIGHT * 0.5 - 32 * mm
     for key in ("title", "subtitle"):
         paragraph = Paragraph(cover[key], style[key])
         _, height = paragraph.wrap(PAGE_WIDTH - 48 * mm, PAGE_HEIGHT)
         paragraph.drawOn(canvas, 24 * mm, y - height)
-        y -= height + 8 * mm
-    canvas.setFillColor(TEAL)
-    canvas.setFont("Book-SansBold", 13)
-    canvas.drawString(24 * mm, PAGE_HEIGHT * 0.36 - 20 * mm, cover["place"])
+        y -= height + 7 * mm
+    canvas.setFillColor(ACCENT_SOFT)
+    canvas.rect(24 * mm, y + 2 * mm, 18 * mm, 0.9 * mm, stroke=0, fill=1)
     note = Paragraph(cover["note"], ParagraphStyle(
         "CoverNote", parent=style["small"], fontSize=10, leading=14.5,
+        textColor=colors.HexColor("#B9C9D4"),
     ))
     _, height = note.wrap(PAGE_WIDTH - 48 * mm, PAGE_HEIGHT)
-    note.drawOn(canvas, 24 * mm, PAGE_HEIGHT * 0.36 - 26 * mm - height)
-    canvas.setStrokeColor(RULE)
+    note.drawOn(canvas, 24 * mm, y - 4 * mm - height)
+    canvas.setStrokeColor(colors.HexColor("#2F5A78"))
     canvas.setLineWidth(0.5)
     canvas.line(24 * mm, 26 * mm, PAGE_WIDTH - 24 * mm, 26 * mm)
-    canvas.setFillColor(MUTED)
-    canvas.setFont("Book-Sans", 9)
+    canvas.setFillColor(colors.white)
+    canvas.setFont("Book-SansBold", 10)
     canvas.drawString(24 * mm, 19 * mm, BOOK_AUTHOR)
     canvas.drawRightString(PAGE_WIDTH - 24 * mm, 19 * mm, cover["edition"])
     canvas.restoreState()

@@ -1050,42 +1050,64 @@ def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
     cover = doc.cover
     style = styles()
     ink = figures.INK_DARK
+    left, right = 24 * mm, PAGE_WIDTH - 24 * mm
     canvas.saveState()
     canvas.setFillColor(figures.PAPER)
     canvas.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, stroke=0, fill=1)
-    art_bottom = PAGE_HEIGHT * 0.485
-    art = figures.cover_plate(PAGE_WIDTH, PAGE_HEIGHT - art_bottom, margin=24 * mm)
-    renderPDF.draw(art, canvas, 0, art_bottom)
-    canvas.setFillColor(figures.TERRA)
-    canvas.setFont("Book-SansBold", 10)
-    canvas.drawString(24 * mm, art_bottom - 9 * mm, cover["label"])
-    y = art_bottom - 16 * mm
-    title_style = ParagraphStyle("CoverTitle", parent=style["title"], textColor=ink)
+    art_bottom = PAGE_HEIGHT * 0.44
+    renderPDF.draw(figures.cover_art(PAGE_WIDTH, PAGE_HEIGHT - art_bottom), canvas,
+                   0, art_bottom)
+
+    def spaced(x: float, y: float, value: str, colour: colors.Color,
+               anchor_right: bool = False) -> None:
+        canvas.saveState()
+        canvas.setFont("Book-SansBold", 8.5)
+        width = canvas.stringWidth(value, "Book-SansBold", 8.5) + 2.6 * (len(value) - 1)
+        text = canvas.beginText(x - width if anchor_right else x, y)
+        text.setCharSpace(2.6)
+        text.setFillColor(colour)
+        text.textOut(value)
+        canvas.drawText(text)
+        canvas.restoreState()
+
+    band_y = PAGE_HEIGHT - 16 * mm
+    spaced(left, band_y, cover["band"], figures.TERRA)
+    spaced(right, band_y, cover["label"], ink, anchor_right=True)
+
+    y = art_bottom - 2 * mm
+    title_style = ParagraphStyle("CoverTitle", parent=style["title"], fontSize=42,
+                                 leading=46, textColor=ink)
     subtitle_style = ParagraphStyle("CoverSubtitle", parent=style["subtitle"],
+                                    fontName="Book-SansBold", fontSize=19, leading=24,
                                     textColor=figures.SAGE)
-    for key, paragraph_style in (("title", title_style), ("subtitle", subtitle_style)):
+    tagline_style = ParagraphStyle("CoverTagline", fontName="Book-Italic", fontSize=14,
+                                   leading=19, textColor=colors.HexColor("#4E5B5E"))
+    for key, paragraph_style, gap in (("title", title_style, 4 * mm),
+                                      ("subtitle", subtitle_style, 9 * mm),
+                                      ("tagline", tagline_style, 0)):
+        if key == "tagline":
+            canvas.setFillColor(figures.TERRA)
+            canvas.rect(left, y, 28 * mm, 1.2 * mm, stroke=0, fill=1)
+            y -= 8 * mm
         paragraph = Paragraph(cover[key], paragraph_style)
-        _, height = paragraph.wrap(PAGE_WIDTH - 48 * mm, PAGE_HEIGHT)
-        paragraph.drawOn(canvas, 24 * mm, y - height)
-        y -= height + 7 * mm
-    canvas.setFillColor(figures.TERRA)
-    canvas.rect(24 * mm, y + 2 * mm, 18 * mm, 0.9 * mm, stroke=0, fill=1)
-    note = Paragraph(cover["note"], ParagraphStyle(
-        "CoverNote", parent=style["small"], fontSize=10, leading=14.5,
-        textColor=colors.HexColor("#4E5B5E"),
-    ))
-    _, height = note.wrap(PAGE_WIDTH - 48 * mm, PAGE_HEIGHT)
-    note.drawOn(canvas, 24 * mm, y - 4 * mm - height)
-    chain = figures.cover_chain(PAGE_WIDTH - 48 * mm)
-    renderPDF.draw(chain, canvas, 24 * mm, 28 * mm)
-    canvas.setStrokeColor(ink)
-    canvas.setLineWidth(0.5)
-    canvas.line(24 * mm, 24 * mm, PAGE_WIDTH - 24 * mm, 24 * mm)
+        _, height = paragraph.wrap(right - left, PAGE_HEIGHT)
+        paragraph.drawOn(canvas, left, y - height)
+        y -= height + gap
+
+    canvas.setStrokeColor(mix_paper(ink, 0.3))
+    canvas.setLineWidth(0.6)
+    canvas.line(left, 30 * mm, right, 30 * mm)
     canvas.setFillColor(ink)
-    canvas.setFont("Book-SansBold", 10)
-    canvas.drawString(24 * mm, 17 * mm, BOOK_AUTHOR)
-    canvas.drawRightString(PAGE_WIDTH - 24 * mm, 17 * mm, cover["edition"])
+    canvas.setFont("Book-SansBold", 14)
+    canvas.drawString(left, 22 * mm, BOOK_AUTHOR)
+    canvas.setFillColor(colors.HexColor("#4E5B5E"))
+    canvas.setFont("Book-Sans", 9.5)
+    canvas.drawString(left, 16.5 * mm, cover["edition"])
     canvas.restoreState()
+
+
+def mix_paper(colour: colors.Color, alpha: float) -> colors.Color:
+    return figures.mix(colour, alpha, figures.PAPER)
 
 
 def begin_page(canvas: Canvas, doc: BookDocTemplate) -> None:
@@ -1273,31 +1295,18 @@ def build(
     register_fonts()
     style = styles()
     cover = {
-        "label": (
-            "EXTRAIT TECHNIQUE — BRIQUES, MATRICES SECTORIELLES, DÉPLOIEMENT"
-            if technical else
-            "ÉDITION COMPLÈTE — MÉTHODE, BRIQUES ET MATRICES"
-        ),
+        "band": "SPATIAL INTELLIGENCE",
+        "label": "EXTRAIT TECHNIQUE" if technical else "ÉDITION COMPLÈTE",
         "title": BOOK_TITLE,
         "subtitle": (
-            "Les briques de la boucle terrain<br/>Matrices sectorielles, "
-            "déploiement et maintenance"
-            if technical else
-            "La méthode Spatial Intelligence<br/>De l'atelier collaboratif "
-            "au déploiement terrain"
+            "Les briques de la boucle terrain" if technical else
+            "La méthode Spatial Intelligence"
+        ),
+        "tagline": (
+            "Matrices sectorielles, déploiement et maintenance" if technical else
+            "De l'atelier collaboratif au déploiement terrain"
         ),
         "place": BOOK_AUTHOR,
-        "note": (
-            "Chapitres de conception à consulter maillon par maillon et secteur "
-            "par secteur, fusion multimodale comprise. Ils complètent la méthode "
-            "d'atelier et ne remplacent "
-            "pas les validations locales ou professionnelles."
-            if technical else
-            "Fondements, méthode d'atelier, briques de la boucle terrain, "
-            "fusion de capteurs et de témoins de terrain (texte, image, son), "
-            "matrices sectorielles, déploiement et annexes. Les résultats de "
-            "terrain restent à valider par les personnes concernées."
-        ),
         "edition": "Édition de référence",
         "running": (
             "Penser l'Espace, Déployer le Réel — Extrait technique"

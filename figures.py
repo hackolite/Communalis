@@ -4,8 +4,8 @@ Every illustration is a reportlab ``Drawing`` built on the same visual
 identity as the author's RAG book: a night-blue panel, a faint hexagonal
 grid (H3-like), luminous white nodes and amber highlights. Drawings are
 embedded as vectors in the PDF and can be exported to SVG for the README.
-The cover has its own identity (warm paper, contour lines, sensor rings and
-converging witnesses) so that it is not mistaken for the RAG book.
+The cover keeps warm paper and contour lines, with the same hexagonal grid
+and a warm cluster around one situated cell.
 
 Colours are blended by hand over the navy background instead of relying on
 opacity, so that the PDF and SVG renderings stay identical.
@@ -1498,104 +1498,6 @@ def contour_segments(field: Callable[[float, float], float], width: float,
     return segments
 
 
-def cover_field(width: float, height: float, focus: Point, seed: int = 11,
-                fade_bottom: bool = True, layers: Sequence[Group] = ()) -> Drawing:
-    """Topographic field, sensor nodes and converging field witnesses.
-
-    Drawn on warm paper to set this book apart from the night-blue,
-    hexagonal identity of the RAG book: contour lines evoke the territory,
-    dashed rings the reach of sensors, and four glyphs (measure, text,
-    image, sound) converge on a single fused point.
-    """
-    drawing = Drawing(width, height)
-    rng = random.Random(seed)
-    peaks = [(focus[0], focus[1], 1.0, 120.0)] + [
-        (rng.uniform(0, width), rng.uniform(height * 0.2, height), rng.uniform(0.4, 0.9),
-         rng.uniform(70, 150))
-        for _ in range(6)
-    ]
-
-    def field(x: float, y: float) -> float:
-        return sum(a * math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * s * s))
-                   for px, py, a, s in peaks)
-
-    def fade(y: float) -> float:
-        if not fade_bottom:
-            return 1.0
-        return min(1.0, max(0.0, (y - height * 0.04) / (height * 0.3)))
-
-    for index, level in enumerate([0.08 + 0.075 * k for k in range(14)]):
-        tone = SAGE if index % 4 else TERRA
-        for (x1, y1), (x2, y2) in contour_segments(field, width, height, level, 9.0):
-            alpha = (0.42 if index % 4 else 0.5) * fade((y1 + y2) / 2)
-            inside = all(0 <= x <= width and 0 <= y <= height
-                         for x, y in ((x1, y1), (x2, y2)))
-            if alpha > 0.02 and inside:
-                drawing.add(Line(x1, y1, x2, y2, strokeColor=mix(tone, alpha, PAPER),
-                                 strokeWidth=0.55 if index % 4 else 0.8))
-
-    streets = [((0, height * 0.62), (width, height * 0.78)),
-               ((width * 0.18, height), (width * 0.42, height * 0.12)),
-               ((width * 0.7, height), (width * 0.92, height * 0.18))]
-    for (x1, y1), (x2, y2) in streets:
-        drawing.add(Line(x1, y1, x2, y2, strokeColor=mix(INK_DARK, 0.12, PAPER),
-                         strokeWidth=5))
-    for layer in layers:
-        drawing.add(layer)
-
-    nodes = [(rng.uniform(30, width - 30), rng.uniform(height * 0.3, height - 30))
-             for _ in range(9)]
-    for x, y in nodes:
-        for radius in (14, 26):
-            drawing.add(Circle(x, y, radius, fillColor=None, strokeDashArray=(2, 2.5),
-                               strokeColor=mix(TERRA, 0.45 * fade(y), PAPER),
-                               strokeWidth=0.6))
-        drawing.add(Line(x, y, *focus, strokeColor=mix(INK_DARK, 0.3 * fade(y), PAPER),
-                         strokeWidth=0.5, strokeDashArray=(1, 2.5)))
-        drawing.add(Circle(x, y, 2.6, fillColor=mix(INK_DARK, fade(y), PAPER),
-                           strokeColor=None))
-
-    def frame(x: float, y: float) -> None:
-        drawing.add(Rect(x - 15, y - 15, 30, 30, rx=4, ry=4, fillColor=PAPER,
-                         strokeColor=INK_DARK, strokeWidth=0.9))
-
-    witnesses = [(focus[0] - 150, focus[1] + 95), (focus[0] + 120, focus[1] + 120),
-                 (focus[0] - 175, focus[1] - 35), (focus[0] + 150, focus[1] - 10)]
-    for x, y in witnesses:
-        drawing.add(Line(x, y, *focus, strokeColor=TERRA, strokeWidth=0.9))
-    (mx, my), (tx, ty), (ix, iy), (sx, sy) = witnesses
-    frame(mx, my)
-    for radius in (5, 9, 13):
-        points = [(mx - 6 + radius * math.cos(math.radians(a)),
-                   my + radius * math.sin(math.radians(a))) for a in range(-40, 41, 8)]
-        for (x1, y1), (x2, y2) in zip(points, points[1:]):
-            drawing.add(Line(x1, y1, x2, y2, strokeColor=INK_DARK, strokeWidth=0.9))
-    drawing.add(Circle(mx - 6, my, 1.8, fillColor=INK_DARK, strokeColor=None))
-    frame(tx, ty)
-    for k, length in enumerate((18, 18, 12, 15)):
-        drawing.add(Line(tx - 9, ty + 7.5 - k * 5, tx - 9 + length, ty + 7.5 - k * 5,
-                         strokeColor=INK_DARK, strokeWidth=1.1))
-    frame(ix, iy)
-    drawing.add(Polygon([ix - 11, iy - 9, ix - 3, iy + 3, ix + 2, iy - 2, ix + 6,
-                         iy + 2, ix + 11, iy - 9], fillColor=SAGE, strokeColor=None))
-    drawing.add(Circle(ix + 6, iy + 7, 2.4, fillColor=TERRA, strokeColor=None))
-    frame(sx, sy)
-    for k, h in enumerate((3, 7, 11, 6, 9, 4, 2)):
-        bx = sx - 10.5 + k * 3.5
-        drawing.add(Line(bx, sy - h, bx, sy + h, strokeColor=INK_DARK, strokeWidth=1.4))
-
-    for radius, alpha in ((34, 0.18), (22, 0.35)):
-        drawing.add(Circle(*focus, radius, fillColor=mix(TERRA, alpha, PAPER),
-                           strokeColor=None))
-    drawing.add(Circle(*focus, 46, fillColor=None, strokeColor=TERRA, strokeWidth=0.8))
-    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-        drawing.add(Line(focus[0] + dx * 50, focus[1] + dy * 50,
-                         focus[0] + dx * 60, focus[1] + dy * 60,
-                         strokeColor=TERRA, strokeWidth=1.1))
-    drawing.add(Circle(*focus, 7, fillColor=TERRA, strokeColor=PAPER, strokeWidth=1.5))
-    return drawing
-
-
 def rotated_rect(cx: float, cy: float, w: float, h: float, angle: float
                  ) -> list[float]:
     cos, sin = math.cos(angle), math.sin(angle)
@@ -1605,230 +1507,123 @@ def rotated_rect(cx: float, cy: float, w: float, h: float, angle: float
     return points
 
 
-def cover_plate(width: float, height: float, margin: float = 46.0,
-                seed: int = 11) -> Drawing:
-    """The cover art as a map plate: the field framed like an atlas sheet.
+def cover_art(width: float, height: float, seed: int = 11) -> Drawing:
+    """Full-bleed cover art, without any text.
 
-    The territory (contours, streets, building blocks, hexagonal cells) sits
-    inside a graduated neatline with grid references, a north arrow and a
-    scale bar. Sensor rings, the four field witnesses (measure, text, image,
-    sound) and the hot and cold loops converge on a single situated point; a
-    cartouche carries the keywords and the E·I·M rule of the book.
+    Warm paper and contour lines carry the territory; a street grid with
+    building blocks gives the urban fabric; a hexagonal grid (H3-like) lays
+    the spatial index over it. Sensor nodes converge on one situated cell
+    whose neighbourhood warms up, echoing the RAG book's query cluster.
+    Everything fades towards the bottom so the title block stays clean.
     """
     drawing = Drawing(width, height)
-    x0, y0 = margin, 14.0
-    w, h = width - 2 * margin, height - margin - y0
-    focus = (w * 0.6, h * 0.52)
-    rng = random.Random(seed + 3)
-    ink = lambda alpha: mix(INK_DARK, alpha, PAPER)  # noqa: E731
+    drawing.add(Rect(0, 0, width, height, fillColor=PAPER, strokeColor=None))
+    rng = random.Random(seed)
+    radius = 17.0
+    col_step, row_step = 1.5 * radius, math.sqrt(3) * radius
+    # Snap the focus on a cell centre so the warm cluster aligns with the grid.
+    fcol, frow = round(width * 0.64 / col_step), round(height * 0.56 / row_step)
+    focus = (fcol * col_step,
+             frow * row_step + (row_step / 2 if fcol % 2 else 0))
 
-    streets = [((0, h * 0.62), (w, h * 0.78)),
-               ((w * 0.18, h), (w * 0.42, h * 0.12)),
-               ((w * 0.7, h), (w * 0.92, h * 0.18))]
-    blocks = Group()
-    for (sx1, sy1), (sx2, sy2) in streets:
-        length = math.hypot(sx2 - sx1, sy2 - sy1)
-        angle = math.atan2(sy2 - sy1, sx2 - sx1)
+    def fade(y: float) -> float:
+        bottom = min(1.0, max(0.0, (y - height * 0.02) / (height * 0.42)))
+        top = min(1.0, max(0.0, (height - y - 30) / 40))
+        return bottom * (0.35 + 0.65 * top)
+
+    peaks = [(focus[0], focus[1], 1.0, 120.0)] + [
+        (rng.uniform(0, width), rng.uniform(height * 0.25, height),
+         rng.uniform(0.4, 0.9), rng.uniform(70, 150))
+        for _ in range(6)
+    ]
+
+    def relief(x: float, y: float) -> float:
+        return sum(a * math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * s * s))
+                   for px, py, a, s in peaks)
+
+    for index, level in enumerate([0.08 + 0.075 * k for k in range(14)]):
+        tone = SAGE if index % 4 else TERRA
+        for (x1, y1), (x2, y2) in contour_segments(relief, width, height, level, 9.0):
+            alpha = (0.32 if index % 4 else 0.4) * fade((y1 + y2) / 2)
+            if alpha > 0.02:
+                drawing.add(Line(x1, y1, x2, y2, strokeColor=mix(tone, alpha, PAPER),
+                                 strokeWidth=0.5 if index % 4 else 0.75))
+
+    streets = [((-10, height * 0.34), (width + 10, height * 0.5)),
+               ((width * 0.16, height + 10), (width * 0.4, -10)),
+               ((width * 0.82, height + 10), (width * 0.98, height * 0.05))]
+    for (x1, y1), (x2, y2) in streets:
+        length = math.hypot(x2 - x1, y2 - y1)
+        angle = math.atan2(y2 - y1, x2 - x1)
         nx, ny = -math.sin(angle), math.cos(angle)
-        t = 10.0
-        while t < length - 10:
-            bw, bh = rng.uniform(9, 17), rng.uniform(6, 10)
+        steps = int(length / 10)
+        for k in range(steps):
+            ax, ay = x1 + (x2 - x1) * k / steps, y1 + (y2 - y1) * k / steps
+            bx, by = (x1 + (x2 - x1) * (k + 1) / steps,
+                      y1 + (y2 - y1) * (k + 1) / steps)
+            drawing.add(Line(ax, ay, bx, by,
+                             strokeColor=mix(INK_DARK, 0.08 * fade(ay), PAPER),
+                             strokeWidth=6))
+        t = 8.0
+        while t < length - 8:
+            bw, bh = rng.uniform(10, 18), rng.uniform(7, 11)
+            sx = x1 + (x2 - x1) * (t + bw / 2) / length
+            sy = y1 + (y2 - y1) * (t + bw / 2) / length
             for side in (-1, 1):
-                if rng.random() < 0.28:
+                if rng.random() < 0.3:
                     continue
-                off = side * (bh / 2 + 5.5)
-                cx = sx1 + (sx2 - sx1) * t / length + nx * off
-                cy = sy1 + (sy2 - sy1) * t / length + ny * off
-                if math.hypot(cx - focus[0], cy - focus[1]) < 62:
+                off = side * (bh / 2 + 6)
+                cx, cy = sx + nx * off, sy + ny * off
+                if math.hypot(cx - focus[0], cy - focus[1]) < 2.2 * radius:
                     continue
-                if not (6 < cx < w - 6 and 6 < cy < h - 6):
-                    continue
-                blocks.add(Polygon(rotated_rect(cx, cy, bw, bh, angle),
-                                   fillColor=ink(0.1), strokeColor=ink(0.22),
-                                   strokeWidth=0.35))
-            t += bw + rng.uniform(2.5, 5)
+                alpha = fade(cy)
+                if alpha > 0.05:
+                    drawing.add(Polygon(rotated_rect(cx, cy, bw, bh, angle),
+                                        fillColor=mix(INK_DARK, 0.1 * alpha, PAPER),
+                                        strokeColor=mix(INK_DARK, 0.2 * alpha, PAPER),
+                                        strokeWidth=0.35))
+            t += bw + rng.uniform(3, 6)
 
-    cells = Group()
-    radius = 11.0
-    col, row = 1.5 * radius, math.sqrt(3) * radius
-    for i in range(-8, 9):
-        for j in range(-6, 7):
-            cx = focus[0] + i * col
-            cy = focus[1] + j * row + (row / 2 if i % 2 else 0)
-            d = math.hypot(cx - focus[0], cy - focus[1])
-            if d > 100 or d < 50:
+    for col in range(-1, int(width / col_step) + 2):
+        for row in range(-1, int(height / row_step) + 2):
+            cx = col * col_step
+            cy = row * row_step + (row_step / 2 if col % 2 else 0)
+            alpha = fade(cy)
+            if alpha < 0.03:
                 continue
-            heat = max(0.0, 1 - d / 100)
-            tone = TERRA if rng.random() < 0.3 else SAGE
-            fill = mix(tone, 0.06 + 0.2 * heat, PAPER) if rng.random() < 0.18 + heat \
-                else None
-            cells.add(Polygon(hexagon_points(cx, cy, radius * 0.96),
-                              fillColor=fill, strokeColor=mix(SAGE, 0.12 + 0.3 * heat, PAPER),
-                              strokeWidth=0.4))
-    field = cover_field(w, h, focus, seed, fade_bottom=False, layers=(blocks, cells))
-    plate = Group(transform=(1, 0, 0, 1, x0, y0))
-    for shape in field.contents:
-        plate.add(shape)
-    drawing.add(plate)
-    overlay = Group(transform=(1, 0, 0, 1, x0, y0))
-    fx, fy = focus
+            ring = math.hypot(cx - focus[0], cy - focus[1]) / row_step
+            if ring < 0.5:
+                fill = mix(TERRA, 0.75, PAPER)
+            elif ring < 1.5:
+                fill = mix(TERRA, 0.4 if rng.random() < 0.6 else 0.25, PAPER)
+            elif ring < 2.6:
+                fill = mix(TERRA, 0.12, PAPER) if rng.random() < 0.7 else None
+            elif rng.random() < 0.07:
+                fill = mix(SAGE, 0.16 * alpha, PAPER)
+            else:
+                fill = None
+            edge = mix(TERRA, 0.55, PAPER) if ring < 2.6 else mix(SAGE, 0.3 * alpha, PAPER)
+            drawing.add(Polygon(hexagon_points(cx, cy, radius * 0.94), fillColor=fill,
+                                strokeColor=edge, strokeWidth=0.45))
 
-    def arc(r: float, start: float, end: float, colour: colors.Color, width_: float,
-            dash: Sequence[float] | None) -> None:
-        points = [(fx + r * math.cos(math.radians(start + (end - start) * k / 40)),
-                   fy + r * math.sin(math.radians(start + (end - start) * k / 40)))
-                  for k in range(41)]
-        for (ax, ay), (bx, by) in zip(points, points[1:]):
-            overlay.add(Line(ax, ay, bx, by, strokeColor=colour, strokeWidth=width_,
-                             strokeDashArray=dash))
-        (px, py), (qx, qy) = points[-2], points[-1]
-        a = math.atan2(qy - py, qx - px)
-        overlay.add(Polygon([qx, qy,
-                             qx + 5 * math.cos(a + 2.65), qy + 5 * math.sin(a + 2.65),
-                             qx + 5 * math.cos(a - 2.65), qy + 5 * math.sin(a - 2.65)],
-                            fillColor=colour, strokeColor=None))
-
-    arc(70, 200, 330, TERRA, 1.1, None)
-    arc(104, 215, 320, SAGE, 0.9, (3, 2.5))
-    overlay.add(String(fx + 70 * math.cos(math.radians(338)) + 4,
-                       fy + 70 * math.sin(math.radians(338)) - 3, "boucle chaude",
-                       fontName="Book-Italic", fontSize=6.5, fillColor=TERRA))
-    overlay.add(String(fx + 104 * math.cos(math.radians(326)) + 4,
-                       fy + 104 * math.sin(math.radians(326)) - 4, "boucle froide",
-                       fontName="Book-Italic", fontSize=6.5, fillColor=SAGE))
-    witnesses = [((fx - 150, fy + 95), "MESURE"), ((fx + 120, fy + 120), "TEXTE"),
-                 ((fx - 175, fy - 35), "IMAGE"), ((fx + 150, fy - 10), "SON")]
-    for (wx, wy), name in witnesses:
-        overlay.add(String(wx, wy - 25, name, fontName="Book-SansBold", fontSize=5.8,
-                           fillColor=INK_DARK, textAnchor="middle"))
-    overlay.add(String(fx, fy - 24, "ICI", fontName="Book-SansBold", fontSize=7.5,
-                       fillColor=INK_DARK, textAnchor="middle"))
-    overlay.add(String(fx, fy - 33, "un lieu, un moment", fontName="Book-Italic",
-                       fontSize=6, fillColor=INK_DARK, textAnchor="middle"))
-    # North arrow.
-    nx_, ny_ = 24, h - 40
-    overlay.add(Polygon([nx_, ny_ + 16, nx_ - 5, ny_ - 6, nx_, ny_ - 2],
-                        fillColor=INK_DARK, strokeColor=None))
-    overlay.add(Polygon([nx_, ny_ + 16, nx_ + 5, ny_ - 6, nx_, ny_ - 2],
-                        fillColor=PAPER, strokeColor=INK_DARK, strokeWidth=0.6))
-    overlay.add(String(nx_, ny_ + 20, "N", fontName="Book-SansBold", fontSize=7.5,
-                       fillColor=INK_DARK, textAnchor="middle"))
-    # Scale bar.
-    sx, sy = 14, 16
-    for k in range(4):
-        overlay.add(Rect(sx + k * 16, sy, 16, 3.2, strokeColor=INK_DARK,
-                         strokeWidth=0.5, fillColor=INK_DARK if k % 2 == 0 else PAPER))
-    for k, value in ((0, "0"), (2, "50"), (4, "100 m")):
-        overlay.add(String(sx + k * 16, sy + 6, value, fontName="Book-Sans",
-                           fontSize=5.5, fillColor=INK_DARK, textAnchor="middle"))
-    drawing.add(overlay)
-
-    # Neatline with a graduated border, grid references outside.
-    drawing.add(Rect(x0, y0, w, h, fillColor=None, strokeColor=INK_DARK,
-                     strokeWidth=0.9))
-    band = 4.0
-    drawing.add(Rect(x0 - band, y0 - band, w + 2 * band, h + 2 * band, fillColor=None,
-                     strokeColor=INK_DARK, strokeWidth=0.4))
-    step = 28.35
-    for k in range(int(w / step) + 1):
-        if k % 2 == 0:
-            a, b = x0 + k * step, min(x0 + (k + 1) * step, x0 + w)
-            drawing.add(Rect(a, y0 + h, b - a, band, fillColor=INK_DARK, strokeColor=None))
-            drawing.add(Rect(a, y0 - band, b - a, band, fillColor=INK_DARK,
-                             strokeColor=None))
-    for k in range(int(h / step) + 1):
-        if k % 2 == 0:
-            a, b = y0 + k * step, min(y0 + (k + 1) * step, y0 + h)
-            drawing.add(Rect(x0 - band, a, band, b - a, fillColor=INK_DARK,
-                             strokeColor=None))
-            drawing.add(Rect(x0 + w, a, band, b - a, fillColor=INK_DARK, strokeColor=None))
-    columns = "ABCDEF"
-    for k, letter in enumerate(columns):
-        x = x0 + w * (k + 0.5) / len(columns)
-        drawing.add(String(x, y0 + h + band + 5, letter, fontName="Book-SansBold",
-                           fontSize=6.5, fillColor=ink(0.65), textAnchor="middle"))
-        if k:
-            drawing.add(Line(x0 + w * k / len(columns), y0, x0 + w * k / len(columns),
-                             y0 + h, strokeColor=ink(0.1), strokeWidth=0.35,
-                             strokeDashArray=(1, 3)))
-    rows = 4
-    for k in range(rows):
-        y = y0 + h - h * (k + 0.5) / rows
-        drawing.add(String(x0 - band - 6, y - 2.5, str(k + 1), fontName="Book-SansBold",
-                           fontSize=6.5, fillColor=ink(0.65), textAnchor="middle"))
-        drawing.add(String(x0 + w + band + 6, y - 2.5, str(k + 1),
-                           fontName="Book-SansBold", fontSize=6.5, fillColor=ink(0.65),
-                           textAnchor="middle"))
-        if k:
-            drawing.add(Line(x0, y0 + h * k / rows, x0 + w, y0 + h * k / rows,
-                             strokeColor=ink(0.1), strokeWidth=0.35,
-                             strokeDashArray=(1, 3)))
-
-    # Cartouche: keywords and the E·I·M rule.
-    cw, ch = 178.0, 50.0
-    cx, cy = x0 + w - cw - 10, y0 + 10
-    drawing.add(Rect(cx, cy, cw, ch, fillColor=PAPER, strokeColor=INK_DARK,
-                     strokeWidth=0.8))
-    drawing.add(Rect(cx, cy + ch - 14, cw, 14, fillColor=INK_DARK, strokeColor=None))
-    drawing.add(String(cx + cw / 2, cy + ch - 9.8,
-                       "SPATIAL INTELLIGENCE · SENSOR FUSION · EDGE AI",
-                       fontName="Book-SansBold", fontSize=6, fillColor=PAPER,
-                       textAnchor="middle"))
-    chips = (("E", "énergie", "moins", SAGE), ("I", "information", "moins", SAGE),
-             ("M", "matière", "moins", SAGE))
-    for k, (letter, name, rule, colour) in enumerate(chips):
-        px = cx + 30 + k * (cw - 60) / 2
-        py = cy + 19
-        drawing.add(Circle(px, py, 7.5, fillColor=colour, strokeColor=None))
-        drawing.add(String(px, py - 2.6, letter, fontName="Book-SansBold", fontSize=7.5,
-                           fillColor=PAPER, textAnchor="middle"))
-        drawing.add(String(px + 9.5, py + 1, "−", fontName="Book-SansBold",
-                           fontSize=7, fillColor=colour))
-        drawing.add(String(px, py - 15, f"{name} {rule}", fontName="Book-Sans",
-                           fontSize=5.3, fillColor=INK_DARK, textAnchor="middle"))
-    return drawing
-
-
-def cover_chain(width: float) -> Drawing:
-    """The boucle terrain as a thin strip of labelled stations for the cover."""
-    names = ("Énergie", "Capteur", "Transmission", "Modèle", "Trigger", "Action")
-    drawing = Drawing(width, 30)
-    gap = 14.0
-    widths = [stringWidth(name, "Book-SansBold", 7) + 16 for name in names]
-    spare = (width - sum(widths) - gap * (len(names) - 1)) / len(names)
-    widths = [value + spare for value in widths]
-    x, y, centres = 0.0, 14.0, []
-    for k, (name, w) in enumerate(zip(names, widths)):
-        accent = k in (0, len(names) - 1)
-        drawing.add(Rect(x, y, w, 15, rx=7.5, ry=7.5,
-                         fillColor=mix(TERRA, 0.12, PAPER) if accent else PAPER,
-                         strokeColor=TERRA if accent else SAGE, strokeWidth=0.7))
-        drawing.add(String(x + w / 2, y + 4.6, name, fontName="Book-SansBold",
-                           fontSize=7, fillColor=TERRA if accent else SAGE,
-                           textAnchor="middle"))
-        centres.append(x + w / 2)
-        if k < len(names) - 1:
-            ax = x + w + 2.5
-            drawing.add(Line(ax, y + 7.5, ax + gap - 5, y + 7.5, strokeColor=SAGE,
-                             strokeWidth=0.7))
-            drawing.add(Polygon([ax + gap - 5, y + 9.8, ax + gap - 1.5, y + 7.5,
-                                 ax + gap - 5, y + 5.2], fillColor=SAGE, strokeColor=None))
-        x += w + gap
-    first, last = centres[0], centres[-1]
-    drawing.add(Line(last, y, last, 5, strokeColor=TERRA, strokeWidth=0.7,
-                     strokeDashArray=(2, 2)))
-    drawing.add(Line(last, 5, first, 5, strokeColor=TERRA, strokeWidth=0.7,
-                     strokeDashArray=(2, 2)))
-    drawing.add(Line(first, 5, first, y - 3.5, strokeColor=TERRA, strokeWidth=0.7,
-                     strokeDashArray=(2, 2)))
-    drawing.add(Polygon([first - 2.3, y - 3.5, first, y, first + 2.3, y - 3.5],
-                        fillColor=TERRA, strokeColor=None))
-    label = "effet observé sur le lieu"
-    lw = stringWidth(label, "Book-Italic", 6.2) + 8
-    mid = (first + last) / 2
-    drawing.add(Rect(mid - lw / 2, 1, lw, 8, fillColor=PAPER, strokeColor=None))
-    drawing.add(String(mid, 3, label, fontName="Book-Italic", fontSize=6.2,
-                       fillColor=TERRA, textAnchor="middle"))
+    nodes = []
+    while len(nodes) < 16:
+        x, y = rng.uniform(16, width - 16), rng.uniform(height * 0.28, height - 40)
+        if math.hypot(x - focus[0], y - focus[1]) > 1.6 * radius:
+            nodes.append((x, y))
+    nearest = sorted(nodes, key=lambda p: math.hypot(p[0] - focus[0], p[1] - focus[1]))
+    for x, y in nearest[:6]:
+        drawing.add(Line(x, y, *focus, strokeColor=TERRA, strokeWidth=0.8))
+    for k, (x, y) in enumerate(nodes):
+        alpha = fade(y)
+        if k % 3 == 0:
+            drawing.add(Circle(x, y, 13, fillColor=None, strokeDashArray=(2, 2.5),
+                               strokeColor=mix(SAGE, 0.5 * alpha, PAPER),
+                               strokeWidth=0.5))
+        drawing.add(Circle(x, y, 2.4, fillColor=mix(INK_DARK, 0.85 * alpha, PAPER),
+                           strokeColor=PAPER, strokeWidth=0.8))
+    drawing.add(Circle(*focus, 10, fillColor=None, strokeColor=TERRA, strokeWidth=1.4))
+    drawing.add(Circle(*focus, 4.6, fillColor=TERRA, strokeColor=PAPER, strokeWidth=1.2))
     return drawing
 
 

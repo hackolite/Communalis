@@ -181,13 +181,13 @@ Schéma C.5 — Chaîne d'action autorisée
 arrêt, panne de communication, reprise et preuve du test protégé. Le
 modèle ne dispose pas d'un accès direct à l'actionneur.
 
-C6. Arbitrer un bilan E·I·M·S
+C6. Arbitrer un bilan E·I·M
 
 Pour chaque maillon, posez les questions dans l'ordre : l'information
 d'abord, car une donnée évitée économise aussi l'énergie et la matière
 qui l'auraient produite, transmise et gardée.
 
-Schéma C.6 — Arbitrer un bilan E·I·M·S
+Schéma C.6 — Arbitrer un bilan E·I·M
 
   flowchart LR
   %%{init: {"flowchart": {"wrappingWidth": 108}}}%%
@@ -209,15 +209,15 @@ Schéma C.6 — Arbitrer un bilan E·I·M·S
   q3 -->|oui| veille
   q3 -->|non| wh
   end
-  subgraph ms [Matière, puis source]
+  subgraph ms [Matière, au plus près]
   direction TB
   q4{"Réutilisable ?<br/>matériel déjà présent"}
   reemp["Réemploi<br/>état et réparabilité<br/>vérifiés"]:::ok
   std["Standard<br/>réparable, sans<br/>surdimensionnement,<br/>fin de vie prévue"]
-  q5{"Source locale ?<br/>sur place"}
-  loc["Local<br/>énergie, données,<br/>achat, compétences"]:::ok
+  q5{"Trouvable près du lieu ?<br/>achat, réparation"}
+  loc["Local<br/>fournisseur, atelier,<br/>réparateur du territoire"]:::ok
   proche["Plus proche<br/>exception justifiée"]
-  fin(["Bilan noté<br/>E − · I − · M − · S local"]):::accent
+  fin(["Bilan noté<br/>E − · I − · M −"]):::accent
   q4 -->|oui| reemp
   q4 -->|non| std
   reemp & std --> q5
@@ -228,8 +228,8 @@ Schéma C.6 — Arbitrer un bilan E·I·M·S
   veille & wh ==> q4
 
 À documenter : décision servie par chaque grandeur, consommation estimée
-puis mesurée, matériel réemployé, fin de vie, sources locales retenues
-et exceptions justifiées, date de revue. Voir aussi le tableau 2.4.
+puis mesurée, matériel réemployé, fin de vie, fournisseurs et réparateurs
+locaux retenus et exceptions justifiées, date de revue. Voir aussi le tableau 2.4.
 
 C7. Objet et mobilier — emplacement de plan à établir
 
@@ -330,19 +330,20 @@ Avant une action physique
 □ Décision tracée : maintenir, modifier, étendre, retirer.
 □ Inventaire, responsables, sauvegardes et licences à jour.
 
-Check-list — Bilan E·I·M·S d'un nœud
+Check-list — Bilan E·I·M d'un nœud
 
 □ Énergie : la consommation est estimée en Wh/jour, puis mesurée sur le lieu.
 □ Énergie : le nœud dort en veille profonde et se réveille sur événement ; rien n'est allumé « au cas où ».
 □ Énergie : le calcul sur le nœud n'est retenu que s'il évite de transmettre.
+□ Énergie : l'énergie vient du lieu autant que possible (réseau existant, soleil capté sur place).
 □ Information : chaque grandeur mesurée sert une décision nommée.
-□ Information : le nœud transmet des événements ou des résumés agrégés à la source, pas des flux bruts.
+□ Information : le nœud transmet des événements ou des résumés agrégés sur le nœud, pas des flux bruts ; les données sont traitées et gardées sur place.
 □ Information : la durée de conservation et la date d'effacement sont fixées ; aucune donnée personnelle inutile.
 □ Matière : le matériel déjà présent sur le lieu a été inventorié avant tout achat.
 □ Matière : les composants sont standards, réparables, non surdimensionnés, avec pièces détachées identifiées.
 □ Matière : la fin de vie est prévue (démontage, recyclage, responsable du retrait).
-□ Source : énergie, données, matériel et compétences viennent du lieu autant que possible ; chaque exception est justifiée.
-□ Le bilan E·I·M·S est noté sur chaque fiche de maillon (F2), avec une date de revue.
+□ Matière : le matériel est acheté, entretenu et réparé près du lieu ; chaque exception est justifiée.
+□ Le bilan E·I·M est noté sur chaque fiche de maillon (F2), avec une date de revue.
 
 ANNEXE F — GABARITS
 
@@ -369,10 +370,9 @@ Grandeur de référence (watts, incertitude, portée, erreur, délai, effet) : [
 Mode de défaillance et conduite à tenir : [à compléter]
 Test prévu (protocole, date, personnes) : [à compléter]
 Résultat observé : [RÉSULTATS TERRAIN À INSÉRER]
-Énergie (moins) — Wh/jour estimés puis mesurés, veille, réveil : [à compléter]
-Information (moins) — décision servie, événements, effacement : [à compléter]
-Matière (moins) — réemploi, pièces détachées, fin de vie : [à compléter]
-Source (local) — énergie, données, matériel, compétences : [à compléter]
+Énergie (moins, local) — Wh/jour estimés puis mesurés, veille, énergie du lieu : [à compléter]
+Information (moins, local) — décision servie, événements, traitement sur place, effacement : [à compléter]
+Matière (moins, local) — réemploi, pièces détachées, réparateur proche, fin de vie : [à compléter]
 Date de revue : [à définir]
 
 F3. Registre des triggers
@@ -422,10 +422,10 @@ Action froide : décision lente prise par des personnes après analyse des
 séries : aménagement, politique, organisation, retrait.
 Anonymisation : traitement visant à empêcher l'identification ; son
 efficacité dépend du contexte et ne peut pas être simplement présumée.
-Bilan E·I·M·S : lecture d'un nœud ou d'une boucle selon quatre
-dimensions — Énergie, Information, Matière, Source : le moins possible
-d'énergie, d'information et de matière, la source la plus locale
-possible ; notation rapide « E − · I − · M − · S local ».
+Bilan E·I·M : lecture d'un nœud ou d'une boucle selon trois
+dimensions — Énergie, Information, Matière : le moins possible, et le
+plus local possible ; notation rapide « E − · I − · M − ». Sources en
+annexe H.
 BMS : système de gestion d'une batterie ; il ne remplace pas toutes les
 protections ni l'expertise d'installation.
 Boucle chaude : chaîne donnée fraîche → trigger immédiat → action chaude,
@@ -490,11 +490,8 @@ doit permettre, pour qui, et de ce qui changera.
 Situation vécue : phrase d'entrée de la méthode : un lieu, des personnes,
 un moment, une gêne ou un risque.
 Sobriété informationnelle : principe qui consiste à ne mesurer que ce
-qui sert une décision, à résumer à la source, à transmettre des
+qui sert une décision, à résumer sur le nœud, à transmettre des
 événements plutôt que des flux, à conserver peu et à effacer à date.
-Source locale : origine située sur le lieu, ou au plus près, de
-l'énergie, des données, du matériel, des compétences et du savoir que
-mobilise un nœud ; la quatrième dimension du bilan E·I·M·S.
 Synchronisation différée : remontée des données par paquets, quand le lien
 existe, acceptée par la boucle froide.
 Traçabilité : possibilité de relier une donnée ou une décision à son
@@ -560,7 +557,7 @@ Conception centrée humain et innovation frugale
   Fonde le déploiement frugal, les composants remplaçables et la
   responsabilité locale.
 
-Sobriété, low-tech et bilan E·I·M·S
+Sobriété et low-tech, cadre du bilan E·I·M
 
 • E. F. Schumacher, Small is Beautiful: A Study of Economics as if People
   Mattered, Blond & Briggs, 1973. Technologie « intermédiaire », à
@@ -569,22 +566,73 @@ Sobriété, low-tech et bilan E·I·M·S
 • Ivan Illich, La Convivialité, Seuil, 1973. L'outil convivial, que
   chacun peut comprendre, réparer et maîtriser, contre l'outil qui rend
   dépendant. Fonde la réparabilité, l'entretien par les personnes du
-  lieu et la dimension Source du bilan E·I·M·S.
-• Philippe Bihouix, L'Âge des low tech : vers une civilisation
-  techniquement soutenable, Seuil, 2014. Les limites des ressources
-  minérales, le recyclage imparfait et l'intérêt de technologies sobres,
-  robustes et réparables. Fonde la dimension Matière : réemploi,
-  composants standards, fin de vie prévue.
-• ADEME et Arcep, Évaluation de l'impact environnemental du numérique en
-  France, 2022. [À ACTUALISER — édition la plus récente.] Poids des
-  terminaux, des réseaux et des centres de données dans l'empreinte du
-  numérique. Fonde la sobriété informationnelle et la préférence pour le
-  calcul et la conservation sur place.
+  lieu et la règle « le moins, mais d'ici ».
+
+Bilan E·I·M, énergie
+
+• Gregory J. Pottie et William J. Kaiser, « Wireless Integrated Network
+  Sensors », Communications of the ACM, vol. 43, n° 5, 2000, p. 51-58.
+  Ordre de grandeur fondateur des réseaux de capteurs : transmettre un
+  kilobit à cent mètres coûte à peu près autant d'énergie qu'exécuter
+  trois millions d'instructions. Fonde la règle « calculer sur le nœud
+  seulement si cela évite de transmettre ».
+• Weisong Shi, Jie Cao, Quan Zhang, Youhuizi Li et Lanyu Xu, « Edge
+  Computing: Vision and Challenges », IEEE Internet of Things Journal,
+  vol. 3, n° 5, 2016, p. 637-646. Traiter les données près de leur lieu
+  de production pour réduire latence, bande passante et énergie. Fonde
+  le choix du traitement en périphérie.
+• Mahadev Satyanarayanan, « The Emergence of Edge Computing », Computer
+  (IEEE), vol. 50, n° 1, 2017, p. 30-39. Le calcul de proximité comme
+  réponse aux limites du tout-cloud : latence, bande passante,
+  fonctionnement hors connexion. Fonde le mode local quand le lien
+  extérieur tombe.
 • Kris De Decker, Low-tech Magazine, site web :
   https://www.lowtechmagazine.com/ [À ACTUALISER — date de consultation.]
   Techniques anciennes et sobres, et un site lui-même alimenté par le
-  soleil, qui accepte d'être hors ligne. Fonde la dimension Énergie :
-  consommer peu, dormir, accepter le service dégradé.
+  soleil, qui accepte d'être hors ligne. Fonde l'énergie du lieu, la
+  veille et l'acceptation du service dégradé.
+
+Bilan E·I·M, information
+
+• Règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril
+  2016 (règlement général sur la protection des données, RGPD), article 5,
+  paragraphe 1, points c) et e). Minimisation des données (« adéquates,
+  pertinentes et limitées à ce qui est nécessaire ») et limitation de la
+  conservation. Fonde « mesurer seulement ce qui sert une décision » et
+  « effacer à date ».
+• Eric Masanet, Arman Shehabi, Nuoa Lei, Sarah Smith et Jonathan Koomey,
+  « Recalibrating global data center energy-use estimates », Science,
+  vol. 367, n° 6481, 2020, p. 984-986. La consommation des centres de
+  données n'a été contenue que par des gains d'efficacité dont la
+  poursuite n'est pas acquise. Fonde la préférence pour une information
+  traitée et gardée sur place plutôt qu'envoyée et stockée au loin.
+• The Shift Project, Lean ICT : pour une sobriété numérique, rapport,
+  2018. [À ACTUALISER — édition la plus récente.] La croissance des
+  volumes de données comme moteur de l'empreinte du numérique, et la
+  sobriété comme levier. Fonde la sobriété informationnelle.
+
+Bilan E·I·M, matière
+
+• ADEME et Arcep, Évaluation de l'impact environnemental du numérique en
+  France et analyse prospective, 2022. [À ACTUALISER — édition la plus
+  récente.] La fabrication des équipements, et d'abord des terminaux,
+  pèse davantage que leur usage dans l'empreinte du numérique. Fonde le
+  réemploi et l'allongement de la durée de vie avant tout achat.
+• Vanessa Forti, Cornelis P. Baldé, Ruediger Kuehr et Garam Bel, The
+  Global E-waste Monitor 2020: Quantities, flows and the circular economy
+  potential, Université des Nations unies (UNU) / UNITAR, UIT et ISWA,
+  2020. Moins d'un cinquième des déchets électroniques mondiaux collecté
+  et recyclé de façon documentée. Fonde la fin de vie prévue dès la
+  conception.
+• Philippe Bihouix, L'Âge des low tech : vers une civilisation
+  techniquement soutenable, Seuil, 2014. Les limites des ressources
+  minérales, le recyclage imparfait des métaux mélangés et l'intérêt de
+  technologies sobres, robustes et réparables. Fonde les composants
+  standards et la réparation près du lieu.
+• Loi n° 2020-105 du 10 février 2020 relative à la lutte contre le
+  gaspillage et à l'économie circulaire (loi AGEC). Indice de
+  réparabilité, disponibilité des pièces détachées, réemploi. Fonde le
+  critère « pièces détachées identifiées » des fiches de maillon.
 
 Boîtes à outils IoT et design ouvertes
 

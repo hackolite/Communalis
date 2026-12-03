@@ -397,16 +397,16 @@ incessantes gaspille aussi du travail. Présentez distinctement le coût
 monétaire, le temps humain et les impacts matériels lorsque leur
 conversion en une seule valeur masquerait des choix importants.
 
-C'est ici que le bilan E·I·M·S (section 2.9) entre dans le coût de vie.
+C'est ici que le bilan E·I·M (section 2.9) entre dans le coût de vie.
 Pour chaque poste, notez à côté du montant ce qu'il demande d'énergie sur
 toute la période, d'information à collecter, garder et sauvegarder, de
-matière à acheter, remplacer et retirer, et d'où viennent ces ressources.
+matière à acheter, remplacer et retirer, et la part trouvée sur le lieu.
 Une ligne peut coûter un peu plus en monnaie et beaucoup moins en
 matière : la remise en état d'un appareil par un atelier du quartier
-plutôt qu'un équipement neuf livré de loin, par exemple. Ces quatre
+plutôt qu'un équipement neuf livré de loin, par exemple. Ces trois
 colonnes ne se convertissent pas en argent ; elles éclairent l'arbitrage
 et rappellent la règle : le moins d'énergie, d'information et de matière
-possible, une source aussi locale que possible. Les valeurs restent
+possible, et le plus local possible. Les valeurs restent
 celles de votre terrain : [RÉSULTATS TERRAIN À INSÉRER].
 
 20.2 — Pas à pas : établir le budget
@@ -537,7 +537,7 @@ déjà présent sur le lieu et chez les partenaires, puis les ateliers de
 réparation, ressourceries et fournisseurs du territoire : un composant
 standard trouvé à quelques rues se remplace le jour d'une panne, une pièce
 exotique commandée à l'autre bout du monde immobilise le service pendant
-des semaines. Ce choix d'une source locale vaut aussi pour les
+des semaines. Ce choix du local vaut aussi pour les
 compétences : un réparateur joignable compte autant qu'une garantie
 lointaine. Lorsqu'une offre locale n'existe pas, notez-le comme une
 exception justifiée, pas comme une évidence.
@@ -549,7 +549,7 @@ Répond à l'usage démontré ? | [à vérifier] | [à vérifier] | [à vérifie
 Coût complet sur la période | [à calculer] | [à calculer] | [à calculer]
 Garantie et recours | [à vérifier] | [à vérifier] | [à vérifier]
 Pièces et réparateur accessibles | [à vérifier] | [à vérifier] | [à vérifier]
-Bilan E·I·M·S : énergie, information, matière, source locale | [à comparer] | [à comparer] | [à comparer]
+Bilan E·I·M : énergie, information, matière, part locale | [à comparer] | [à comparer] | [à comparer]
 Délai, transport, taxes | [à vérifier] | [à vérifier] | [sans objet ou à vérifier]
 Documentation et licences | [à vérifier] | [à vérifier] | [à vérifier]
 Risques, exclusions et solution de repli | [à noter] | [à noter] | [à noter]
@@ -1363,7 +1363,7 @@ relève. La pièce la moins chère à l'achat peut coûter davantage si
 personne ne sait la remplacer ou si elle rend toute récupération
 impossible.
 
-Réparer sur place, c'est appliquer le bilan E·I·M·S à la maintenance. Une
+Réparer sur place, c'est appliquer le bilan E·I·M à la maintenance. Une
 pièce détachée standard rangée dans l'armoire du local, un atelier de
 réparation du quartier et une personne du lieu formée au geste utile
 valent mieux qu'un contrat d'échange standard à l'autre bout du pays :
@@ -1374,17 +1374,15 @@ les remplacer ; quand une compétence ne se trouve pas sur le territoire,
 faites-en une priorité de formation plutôt qu'une dépendance
 permanente.
 
-Encadré — Bilan E·I·M·S : maintenance
+Encadré — Bilan E·I·M : maintenance
 • Énergie — Diagnostiquer sur place avant de déplacer du matériel ou des
   personnes ; profiter de chaque visite pour vérifier qu'aucun équipement
   ne reste allumé « au cas où ».
 • Information — Une fiche d'incident courte et un registre à jour, pas
   une télémétrie permanente ; les journaux techniques sont effacés à date.
-• Matière — Réparer avant de remplacer, remplacer une pièce plutôt qu'un
-  appareil ; un petit stock de pièces détachées standards, sans stock qui
+• Matière — Réparer sur place avant de remplacer, remplacer une pièce
+  plutôt qu'un appareil ; un petit stock de pièces détachées standards, sans stock qui
   se dégrade ; fin de vie confiée à une filière de recyclage identifiée.
-• Source — Pièces achetées et réparations faites près du lieu ;
-  compétences entretenues localement, avec une relève formée.
 
 Le retrait est une décision légitime, et parfois courageuse, lorsque la
 sécurité, la confiance ou les ressources ne permettent plus de maintenir
@@ -1971,28 +1969,26 @@ transmettre ou de l'entraîner ailleurs. Une personne peut accepter une
 consultation locale et refuser une publication. Les accords doivent rendre
 ces choix compréhensibles et opérationnels.
 
-Le bilan E·I·M·S s'applique aussi au réseau. Entre deux sites, il circule
+Le bilan E·I·M s'applique aussi au réseau. Entre deux sites, il circule
 le moins d'information possible : des méthodes, des fiches de maillon, des
 procédures et des retours d'expérience, pas des données brutes. Un site
 voisin a besoin de savoir comment vous avez choisi un seuil, pas de
 recevoir chaque mesure de votre capteur. Moins de données échangées, c'est
 moins d'énergie pour les transmettre, moins de stockage pour les garder
 et moins de risques pour les personnes. Chaque site, de son côté, reste
-sa propre source : il produit son énergie ou utilise celle du lieu, traite
+autonome : il produit son énergie ou utilise celle du lieu, traite
 et garde ses données sur place, achète, répare et forme près de chez lui.
 Répliquer une méthode n'oblige pas à acheter le même matériel au même
 fournisseur ; la fiche dit ce que doit faire une brique, et chaque lieu
 la construit avec ce qu'il trouve.
 
-Encadré — Bilan E·I·M·S : réseau de nœuds
+Encadré — Bilan E·I·M : réseau de nœuds
 • Énergie — Des échanges rares et groupés, en différé, sans serveur
   commun allumé en permanence pour un usage occasionnel.
 • Information — Circulent les méthodes, fiches, versions et résultats
   agrégés autorisés ; les données brutes restent sur leur site.
 • Matière — Aucun équipement imposé par le réseau ; chaque site réemploie
   ce qu'il possède et choisit des composants standards et réparables.
-• Source — Chaque site s'approvisionne, répare et forme localement ; le
-  réseau partage des savoirs, pas des dépendances.
 
 Une convention précise également qui finance la coordination et la
 maintenance, comment les contributions sont reconnues, qui décide des

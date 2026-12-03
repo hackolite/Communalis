@@ -263,8 +263,8 @@
 			<polygon points="480.22 202.6499, 474.11 213.2328, 461.89 213.2328, 455.78 202.6499, 461.89 192.0671, 474.11 192.0671" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
 			<polygon points="480.22 225.1666, 474.11 235.7494, 461.89 235.7494, 455.78 225.1666, 461.89 214.5838, 474.11 214.5838" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
 			<polygon points="480.22 247.6833, 474.11 258.2661, 461.89 258.2661, 455.78 247.6833, 461.89 237.1004, 474.11 237.1004" style="stroke: rgb(11%,24%,34%); stroke-linecap: butt; stroke-width: 0.35; fill: none; fill-rule: evenodd;"/>
-			<text x="16" y="250" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.5px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,500) scale(1,-1)">BILAN E·I·M·S</text>
-			<text x="16" y="237" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,474) scale(1,-1)">Énergie, information, matière : le moins possible ; source : le plus local possible</text>
+			<text x="16" y="250" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.5px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,500) scale(1,-1)">BILAN E·I·M</text>
+			<text x="16" y="237" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 10.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,474) scale(1,-1)">Énergie, information, matière : le moins possible, le plus local possible</text>
 			<rect x="39" y="66" width="26" height="140" rx="13" ry="13" style="stroke: rgb(36%,48%,57%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
 			<rect x="44" y="76" width="16" height="16" rx="3" ry="3" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(90%,63%,23%); fill-rule: evenodd;"/>
 			<rect x="44" y="100" width="16" height="16" rx="3" ry="3" style="stroke: rgb(23%,35%,43%); stroke-linecap: butt; stroke-width: 0.6; fill: none; fill-rule: evenodd;"/>
@@ -298,7 +298,7 @@
 			<rect x="137.95" y="225.29999999999998" width="12.099999999999994" height="4.6200000000000045" rx="2.2" ry="2.2" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(69%,52%,23%); fill-rule: evenodd;"/>
 			<text x="116.431" y="50" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,100) scale(1,-1)">INFORMATION</text>
 			<text x="128.0195" y="40" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.2px;fill: rgb(72%,78%,83%); stroke:none;" transform="translate(0,80) scale(1,-1)">octets utiles</text>
-			<text x="118.32900000000001" y="22" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.0px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,44) scale(1,-1)">résumer à la source</text>
+			<text x="117.051" y="22" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.0px;fill: rgb(90%,63%,23%); stroke:none;" transform="translate(0,44) scale(1,-1)">résumer sur le nœud</text>
 			<rect x="223" y="66" width="26" height="140" rx="13" ry="13" style="stroke: rgb(36%,48%,57%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(8%,22%,32%); fill-rule: evenodd;"/>
 			<rect x="228" y="76" width="16" height="16" rx="3" ry="3" style="stroke: rgb(90%,63%,23%); stroke-linecap: butt; stroke-width: 0.6; fill: rgb(90%,63%,23%); fill-rule: evenodd;"/>
 			<rect x="228" y="100" width="16" height="16" rx="3" ry="3" style="stroke: rgb(23%,35%,43%); stroke-linecap: butt; stroke-width: 0.6; fill: none; fill-rule: evenodd;"/>
@@ -330,7 +330,7 @@
 			<path d="M 384,36 L 384,101 Z" style="stroke: rgb(43%,74%,55%); stroke-linecap: butt; stroke-width: 1.1; stroke-dasharray: 3, 2;"/>
 			<polygon points="384 101, 381.6526 96.58526, 386.3474 96.58526" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(43%,74%,55%); fill-rule: evenodd;"/>
 			<text x="358.6688" y="26.0" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.4px;fill: rgb(43%,74%,55%); stroke:none;" transform="translate(0,52) scale(1,-1)">réparé, fourni ici</text>
-			<text x="367.6258" y="222" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,444) scale(1,-1)">SOURCE</text>
+			<text x="355.6862" y="222" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 7.6px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,444) scale(1,-1)">AU PLUS PRÈS</text>
 			<text x="351.59680000000003" y="211" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: bold; font-size: 6.4px;fill: rgb(43%,74%,55%); stroke:none;" transform="translate(0,422) scale(1,-1)">le plus local possible</text>
 			<text x="315.1452" y="9" style="font-family: Helvetica, Arial, 'Liberation Sans', sans-serif; font-weight: normal; font-size: 6.2px;fill: rgb(55%,63%,68%); stroke:none;" transform="translate(0,18) scale(1,-1)">Ordres de grandeur : chaque nœud tient son propre bilan</text>
 		</g>

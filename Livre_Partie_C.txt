@@ -31,12 +31,11 @@ conçoivent ensemble.
     G --> C12["Chapitre 12<br/>La chaîne de décision sécurisée"]
     A([Action]):::accent --> C13["Chapitre 13<br/>Piloter les actionneurs"]
 
-Chaque brique reçoit aussi son bilan E·I·M·S — Énergie, Information,
-Matière, Source —, introduit à la section 1.5 et détaillé maillon par
+Chaque brique reçoit aussi son bilan E·I·M — Énergie, Information,
+Matière —, introduit à la section 1.5 et détaillé maillon par
 maillon à la section 2.9. Puisque la boucle vit en périphérie, la règle
 reste la même d'un chapitre à l'autre : le moins d'énergie, d'information
-et de matière possible, et une source aussi locale que possible
-(E − · I − · M − · S local). Chaque chapitre se termine par un encadré qui
+et de matière possible, et le plus local possible (E − · I − · M −). Chaque chapitre se termine par un encadré qui
 traduit ce bilan pour sa brique ; mis bout à bout, ces encadrés forment le
 bilan du nœud entier.
 
@@ -527,11 +526,12 @@ périmètre ; ne compensez jamais en contournant une protection. Si les
 risques ou le financement ne sont pas maîtrisés, revenez à une solution plus
 simple, voire renoncez à l'installation.
 
-Encadré — Bilan E·I·M·S : énergie
+Encadré — Bilan E·I·M : énergie
 • Énergie — Exprimez le besoin en Wh/jour, estimé puis mesuré sur le lieu ;
   prévoyez veille profonde et réveil sur événement, et n'allumez rien « au
-  cas où ». L'énergie la plus sobre est celle que le service n'a pas besoin
-  de consommer.
+  cas où ». Partez de l'énergie disponible sur place : réseau
+  existant, soleil du lieu. L'énergie la plus sobre est celle que le
+  service n'a pas besoin de consommer.
 • Information — Suivez l'alimentation par un état utile (normal, réduit,
   arrêt) et le relevé des coupures, plutôt que par une télémesure continue
   que personne ne lit. [À ACTUALISER — cadence de relevé retenue.]
@@ -539,10 +539,6 @@ Encadré — Bilan E·I·M·S : énergie
   préférez une batterie de réemploi vérifiée par un professionnel ou au moins
   remplaçable, des composants standards et des pièces détachées identifiées ;
   prévoyez dès l'achat la fin de vie (collecte, recyclage).
-• Source — Partez de l'énergie produite ou disponible sur place : réseau
-  existant, soleil du lieu, heures où une source est présente. Confiez
-  l'installation et l'entretien à des professionnels proches, joignables le
-  jour d'une panne.
 
 CHECK-LIST DU CHAPITRE 8
 
@@ -986,20 +982,18 @@ personne compétente. Si les pièces, l'énergie ou les compétences manquent,
 réduisez le périmètre ou choisissez une autre organisation plutôt que de
 promettre un service que personne ne peut maintenir.
 
-Encadré — Bilan E·I·M·S : calcul local
+Encadré — Bilan E·I·M : calcul local
 • Énergie — Mesurez l'énergie par tâche, pas seulement la puissance de la
   machine. Un calcul local ne se justifie que s'il évite de transmettre ou
   s'il garde le service disponible hors connexion ; hors des heures
   convenues, la machine est arrêtée ou en veille.
 • Information — Un petit modèle local, quantifié, suffit souvent aux tâches
   comparées ; ne journalisez pas les questions des usagers au-delà du
-  besoin ; conservez peu et effacez à date.
+  besoin ; conservez peu et effacez à date. Pas de cloud par défaut :
+  documents, index et modèle restent sur place.
 • Matière — Commencez par le matériel déjà présent ; choisissez une famille
   standard et réparable, sans carte surdimensionnée ; identifiez la pièce
   qui manquerait le jour d'une panne.
-• Source — Pas de cloud par défaut : documents, index et modèle restent sur
-  place, chaque flux sortant est une exception choisie. Une personne du lieu
-  sait redémarrer, sauvegarder et restaurer.
 
 CHECK-LIST DU CHAPITRE 9
 
@@ -1414,19 +1408,16 @@ immédiat, alertez les services compétents par les procédures appropriées :
 un prototype exploratoire ne remplace pas un dispositif de sécurité ou de
 santé publique.
 
-Encadré — Bilan E·I·M·S : capteur
+Encadré — Bilan E·I·M : capteur
 • Énergie — Un échantillonnage adapté au phénomène : la cadence minimale
   utile, un réveil sur événement quand c'est possible, rien entre deux
   mesures.
 • Information — Mesurez seulement la grandeur qui sert la décision inscrite
   dans la fiche de cadrage ; aucune donnée personnelle inutile ; résolution
   et durée de conservation réduites au besoin.
-• Matière — Un capteur standard, réparable et étalonnable, un boîtier
-  réemployé quand c'est possible ; démontage et remise en état du lieu
+• Matière — Un capteur standard, réparable et étalonnable, acheté ou
+  réparé près du lieu, un boîtier réemployé quand c'est possible ; démontage et remise en état du lieu
   prévus dès l'installation.
-• Source — Un fournisseur local ou un réparateur joignable, un emplacement
-  choisi avec les personnes du lieu ; le terrain lui-même, carnets et
-  signalements, est un capteur déjà présent.
 
 Check-list du chapitre 10
 -------------------------
@@ -2109,18 +2100,16 @@ agrégation doit elle-même être examinée pour le risque de réidentification.
 Si l'information est trop ancienne ou contradictoire, rendez l'incertitude
 visible plutôt que de choisir la réponse la plus fluide.
 
-Encadré — Bilan E·I·M·S : transmission et modèle
+Encadré — Bilan E·I·M : transmission et modèle
 • Énergie — Émettre rarement et par paquets, sur une radio basse
   consommation ; faire tourner un modèle sur le nœud seulement s'il évite
   de transmettre.
 • Information — Envoyer des événements et des résumés, pas des flux bruts ;
   choisir le niveau de modèle le plus simple qui répond à la question
-  (tableau 11.3) ; garder l'original seulement le temps prévu.
+  (tableau 11.3) ; garder l'original seulement le temps prévu, sur place ;
+  le service local continue quand le lien extérieur tombe.
 • Matière — La passerelle existante plutôt qu'un équipement de plus ; pas de
   carte surdimensionnée pour un modèle qui pourrait être plus petit.
-• Source — Un réseau maillé local et un stockage sur place ; la
-  synchronisation vers la base froide reste différée et facultative ; le
-  service local continue quand le lien extérieur tombe.
 
 Check-list du chapitre 11
 -------------------------
@@ -2585,16 +2574,15 @@ porte sur les frontières et les responsabilités, non sur une formulation plus
 persuasive du prompt. Si les moyens de corriger et de vérifier manquent, le
 mode sans actionneur est la décision prudente.
 
-Encadré — Bilan E·I·M·S : trigger et décision
+Encadré — Bilan E·I·M : trigger et décision
 • Énergie — Des seuils simples évalués au réveil, sans calcul permanent ; le
   modèle n'est sollicité que lorsqu'une règle le demande.
 • Information — Une hystérésis et des fenêtres temporelles évitent les
   rafales d'alertes ; le journal se limite aux déclenchements, à leur cause
-  et à la décision humaine, avec une durée de conservation fixée.
+  et à la décision humaine, avec une durée de conservation fixée ; le
+  propriétaire de chaque seuil est une personne du territoire.
 • Matière — Aucune matière en plus : une règle écrite, versionnée et relue,
   qui tourne sur le matériel déjà présent.
-• Source — Le propriétaire de chaque seuil et la personne habilitée sont du
-  territoire, joignables et familiers du procédé.
 
 Check-list du chapitre 12
 
@@ -3003,15 +2991,14 @@ mettre les personnes en danger. Si l'état sûr ne peut être maintenu, si les
 protections ne sont pas vérifiables ou si l'entretien n'est pas assuré,
 la fonction d'actionnement ne doit pas être exploitée.
 
-Encadré — Bilan E·I·M·S : action
+Encadré — Bilan E·I·M : action
 • Énergie — Un actionneur sollicité à la demande et hors tension au repos ;
   un voyant avant un écran, une notification avant un moteur.
 • Information — Un message court, adressé seulement à qui peut agir ; le
   journal de commande et l'observation de l'effet, rien de plus.
 • Matière — Mécanique ou manuel avant motorisé ; réemploi de l'existant
-  (vanne, store, afficheur), pièces standards et fin de vie prévue.
-• Source — Installation, entretien et réparation par des personnes qualifiées
-  proches du lieu ; une procédure manuelle de repli connue sur place.
+  (vanne, store, afficheur), pièces standards, entretien par des personnes
+  qualifiées proches du lieu et fin de vie prévue.
 
 Check-list du chapitre 13
 

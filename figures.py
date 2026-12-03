@@ -1302,13 +1302,13 @@ def fig_reseau() -> Drawing:
     return f.build()
 
 
-def fig_eims() -> Drawing:
+def fig_eim() -> Drawing:
     f = Figure(268)
-    f.title("Énergie, information, matière : le moins possible ; source : le plus "
-            "local possible", "Bilan E·I·M·S")
+    f.title("Énergie, information, matière : le moins possible, le plus local "
+            "possible", "Bilan E·I·M")
     gauges = [
         ("energie", "ÉNERGIE", "Wh par jour", "veille, réveil sur événement"),
-        ("base", "INFORMATION", "octets utiles", "résumer à la source"),
+        ("base", "INFORMATION", "octets utiles", "résumer sur le nœud"),
         ("outil", "MATIÈRE", "grammes, pièces", "réemploi, réparable"),
     ]
     for k, (icon, name, unit, hint) in enumerate(gauges):
@@ -1344,7 +1344,7 @@ def fig_eims() -> Drawing:
         x2, y2 = cx + 19 * math.cos(a), cy + 19 * math.sin(a)
         f.arrow(x1, y1, x2, y2, LEAF, 1.1, dash=(3, 2))
         f.text(x1 + dx, y1 + dy, label, 6.4, LEAF, True, anchor)
-    f.text(cx, 222, "SOURCE", 7.6, WHITE, True)
+    f.text(cx, 222, "AU PLUS PRÈS", 7.6, WHITE, True)
     f.text(cx, 211, "le plus local possible", 6.4, LEAF, True)
     f.note("Ordres de grandeur : chaque nœud tient son propre bilan")
     return f.build()
@@ -1413,7 +1413,7 @@ def fig_fusion_multimodale() -> Drawing:
 
 FIGURES: dict[str, Callable[[], Drawing]] = {
     "plan-livre": fig_plan_livre,
-    "eims": fig_eims,
+    "eim": fig_eim,
     "trois-cultures": fig_trois_cultures,
     "boucle-terrain": fig_boucle_terrain,
     "double-boucle": fig_double_boucle,
@@ -1613,7 +1613,7 @@ def cover_plate(width: float, height: float, margin: float = 46.0,
     inside a graduated neatline with grid references, a north arrow and a
     scale bar. Sensor rings, the four field witnesses (measure, text, image,
     sound) and the hot and cold loops converge on a single situated point; a
-    cartouche carries the keywords and the E·I·M·S rule of the book.
+    cartouche carries the keywords and the E·I·M rule of the book.
     """
     drawing = Drawing(width, height)
     x0, y0 = margin, 14.0
@@ -1764,7 +1764,7 @@ def cover_plate(width: float, height: float, margin: float = 46.0,
                              strokeColor=ink(0.1), strokeWidth=0.35,
                              strokeDashArray=(1, 3)))
 
-    # Cartouche: keywords and the E·I·M·S rule.
+    # Cartouche: keywords and the E·I·M rule.
     cw, ch = 178.0, 50.0
     cx, cy = x0 + w - cw - 10, y0 + 10
     drawing.add(Rect(cx, cy, cw, ch, fillColor=PAPER, strokeColor=INK_DARK,
@@ -1775,15 +1775,15 @@ def cover_plate(width: float, height: float, margin: float = 46.0,
                        fontName="Book-SansBold", fontSize=6, fillColor=PAPER,
                        textAnchor="middle"))
     chips = (("E", "énergie", "moins", SAGE), ("I", "information", "moins", SAGE),
-             ("M", "matière", "moins", SAGE), ("S", "source", "locale", TERRA))
+             ("M", "matière", "moins", SAGE))
     for k, (letter, name, rule, colour) in enumerate(chips):
-        px = cx + 22 + k * (cw - 44) / 3
+        px = cx + 30 + k * (cw - 60) / 2
         py = cy + 19
         drawing.add(Circle(px, py, 7.5, fillColor=colour, strokeColor=None))
         drawing.add(String(px, py - 2.6, letter, fontName="Book-SansBold", fontSize=7.5,
                            fillColor=PAPER, textAnchor="middle"))
-        drawing.add(String(px + 9.5, py + 1, "−" if rule == "moins" else "+",
-                           fontName="Book-SansBold", fontSize=7, fillColor=colour))
+        drawing.add(String(px + 9.5, py + 1, "−", fontName="Book-SansBold",
+                           fontSize=7, fillColor=colour))
         drawing.add(String(px, py - 15, f"{name} {rule}", fontName="Book-Sans",
                            fontSize=5.3, fillColor=INK_DARK, textAnchor="middle"))
     return drawing

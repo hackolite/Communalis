@@ -200,7 +200,7 @@ dessinent une première boucle : des capteurs de température sous les auvents,
 un relevé partagé avec les placiers, et une décision d'ombrage discutée en fin
 de saison.
 
-1.5 — Travailler en local : énergie, information, matière, source
+1.5 — Travailler en local : énergie, information, matière
 
 Un système situé vit sur son lieu, à la périphérie des réseaux : c'est ce que
 l'on appelle travailler en edge. Ce choix a une conséquence que la méthode
@@ -208,89 +208,97 @@ rend explicite dès le premier atelier : chaque nœud doit se contenter de peu.
 Peu d'énergie, parce qu'il vit souvent d'une batterie ou d'un petit panneau ;
 peu d'information, parce que chaque mesure transmise coûte de l'énergie, du
 temps de maintenance et un risque pour les personnes ; peu de matière, parce
-que chaque boîtier installé devra être entretenu, réparé, puis démonté. Et, à
-l'inverse, une source aussi proche que possible : ce qui fait vivre le nœud
-doit venir du lieu, autant que faire se peut.
+que chaque boîtier installé devra être entretenu, réparé, puis démonté. Et ce
+peu doit être aussi local que possible : l'énergie du lieu, des données
+traitées sur le lieu, du matériel réparé près du lieu.
 
-Nous appelons ce regard le bilan E·I·M·S : Énergie, Information, Matière,
-Source. Il se note en raccourci « E − · I − · M − · S local » : trois
-grandeurs à faire baisser, une provenance à rapprocher. Il s'applique à chaque
-maillon de la boucle terrain comme à la boucle entière, et chacun des quatre
-lecteurs peut le remplir avec ses propres mots.
+Nous appelons ce regard le bilan E·I·M : Énergie, Information, Matière. Il se
+note en raccourci « E − · I − · M − » : trois grandeurs à faire baisser, et à
+chercher au plus près. Il s'applique à chaque maillon de la boucle terrain
+comme à la boucle entière, et chacun des quatre lecteurs peut le remplir avec
+ses propres mots. Chaque dimension repose sur des travaux publiés, cités
+ci-dessous et détaillés en annexe H.
 
-Énergie — le moins possible. On raisonne en Wh/jour, pas en puissance de
-crête. La carte dort en veille profonde et se réveille sur événement ; aucun
-équipement n'est allumé « au cas où ». Le calcul au plus près du capteur n'est
-justifié que s'il évite de transmettre : un traitement local qui ne fait
-économiser aucun message n'est qu'une consommation de plus.
+Énergie — le moins possible, le plus local possible. On raisonne en Wh/jour,
+pas en puissance de crête. La carte dort en veille profonde et se réveille sur
+événement ; aucun équipement n'est allumé « au cas où ». L'énergie vient du
+lieu : réseau d'éclairage existant, soleil capté sur place. Le calcul au plus
+près du capteur n'est justifié que s'il évite de transmettre, car la radio
+domine le budget d'un capteur autonome : transmettre un kilobit à cent mètres
+coûte à peu près autant d'énergie qu'exécuter trois millions d'instructions
+(Pottie et Kaiser, 2000). C'est la raison d'être du calcul en périphérie :
+traiter près de la source pour envoyer moins (Shi et al., 2016 ;
+Satyanarayanan, 2017). Un traitement local qui ne fait économiser aucun
+message n'est qu'une consommation de plus.
 
-Information — le moins possible. On mesure seulement ce qui sert une décision
-; on résume et on agrège à la source ; on transmet des événements plutôt que
-des flux ; on conserve peu et on efface à date ; on ne collecte aucune donnée
-personnelle inutile, ce qui est aussi la règle de minimisation. Moins
-d'information n'est pas moins d'intelligence : c'est une information mieux
-choisie, plus facile à expliquer aux personnes du lieu.
+Information — le moins possible, le plus local possible. On mesure seulement
+ce qui sert une décision ; on résume et on agrège sur le nœud ; on transmet
+des événements plutôt que des flux ; on conserve peu et on efface à date. Pour
+les données personnelles, ce n'est pas une option : le RGPD impose des données
+« adéquates, pertinentes et limitées à ce qui est nécessaire » et une durée de
+conservation limitée (règlement (UE) 2016/679, article 5). Garder les données
+sur le lieu réduit aussi la charge des réseaux et des centres de données,
+dont la consommation n'est contenue que par des gains d'efficacité continus
+(Masanet et al., 2020 ; The Shift Project, 2018). Moins d'information n'est
+pas moins d'intelligence : c'est une information mieux choisie, plus facile à
+expliquer aux personnes du lieu.
 
-Matière — le moins possible. Le réemploi passe en premier, puis le matériel
-déjà présent : un mât d'éclairage, un coffret, une vitrine, un store qui
-existe déjà. Viennent ensuite des composants standards et réparables, sans
-surdimensionnement, avec des pièces détachées identifiées et une fin de vie
-prévue dès la conception : démontage, recyclage, responsable du retrait.
+Matière — le moins possible, le plus local possible. Le réemploi passe en
+premier, puis le matériel déjà présent : un mât d'éclairage, un coffret, une
+vitrine, un store qui existe déjà. Viennent ensuite des composants standards
+et réparables, achetés et réparés près du lieu, sans surdimensionnement, avec
+des pièces détachées identifiées et une fin de vie prévue dès la conception :
+démontage, recyclage, responsable du retrait. La raison est mesurée : en
+France, la fabrication des équipements pèse davantage que leur usage dans
+l'empreinte environnementale du numérique (ADEME et Arcep, 2022) ; dans le
+monde, moins d'un cinquième des déchets électroniques est collecté et recyclé
+de façon documentée (Forti et al., 2020) ; et le recyclage des métaux
+mélangés dans les composants reste imparfait (Bihouix, 2014).
 
-Source — le plus local possible. L'énergie est produite ou disponible sur
-place ; les données sont produites, traitées et gardées sur place ; le
-matériel est acheté et réparé localement, et les compétences se trouvent sur
-le territoire. Surtout, le savoir des personnes du lieu est la première source
-du système : ce sont elles qui savent où tombe l'ombre et quand la rue
-étouffe.
-
-Illustration 1.2 — Le bilan E·I·M·S : moins d'énergie, d'information, de matière ; une source plus locale
-@eims
+Illustration 1.2 — Le bilan E·I·M : moins d'énergie, d'information, de matière, et au plus près
+@eim
 
 
-Les quatre dimensions ne tirent pas toujours dans le même sens, et c'est
+Les trois dimensions ne tirent pas toujours dans le même sens, et c'est
 précisément là que le bilan devient un outil de conception. Calculer sur le
 nœud coûte de l'énergie, mais évite de transmettre un flux : on calcule
-localement seulement si la transmission évitée pèse plus lourd. Une source
-locale, un panneau sur place plutôt qu'un raccordement lointain, peut ajouter
-de la matière : un panneau, une batterie, un support. Garder un appareil
-ancien économise de la matière mais peut consommer davantage qu'un appareil
-neuf et sobre : le réemploi se discute sur la durée de vie complète, pas au
-catalogue.
+localement seulement si la transmission évitée pèse plus lourd. Une énergie
+captée sur place, un panneau plutôt qu'un raccordement lointain, ajoute de la
+matière : un panneau, une batterie, un support. Garder un appareil ancien
+économise de la matière mais peut consommer davantage qu'un appareil neuf et
+sobre : le réemploi se discute sur la durée de vie complète, pas au catalogue.
 
-Schéma 1.2 — Quatre dimensions, trois arbitrages, une règle
+Schéma 1.2 — Trois dimensions, trois arbitrages, une règle
 
   flowchart LR
     %%{init: {"flowchart": {"wrappingWidth": 140}}}%%
-    subgraph dims [Quatre dimensions]
+    subgraph dims [Trois dimensions]
       I["Information −<br/>quelle décision sert cette mesure ?"]
       E["Énergie −<br/>combien de Wh/jour ? que peut-on endormir ?"]
       M["Matière −<br/>qu'existe-t-il déjà ? qu'est-ce qui se répare ?"]
-      S["Source locale<br/>d'où viennent énergie, données, matériel, savoir ?"]
     end
     subgraph arb [Arbitrages à écrire]
       a1{{"Calcul ou transmission ?<br/>calculer seulement s'il évite de transmettre"}}
       a2{{"Réemploi ou efficacité ?<br/>comparer sur toute la durée de vie"}}
-      a3{{"Local ou léger ?<br/>une source locale peut coûter de la matière"}}
+      a3{{"Énergie du lieu ou matière ?<br/>un panneau sur place ajoute du matériel"}}
     end
     I & E --> a1
     E & M --> a2
-    M & S --> a3
-    a1 & a2 & a3 ==> R(["Le moins, mais d'ici<br/>E − · I − · M − · S local"])
-    class S cold
+    E & M --> a3
+    a1 & a2 & a3 ==> R(["Le moins, mais d'ici<br/>E − · I − · M −"])
     class R accent
 
 Pour trancher, la méthode retient une règle simple : « le moins, mais d'ici ».
 À service égal, on choisit l'option qui consomme le moins d'énergie,
 d'information et de matière ; entre deux options également sobres, on choisit
-la plus locale ; et lorsque sobriété et proximité s'opposent, on écrit
-l'arbitrage, ses raisons et sa date de revue, comme on le fait pour un seuil.
-Les valeurs propres à votre terrain, consommation journalière, volume
-transmis, masse de matériel installé, se mesurent sur place : [RÉSULTATS
-TERRAIN À INSÉRER].
+celle qui s'appuie le plus sur le lieu ; et lorsque les dimensions s'opposent,
+on écrit l'arbitrage, ses raisons et sa date de revue, comme on le fait pour
+un seuil. Les valeurs propres à votre terrain, consommation journalière,
+volume transmis, masse de matériel installé, se mesurent sur place :
+[RÉSULTATS TERRAIN À INSÉRER].
 
-Le bilan E·I·M·S n'est pas une rubrique de plus à remplir en fin de projet :
-il accompagne chaque maillon dès sa première carte. Le chapitre 2 le dresse
+Le bilan E·I·M n'est pas une rubrique de plus à remplir en fin de projet : il
+accompagne chaque maillon dès sa première carte. Le chapitre 2 le dresse
 maillon par maillon (section 2.9), le chapitre 4 l'inscrit sur chaque fiche de
 maillon, et la partie B en fait l'un des critères de la porte 2.
 
@@ -537,14 +545,14 @@ Check-list — La chaîne est-elle complète ?
 □ La flèche de retour existe : l'effet de l'action est observé par la chaîne ou par une personne.
 □ Aucun maillon ne dépend d'un service distant pour la fonction de base.
 
-2.9 — Le bilan E·I·M·S de la boucle
+2.9 — Le bilan E·I·M de la boucle
 
 Une boucle complète n'est pas encore une boucle sobre. Une fois la chaîne
-dessinée, chaque maillon reçoit son bilan E·I·M·S : ce qu'il consomme
+dessinée, chaque maillon reçoit son bilan E·I·M : ce qu'il consomme
 d'énergie, ce qu'il produit et transmet d'information, ce qu'il demande de
-matière, et d'où vient tout cela. Le tableau suivant donne, pour chaque
-maillon, les questions qui font baisser les trois premières colonnes et
-rapprochent la quatrième.
+matière, et ce qui peut en être trouvé sur le lieu. Le tableau suivant donne,
+pour chaque maillon, les questions qui font baisser chaque colonne et la
+rapprochent du lieu.
 
 Le bilan se lit aussi en colonne : additionnées sur la boucle, les
 consommations forment le bilan énergétique du nœud (chapitre 8), les
@@ -552,17 +560,17 @@ informations forment son registre de données (chapitre 21), les matières
 forment sa liste de matériel et de retrait (chapitre 20). Les valeurs
 chiffrées restent celles de votre terrain : [RÉSULTATS TERRAIN À INSÉRER].
 
-Tableau 2.4 — Bilan E·I·M·S par maillon
+Tableau 2.4 — Bilan E·I·M par maillon
 
-Maillon | Énergie (moins) | Information (moins) | Matière (moins) | Source (local)
-Énergie | Wh/jour estimés puis mesurés ; veille profonde ; rien d'allumé « au cas où » | Télémesure de la batterie réduite à un état utile | Batterie et panneau dimensionnés au besoin ; batterie remplaçable | Énergie disponible sur place : réseau d'éclairage existant, soleil du lieu
-Capteur | Réveil sur événement, cadence minimale utile | Seulement la grandeur qui sert une décision ; aucune donnée personnelle inutile | Capteur standard et réparable, boîtier réemployé | Acheté et vérifié près du lieu ; position choisie avec les personnes du lieu
-Transmission | Émettre rarement, par paquets | Événements plutôt que flux, messages de quelques octets | Passerelle existante plutôt qu'un équipement de plus | Radio et passerelle locales, sans dépendance à un service distant
-Modèle | Calcul sur le nœud seulement s'il évite de transmettre | Résumer et agréger à la source ; conserver peu, effacer à date | Pas de carte de calcul surdimensionnée | Données traitées et gardées sur place
-Trigger | Règles simples, sans calcul permanent | Journal limité aux déclenchements et à leur cause | Aucune matière en plus : une règle écrite | Propriétaire du seuil présent sur le territoire
-Action | Signal sobre, actionneur sollicité à la demande | Message court, adressé seulement à qui peut agir | Réemploi de l'existant (store, vanne, afficheur) ; fin de vie prévue | Entretien et réparation par une personne du lieu
+Maillon | Énergie (moins, local) | Information (moins, local) | Matière (moins, local)
+Énergie | Wh/jour estimés puis mesurés ; veille profonde ; énergie disponible sur place : éclairage existant, soleil du lieu | Télémesure de la batterie réduite à un état utile, lue sur place | Batterie et panneau dimensionnés au besoin ; batterie remplaçable, achetée près du lieu
+Capteur | Réveil sur événement, cadence minimale utile | Seulement la grandeur qui sert une décision ; aucune donnée personnelle inutile | Capteur standard et réparable, boîtier réemployé ; position choisie avec les personnes du lieu
+Transmission | Émettre rarement, par paquets, vers une passerelle proche | Événements plutôt que flux, messages de quelques octets, sans service distant | Passerelle existante plutôt qu'un équipement de plus
+Modèle | Calcul sur le nœud seulement s'il évite de transmettre | Résumer et agréger sur le nœud ; données traitées et gardées sur place ; effacer à date | Pas de carte de calcul surdimensionnée
+Trigger | Règles simples, sans calcul permanent | Journal limité aux déclenchements et à leur cause ; seuil tenu par une personne du territoire | Aucune matière en plus : une règle écrite
+Action | Signal sobre, actionneur sollicité à la demande | Message court, adressé seulement à qui peut agir | Réemploi de l'existant (store, vanne, afficheur) ; entretien et réparation sur place ; fin de vie prévue
 
-Check-list — Bilan E·I·M·S d'un nœud
+Check-list — Bilan E·I·M d'un nœud
 
 □ La consommation du nœud est estimée en Wh/jour, puis mesurée sur le lieu.
 □ Aucun équipement n'est allumé « au cas où » ; veille profonde et réveil sur événement sont prévus.
@@ -572,7 +580,7 @@ Check-list — Bilan E·I·M·S d'un nœud
 □ Le matériel déjà présent sur le lieu a été inventorié avant tout achat.
 □ Les composants sont standards et réparables, avec des pièces détachées identifiées.
 □ La fin de vie est prévue : démontage, recyclage, responsable du retrait.
-□ L'énergie, les données, le matériel et les compétences viennent du lieu autant que possible ; chaque exception est justifiée.
+□ L'énergie, le traitement des données et le matériel viennent du lieu autant que possible ; chaque exception est justifiée.
 □ Les arbitrages entre dimensions sont écrits, avec une date de revue.
 
 Vous savez désormais lire, dessiner et auditer une boucle terrain. Une
@@ -920,9 +928,9 @@ pas répondre. En moins d'une heure, vous tenez la liste des fiches de maillon
 Chaque case validée devient une fiche de maillon, document d'une page qui
 accompagne le prototype puis le déploiement. La fiche porte le responsable,
 la spécification, le bilan, le mode de défaillance, le test prévu et le
-résultat observé. Le bilan y prend la forme d'un bilan E·I·M·S :
-énergie, information et matière consommées par le maillon, et provenance
-de ce qui le fait vivre (section 2.9). Une fiche sans ce bilan n'est pas
+résultat observé. Le bilan y prend la forme d'un bilan E·I·M :
+énergie, information et matière consommées par le maillon, et part trouvée
+sur le lieu (section 2.9). Une fiche sans ce bilan n'est pas
 prête pour la porte 2. La partie C détaille le contenu de ces fiches pour
 chaque maillon ; l'annexe F en donne le gabarit.
 
@@ -932,7 +940,7 @@ Maillon : [énergie / capteur / transmission / modèle / trigger / action]
 Responsable : [à désigner]
 Spécification retenue : [option de la matrice morphologique]
 Grandeur de référence : [watts, incertitude, portée, erreur, délai, effet]
-Bilan E·I·M·S : [énergie / information / matière / source]
+Bilan E·I·M : [énergie / information / matière]
 Mode de défaillance : [description et conduite à tenir]
 Test prévu : [protocole, date, personnes]
 Résultat observé : [RÉSULTATS TERRAIN À INSÉRER]

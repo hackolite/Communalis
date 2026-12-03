@@ -30,15 +30,20 @@ frugal (exécution concrète sans dépendance cloud lourde).
   fenêtre, thème) pour nourrir la conscience spatiale : percevoir,
   comprendre, projeter. Chaque sortie de modèle reste une observation
   dérivée, sourcée et versionnée, jamais un ordre.
-- **Le bilan E·I·M·S** : parce que tout tourne en local, en périphérie,
-  chaque maillon est arbitré sur quatre axes — le moins d'**É**nergie,
-  le moins d'**I**nformation, le moins de **M**atière possible, et une
-  **S**ource la plus locale possible (énergie captée sur place, donnée
-  traitée sur le nœud, matériel réemployé ou réparable près du lieu).
-  Introduit en 1.5 et 2.9, il revient dans chaque chapitre technique, dans
-  chaque cas sectoriel et dans les fiches et check-lists des annexes.
+- **Le bilan E·I·M** : parce que tout tourne en local, en périphérie,
+  chaque maillon est arbitré sur trois axes — le moins d'**É**nergie,
+  d'**I**nformation et de **M**atière possible, et le plus local possible
+  (énergie captée sur place, donnée traitée sur le nœud, matériel
+  réemployé ou réparable près du lieu). Introduit en 1.5 et 2.9, il
+  revient dans chaque chapitre technique, dans chaque cas sectoriel et dans
+  les fiches et check-lists des annexes. Chaque dimension est sourcée
+  (annexe H) : Pottie et Kaiser (2000), Shi et al. (2016) et
+  Satyanarayanan (2017) pour l'énergie ; le RGPD (article 5), Masanet et
+  al. (2020) et The Shift Project (2018) pour l'information ; ADEME et
+  Arcep (2022), le Global E-waste Monitor 2020, Bihouix (2014) et la loi
+  AGEC pour la matière.
 
-![Bilan E·I·M·S](illustrations/eims.svg)
+![Bilan E·I·M](illustrations/eim.svg)
 
 ![Fusion multimodale](illustrations/fusion-multimodale.svg)
 
@@ -50,7 +55,7 @@ propre identité, distincte de l'ouvrage sur les RAG : une planche
 cartographique sur fond papier, avec cadre gradué et repères de carroyage,
 îlots bâtis le long des rues, cellules H3, courbes de niveau, boucles
 chaude et froide, quatre témoins (mesure, texte, image, son) convergeant
-vers le point « ICI », flèche du nord, échelle et cartouche E·I·M·S ; un
+vers le point « ICI », flèche du nord, échelle et cartouche E·I·M ; un
 bandeau reprend la chaîne Énergie → … → Action sous le titre. Ils sont dessinés en code dans
 [`figures.py`](figures.py), intégrés en vectoriel dans le PDF et exportés
 en SVG dans [`illustrations/`](illustrations).
@@ -76,13 +81,12 @@ disposition par rangs, nœuds en boîtes arrondies, flèches orthogonales,
 sous-graphes titrés.
 
 ```text
-Schéma N.M — Exemple de bilan E·I·M·S
+Schéma N.M — Exemple de bilan E·I·M
 
   flowchart LR
     I{{Information<br/>la plus utile}} --> E([Énergie<br/>la plus faible])
-    E --> M[Matière<br/>la plus légère]
-    M --> S[(Source<br/>la plus locale)]:::accent
-    S -. effet observé .-> I
+    E --> M[(Matière<br/>la plus légère)]:::accent
+    M -. effet observé .-> I
 ```
 
 Pris en charge : `flowchart LR|TB` ; formes `[ ]`, `( )`, `([ ])`, `{ }`,

@@ -23,6 +23,13 @@ situation vécue au plan de déploiement ; les suivants, plus courts, se
 concentrent sur ce qui change d'un secteur à l'autre — et surtout sur ce
 qui devient possible.
 
+Chaque chapitre comporte aussi un encadré « Fusion multimodale » : il
+montre comment les capteurs physiques se combinent aux textes, images et
+sons recueillis sur le terrain, structurés au besoin par des modèles de
+langage, de vision ou d'audio, selon les règles de la section 11.9. C'est
+là que la boucle gagne en conscience spatiale : les mesures disent quoi
+et quand, les témoins de terrain disent pourquoi.
+
 Tableau D.1 — Lecture rapide des cinq secteurs
 
 Secteur | Situation type | Boucle chaude type | Boucle froide type | Point de vigilance
@@ -186,6 +193,21 @@ côté quand le voyant passe à l'orange. L'agent d'entretien signale que
 le signal « abri inefficace » l'a alerté d'une toile déchirée avant même
 les premières plaintes. Personne ne parle de technologie : on parle
 d'ombre, d'arrosage et du prochain emplacement. C'est bon signe.
+
+Encadré — Fusion multimodale : capteurs, carnet et photos de l'abri
+La série de température dit que l'écart sous / hors abri a disparu
+mardi ; elle ne dit pas pourquoi. Trois autres témoins complètent le
+tableau. Le carnet de tournée de l'agent, saisi sur un formulaire court,
+est structuré par un modèle de langage en champs « abri », « date »,
+« constat » : « toile déchirée côté sud ». Une photo mensuelle de la
+végétation, prise sans personne dans le cadre, est décrite par un modèle
+vision-langage (« feuillage clairsemé en partie haute »), puis validée
+par le jardinier. Enfin, les signalements des usagers (« on étouffe
+sous l'abri l'après-midi ») sont rattachés à l'abri et à la période. En
+revue froide, ces observations dérivées s'affichent sur la carte à côté
+des séries : un écart disparu, une toile déchirée, un feuillage clairsemé
+et deux plaintes convergent. La fusion ne prouve rien seule ; elle met
+sur la table une explication cohérente que les personnes vérifient.
 
 Tableau 14.3 — Matrice transversale appliquée à l'abri bus
 
@@ -652,6 +674,22 @@ Service | Boucle chaude | Boucle froide
 Déchets | Signalement d'un conteneur plein à l'équipe de collecte | Tournées, emplacement des conteneurs, campagnes de tri
 Stationnement et livraison | Affichage de disponibilité, signalement d'occupation prolongée | Règlement, créneaux, aménagement des aires
 
+Encadré — Fusion multimodale : le jour de marché et la propreté de la rue
+Une place accueille un marché le jeudi, bordée de boutiques et de
+conteneurs. Les sondes de remplissage indiquent un débordement le jeudi
+soir ; le comptage radar montre l'affluence ; le niveau sonore et ses
+étiquettes calculées sur le nœud (« déballage », « compacteur »)
+marquent le début et la fin du marché. Les habitants et les commerçants
+signalent des dépôts par formulaire, parfois avec photo : un modèle
+vision-langage propose une catégorie (carton, encombrant, déchets
+alimentaires), un modèle de langage extrait l'adresse et la rattache à
+une maille de la grille. Fusionnés par maille et par heure, ces témoins
+font apparaître un motif simple : les cartons des commerçants
+s'accumulent entre 13 h et 15 h, avant la collecte. La décision froide
+est un créneau de collecte des cartons à 13 h le jeudi, discuté avec
+l'association des commerçants. Aucune image de personne n'est
+conservée ; les signalements sont pseudonymisés avant traitement.
+
 15.5 — Points de vigilance propres au secteur
 ---------------------------------------------
 
@@ -679,6 +717,7 @@ Check-list — Ville intelligente
 □ La base froide appartient à la collectivité, avec format ouvert et export.
 □ Aucune action chaude ne peut exclure une personne (obscurité, accès refusé) sans repli.
 □ Les habitants disposent d'un canal pour signaler une gêne et obtenir une réponse.
+□ Les signalements, photos et étiquettes sonores fusionnés avec les capteurs sont pseudonymisés et rattachés à une maille, pas à une personne.
 
 Vous savez désormais accorder un service urbain sans regarder les gens :
 choisir le capteur le plus discret, écrire les règles sociales dans les
@@ -793,6 +832,19 @@ destinataire qualifié et joignable n'est qu'un bruit de plus dans la
 nuit. Commencez par le nom de la personne qui répond ; le capteur vient
 ensuite.
 
+Encadré — Fusion multimodale : la sonde et le cahier de liaison
+Un jeudi, la température du réfrigérateur monte pendant vingt minutes,
+porte ouverte. Alerte ou non ? Le cahier de liaison numérique du service,
+où l'équipe note « livraison vaccins reçue 14 h 05, rangement en cours »,
+répond à la question. Un modèle de langage exécuté dans l'établissement
+extrait de chaque note l'heure, l'équipement concerné et le type
+d'événement ; l'épisode est alors étiqueté « ouverture liée à une
+livraison » dans le journal, sans qu'aucune règle du trigger ne change.
+En revue semestrielle, ces étiquettes séparent les ouvertures légitimes
+des oublis réels et permettent d'ajuster le rappel de porte. Les notes
+ne contiennent aucune donnée de patient, et le modèle ne déclenche
+jamais l'alerte : il éclaire le journal.
+
 Tableau 16.2 — Chaud et froid en santé
 
 Situation | Boucle chaude | Boucle froide
@@ -896,6 +948,21 @@ journées où il a suivi la proposition, la sonde à 20 cm a bien réagi ;
 deux fois, il a refusé parce qu'un orage s'annonçait, et il avait raison.
 Ces deux refus deviennent une nouvelle condition du trigger. La saison 2
 peut commencer sur des bases partagées.
+
+Encadré — Fusion multimodale : la sonde, la feuille et la voix
+En saison 2, le carnet de l'arboriculteur devient une note vocale de
+quelques secondes, dictée au pied des arbres : « rang 4, feuilles
+molles, j'ai arrosé à la main ». Un modèle de transcription, exécuté sur
+la passerelle de la ferme, la convertit en texte ; un modèle de langage
+en extrait le rang, l'observation et l'action. Une fois par semaine, une
+photo du même rameau témoin est décrite par un modèle vision-langage
+(« enroulement léger des feuilles »), à titre d'indice, pas de
+diagnostic. Rattachées au rang et à la journée, ces observations dérivées
+se placent à côté de la courbe d'humidité à 40 cm. Lorsque sonde, photo
+et voix convergent, la proposition d'irrigation gagne en crédibilité ;
+lorsqu'elles divergent, par exemple une sonde sèche et une feuille
+turgescente, c'est souvent la sonde qu'il faut vérifier. L'exploitant
+reste propriétaire de ses notes et de ses images.
 
 17.3 — Chaud et froid de la parcelle au quai
 --------------------------------------------
@@ -1059,12 +1126,26 @@ concernées ne sont pas des options ; ce sont des cases de la matrice que
 le design et les obligations remplissent avant l'électronique. Un lieu
 bien protégé reste un lieu où l'on se sent libre.
 
+Encadré — Fusion multimodale : la confirmation croisée en pratique
+La confirmation croisée exigée plus haut est une fusion tardive écrite
+dans le registre des triggers. Dans le local technique, la sonde d'eau
+au point bas et un petit modèle audio exécuté sur le nœud, qui n'émet
+que l'étiquette « écoulement » sans jamais enregistrer, sont deux
+témoins indépendants. Leur accord en moins de deux minutes déclenche
+l'alerte à l'astreinte ; un seul témoin produit une pré-alerte « à
+vérifier » sans déplacement. Au retour, l'agent d'astreinte dicte ou
+tape un compte rendu bref ; un modèle de langage le range en champs
+(cause, gravité, action) et l'associe à l'épisode. En revue froide, ces
+comptes rendus mesurent enfin le taux de fausses alertes par type de
+témoin, et désignent la sonde à déplacer ou l'étiquette audio à
+réentraîner sur le site.
+
 Check-list — Sécurité
 ---------------------
 
 □ Le système n'est présenté à personne comme un dispositif de sûreté certifié.
 □ Aucun capteur n'identifie les personnes ; aucun son ni image n'est conservé.
-□ Toute alerte entraînant un déplacement exige une confirmation croisée.
+□ Toute alerte entraînant un déplacement exige une confirmation croisée par deux témoins indépendants (capteurs, son, compte rendu).
 □ La perte de liaison et la perte d'alimentation sont elles-mêmes détectées et notifiées.
 □ Le taux de fausses alertes a été mesuré sur le site avant toute notification à des tiers.
 □ Les journaux sont purgés selon une durée convenue et les personnes concernées sont informées.

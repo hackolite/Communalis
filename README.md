@@ -50,13 +50,11 @@ frugal (exécution concrète sans dépendance cloud lourde).
 ## Illustrations
 
 Le livre est illustré de 38 schémas vectoriels : fond bleu nuit, grille
-hexagonale façon H3, nœuds lumineux et accents ambrés. La couverture a sa
-propre identité, distincte de l'ouvrage sur les RAG : une planche
-cartographique sur fond papier, avec cadre gradué et repères de carroyage,
-îlots bâtis le long des rues, cellules H3, courbes de niveau, boucles
-chaude et froide, quatre témoins (mesure, texte, image, son) convergeant
-vers le point « ICI », flèche du nord, échelle et cartouche E·I·M ; un
-bandeau reprend la chaîne Énergie → … → Action sous le titre. Ils sont dessinés en code dans
+hexagonale façon H3, nœuds lumineux et accents ambrés. La couverture reprend la
+sobriété de l'ouvrage sur les RAG sur un fond papier : courbes de niveau,
+rues et îlots bâtis, grille hexagonale H3 et capteurs convergeant vers une
+cellule située qui s'échauffe, sans aucun texte dans l'illustration ;
+seuls le bandeau, le titre, le sous-titre et l'auteur l'accompagnent. Ils sont dessinés en code dans
 [`figures.py`](figures.py), intégrés en vectoriel dans le PDF et exportés
 en SVG dans [`illustrations/`](illustrations).
 
@@ -149,7 +147,7 @@ Les PDF sont versionnés à la racine du dépôt :
 Régénérez-les après toute modification des sources.
 
 Le livre est mis en page pour l'impression recto verso au format A4 :
-couverture en planche cartographique sans bandeau, mise en page aérée
+couverture épurée (fond papier, grille hexagonale), mise en page aérée
 (marges, interlignes et espacements généreux), sommaire cliquable et signets, ouverture de chaque partie sur
 une page de droite, chapitres sur une nouvelle page, en-têtes courants et
 numéros de page côté extérieur. Le texte est justifié avec césure

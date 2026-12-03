@@ -92,30 +92,43 @@ les ancrages et les dimensions destinés à une installation doivent être
 
 C1. La boucle terrain
 
-  Énergie → Capteur → Transmission → Modèle → Trigger → Action
-     ↑                                                    │
-     └──────────── effet observé sur le lieu ◄────────────┘
+Schéma C.1 — La boucle terrain et son retour
+
+  flowchart LR
+  en[Énergie] --> cap[Capteur] --> tr[Transmission]
+  tr --> mod[Modèle] --> trig[Trigger] --> act[Action]:::accent
+  act -.->|effet observé sur le lieu| en
 
 À documenter pour chaque maillon : responsable, grandeur de référence,
 mode de défaillance, test prévu, résultat observé, date de revue.
 
 C2. Les deux boucles
 
-  donnée chaude → trigger immédiat → action chaude   (secondes – minutes, sur le lieu)
-        │                                  ▲
-        ▼                                  │ seuils révisés
-  base de données → analyse → action froide (semaines – années, sur le territoire)
+Schéma C.2 — Boucle chaude et boucle froide
+
+  flowchart TB
+  subgraph chaud [Boucle chaude : secondes – minutes, sur le lieu]:::hot
+  direction LR
+  dc[Donnée chaude] --> ti[Trigger immédiat]:::accent --> ac[Action chaude]:::hot
+  end
+  subgraph froid [Boucle froide : semaines – années, sur le territoire]:::cold
+  direction LR
+  bd[(Base de données)] --> an[Analyse] --> af[Action froide]:::cold
+  end
+  dc --> bd
+  af -.->|seuils révisés| ti
 
 À documenter : propriétaire de chaque seuil, instance et périodicité de la
 revue froide, journal des déclenchements, décisions tracées.
 
-C3. Énergie : bilan sans câblage
+C3. Bilan d'énergie sans câblage
 
-  Production ──→ conversion et protections ──→ stockage protégé
-                                                  │
-                          ┌───────────────────────┴────────────────────┐
-                          ↓                                            ↓
-                   charges prioritaires                      autres charges
+Schéma C.3 — Bilan d'énergie, sans câblage
+
+  flowchart LR
+  prod[Production] --> conv["Conversion<br/>et protections"] --> stock[("Stockage<br/>protégé")]
+  stock ==> prio["Charges<br/>prioritaires"]:::accent
+  stock --> autres["Autres<br/>charges"]:::muted
 
 À documenter : puissance et énergie de chaque charge ; fonctionnement
 simultané ; pertes ; saison défavorable ; protections ; personne qualifiée ;
@@ -123,10 +136,20 @@ procédure d'arrêt et d'entretien.
 
 C4. Acquisition et transmission
 
-  Grandeur → capteur → bus local → carte → radio → passerelle → réseau → base froide
-                                     ↓                 ↓
-                          horodatage, position,   tampon local,
-                          qualité, autorisation   reprise, chiffrement
+Schéma C.4 — De la grandeur à la base froide
+
+  flowchart TB
+  subgraph noeud [Sur le nœud]
+  direction LR
+  carte["Carte<br/>horodatage, position,<br/>qualité, autorisation"]:::accent
+  gr([Grandeur]) --> cap[Capteur] --> bus[Bus local] --> carte --> radio[Radio]
+  end
+  subgraph aval [Vers la boucle froide]
+  direction LR
+  pas["Passerelle<br/>tampon local, reprise,<br/>chiffrement"]:::accent
+  pas --> res[Réseau] --> base[(Base froide)]:::cold
+  end
+  radio --> pas
 
 À documenter : position et hauteur, intervalle, mesure de référence,
 valeurs absentes, portée mesurée, comportement en coupure, droits d'accès.
@@ -134,15 +157,81 @@ La transmission réussie ne prouve pas l'exactitude de la mesure.
 
 C5. Chaîne d'action autorisée
 
-  sortie du modèle → trigger écrit → règles indépendantes → validation humaine si requise
-                   → interface contrôlée → protection physique → action → observation de l'effet
-  anomalie → refus et état sûr spécifié par l'analyse de risques
+Schéma C.5 — Chaîne d'action autorisée
+
+  flowchart TB
+  subgraph decide [Décider]
+  direction LR
+  regles["Règles<br/>indépendantes"]
+  valid["Validation humaine<br/>si requise"]
+  sortie[Sortie du modèle] --> trig[Trigger écrit] --> regles --> valid
+  end
+  subgraph agir [Agir]
+  direction LR
+  inter["Interface<br/>contrôlée"]
+  prot["Protection<br/>physique"]
+  obs["Observation<br/>de l'effet"]:::ok
+  inter --> prot --> act[Action]:::accent --> obs
+  end
+  valid --> inter
+  refus["Refus et état sûr<br/>spécifié par l'analyse de risques"]:::stop
+  anom([Anomalie à tout étage]):::muted --> refus
 
 À documenter : action permise, limite, contrôle, autorité de validation,
 arrêt, panne de communication, reprise et preuve du test protégé. Le
 modèle ne dispose pas d'un accès direct à l'actionneur.
 
-C6. Objet et mobilier — emplacement de plan à établir
+C6. Arbitrer un bilan E·I·M·S
+
+Pour chaque maillon, posez les questions dans l'ordre : l'information
+d'abord, car une donnée évitée économise aussi l'énergie et la matière
+qui l'auraient produite, transmise et gardée.
+
+Schéma C.6 — Arbitrer un bilan E·I·M·S
+
+  flowchart LR
+  %%{init: {"flowchart": {"wrappingWidth": 108}}}%%
+  subgraph ie [Information, puis énergie]
+  direction TB
+  q1{"Donnée utile ?<br/>sert-elle une décision"}
+  non1(["Ne pas mesurer"]):::ok
+  q2{"Décider sur place ?"}
+  evt["Événement<br/>agrégé près du capteur"]:::ok
+  flux["Résumé<br/>flux si indispensable,<br/>effacement à date"]
+  q3{"Le nœud peut dormir ?"}
+  veille["Veille<br/>réveil sur événement"]:::ok
+  wh["Wh/jour justifiés<br/>rien « au cas où »"]
+  q1 -->|non| non1
+  q1 -->|oui| q2
+  q2 -->|oui| evt
+  q2 -->|non| flux
+  evt & flux --> q3
+  q3 -->|oui| veille
+  q3 -->|non| wh
+  end
+  subgraph ms [Matière, puis source]
+  direction TB
+  q4{"Réutilisable ?<br/>matériel déjà présent"}
+  reemp["Réemploi<br/>état et réparabilité<br/>vérifiés"]:::ok
+  std["Standard<br/>réparable, sans<br/>surdimensionnement,<br/>fin de vie prévue"]
+  q5{"Source locale ?<br/>sur place"}
+  loc["Local<br/>énergie, données,<br/>achat, compétences"]:::ok
+  proche["Plus proche<br/>exception justifiée"]
+  fin(["Bilan noté<br/>E − · I − · M − · S local"]):::accent
+  q4 -->|oui| reemp
+  q4 -->|non| std
+  reemp & std --> q5
+  q5 -->|oui| loc
+  q5 -->|non| proche
+  loc & proche --> fin
+  end
+  veille & wh ==> q4
+
+À documenter : décision servie par chaque grandeur, consommation estimée
+puis mesurée, matériel réemployé, fin de vie, sources locales retenues
+et exceptions justifiées, date de revue. Voir aussi le tableau 2.4.
+
+C7. Objet et mobilier — emplacement de plan à établir
 
   Vue de dessus : [dimensions, circulation et accès]
   Vue de face   : [hauteurs, assise, capteurs et points de fixation]
@@ -241,6 +330,20 @@ Avant une action physique
 □ Décision tracée : maintenir, modifier, étendre, retirer.
 □ Inventaire, responsables, sauvegardes et licences à jour.
 
+Check-list — Bilan E·I·M·S d'un nœud
+
+□ Énergie : la consommation est estimée en Wh/jour, puis mesurée sur le lieu.
+□ Énergie : le nœud dort en veille profonde et se réveille sur événement ; rien n'est allumé « au cas où ».
+□ Énergie : le calcul sur le nœud n'est retenu que s'il évite de transmettre.
+□ Information : chaque grandeur mesurée sert une décision nommée.
+□ Information : le nœud transmet des événements ou des résumés agrégés à la source, pas des flux bruts.
+□ Information : la durée de conservation et la date d'effacement sont fixées ; aucune donnée personnelle inutile.
+□ Matière : le matériel déjà présent sur le lieu a été inventorié avant tout achat.
+□ Matière : les composants sont standards, réparables, non surdimensionnés, avec pièces détachées identifiées.
+□ Matière : la fin de vie est prévue (démontage, recyclage, responsable du retrait).
+□ Source : énergie, données, matériel et compétences viennent du lieu autant que possible ; chaque exception est justifiée.
+□ Le bilan E·I·M·S est noté sur chaque fiche de maillon (F2), avec une date de revue.
+
 ANNEXE F — GABARITS
 
 Ces modèles doivent être adaptés et vérifiés au regard du droit
@@ -266,6 +369,10 @@ Grandeur de référence (watts, incertitude, portée, erreur, délai, effet) : [
 Mode de défaillance et conduite à tenir : [à compléter]
 Test prévu (protocole, date, personnes) : [à compléter]
 Résultat observé : [RÉSULTATS TERRAIN À INSÉRER]
+Énergie (moins) — Wh/jour estimés puis mesurés, veille, réveil : [à compléter]
+Information (moins) — décision servie, événements, effacement : [à compléter]
+Matière (moins) — réemploi, pièces détachées, fin de vie : [à compléter]
+Source (local) — énergie, données, matériel, compétences : [à compléter]
 Date de revue : [à définir]
 
 F3. Registre des triggers
@@ -315,6 +422,10 @@ Action froide : décision lente prise par des personnes après analyse des
 séries : aménagement, politique, organisation, retrait.
 Anonymisation : traitement visant à empêcher l'identification ; son
 efficacité dépend du contexte et ne peut pas être simplement présumée.
+Bilan E·I·M·S : lecture d'un nœud ou d'une boucle selon quatre
+dimensions — Énergie, Information, Matière, Source : le moins possible
+d'énergie, d'information et de matière, la source la plus locale
+possible ; notation rapide « E − · I − · M − · S local ».
 BMS : système de gestion d'une batterie ; il ne remplace pas toutes les
 protections ni l'expertise d'installation.
 Boucle chaude : chaîne donnée fraîche → trigger immédiat → action chaude,
@@ -378,6 +489,12 @@ Question de service : formulation, sans composant, de ce que le système
 doit permettre, pour qui, et de ce qui changera.
 Situation vécue : phrase d'entrée de la méthode : un lieu, des personnes,
 un moment, une gêne ou un risque.
+Sobriété informationnelle : principe qui consiste à ne mesurer que ce
+qui sert une décision, à résumer à la source, à transmettre des
+événements plutôt que des flux, à conserver peu et à effacer à date.
+Source locale : origine située sur le lieu, ou au plus près, de
+l'énergie, des données, du matériel, des compétences et du savoir que
+mobilise un nœud ; la quatrième dimension du bilan E·I·M·S.
 Synchronisation différée : remontée des données par paquets, quand le lien
 existe, acceptée par la boucle froide.
 Traçabilité : possibilité de relier une donnée ou une décision à son
@@ -442,6 +559,32 @@ Conception centrée humain et innovation frugale
   de façon flexible, rester simple, inclure la marge, suivre son cœur.
   Fonde le déploiement frugal, les composants remplaçables et la
   responsabilité locale.
+
+Sobriété, low-tech et bilan E·I·M·S
+
+• E. F. Schumacher, Small is Beautiful: A Study of Economics as if People
+  Mattered, Blond & Briggs, 1973. Technologie « intermédiaire », à
+  l'échelle des personnes et des lieux qui l'emploient. Fonde la
+  préférence pour le petit nœud local plutôt que l'infrastructure lourde.
+• Ivan Illich, La Convivialité, Seuil, 1973. L'outil convivial, que
+  chacun peut comprendre, réparer et maîtriser, contre l'outil qui rend
+  dépendant. Fonde la réparabilité, l'entretien par les personnes du
+  lieu et la dimension Source du bilan E·I·M·S.
+• Philippe Bihouix, L'Âge des low tech : vers une civilisation
+  techniquement soutenable, Seuil, 2014. Les limites des ressources
+  minérales, le recyclage imparfait et l'intérêt de technologies sobres,
+  robustes et réparables. Fonde la dimension Matière : réemploi,
+  composants standards, fin de vie prévue.
+• ADEME et Arcep, Évaluation de l'impact environnemental du numérique en
+  France, 2022. [À ACTUALISER — édition la plus récente.] Poids des
+  terminaux, des réseaux et des centres de données dans l'empreinte du
+  numérique. Fonde la sobriété informationnelle et la préférence pour le
+  calcul et la conservation sur place.
+• Kris De Decker, Low-tech Magazine, site web :
+  https://www.lowtechmagazine.com/ [À ACTUALISER — date de consultation.]
+  Techniques anciennes et sobres, et un site lui-même alimenté par le
+  soleil, qui accepte d'être hors ligne. Fonde la dimension Énergie :
+  consommer peu, dormir, accepter le service dégradé.
 
 Boîtes à outils IoT et design ouvertes
 

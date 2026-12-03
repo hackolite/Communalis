@@ -143,9 +143,11 @@ La boucle terrain
 Le cœur de la méthode tient en six maillons, que toute équipe, quel que soit
 son métier, apprend à lire dans le même ordre :
 
-  Énergie → Capteur → Transmission → Modèle → Trigger → Action
-     ↑                                                    │
-     └──────────── effet observé sur le lieu ◄────────────┘
+  flowchart LR
+    E[Énergie] ==> C[Capteur] ==> T[Transmission] ==> M[Modèle]
+    M ==> G[Trigger] ==> A[Action]
+    A -. effet observé sur le lieu .-> E
+    class E,A accent
 
 L'énergie conditionne tout le reste : autonomie, solaire, stockage, sobriété.
 Le capteur mesure une grandeur physique, environnementale, sonore ou
@@ -177,6 +179,37 @@ symétriques : ils construisent des tableaux de bord là où il fallait un
 voyant, ou ils déclenchent des réflexes là où il fallait une délibération. La
 méthode les sépare dès l'atelier, puis les relie par une gouvernance
 explicite. Un réflexe et une mémoire : c'est ainsi qu'un lieu apprend.
+
+Travailler en local : énergie, information, matière, source
+-----------------------------------------------------------
+
+Un système situé vit en edge, à la périphérie des réseaux : sur un mât, sous
+un auvent, au fond d'une chambre froide. Il y vit souvent d'une petite
+batterie, d'un panneau grand comme un livre, d'une radio qui parle peu. Cette
+condition n'est pas un handicap à compenser ; c'est une boussole. Elle invite
+à dresser, pour chaque maillon de la boucle, un bilan à quatre dimensions :
+Énergie, Information, Matière, Source. Nous l'appelons le bilan E·I·M·S.
+
+Les trois premières dimensions se règlent dans le même sens : le moins
+possible. Moins d'énergie, en raisonnant en Wh/jour, en laissant dormir la
+carte et en ne gardant rien allumé « au cas où ». Moins d'information, en
+mesurant seulement ce qui sert une décision, en résumant à la source, en
+transmettant des événements plutôt que des flux, et en effaçant à date. Moins
+de matière, en réemployant ce qui existe déjà sur le lieu, en choisissant des
+composants standards et réparables, et en prévoyant la fin de vie.
+
+La quatrième se règle dans l'autre sens : la source la plus locale possible.
+Une énergie produite ou disponible sur place, des données traitées et gardées
+sur place, du matériel acheté et réparé près du lieu, et surtout le savoir des
+personnes qui y vivent et y travaillent. D'où la notation rapide qui
+accompagne tout le livre : « E − · I − · M − · S local ».
+
+Ces dimensions se disputent parfois : calculer sur le nœud coûte de l'énergie
+mais évite de transmettre ; une source locale peut demander un peu plus de
+matière. La méthode ne cache pas ces arbitrages, elle les écrit, avec une
+règle simple pour trancher : « le moins, mais d'ici ». Le chapitre 1 pose ce
+cadre, le chapitre 2 dresse le bilan maillon par maillon, et les ateliers de
+la partie B en font un critère de passage.
 
 Une grille commune aux métiers et aux secteurs
 ----------------------------------------------
@@ -220,8 +253,8 @@ façade : elles vous laissent toute la place d'inventer.
 PLAN DU LIVRE
 
 Partie | Chapitres | Contenu
-A — Fondements : penser l'espace | 1 à 4 | Positionnement méthodologique ; la boucle terrain ; la double temporalité ; la matrice transversale des métiers
-B — La méthode d'atelier | 5 à 7 | Concevoir l'atelier (Quoi, Pourquoi, Comment, Où, Quand) ; animer les séquences et les cartes ; sortir de l'atelier vers le prototype et le plan de déploiement
+A — Fondements : penser l'espace | 1 à 4 | Positionnement méthodologique et bilan E·I·M·S (énergie, information, matière, source) ; la boucle terrain et son bilan par maillon ; la double temporalité ; la matrice transversale des métiers
+B — La méthode d'atelier | 5 à 7 | Concevoir l'atelier (Quoi, Pourquoi, Comment, Où, Quand) ; animer les séquences et les cartes, avec le bilan E·I·M·S de chaque maillon ; sortir de l'atelier vers le prototype et le plan de déploiement
 C — Les briques de la boucle | 8 à 13 | Énergie autonome ; calcul en périphérie ; capteurs ; du flux à l'état du monde ; chaîne de décision sécurisée ; actionneurs
 D — Matrices sectorielles | 14 à 18 | Écologie et reverdissement (cas filé) ; villes intelligentes ; santé ; agroalimentaire ; sécurité
 E — Déployer et faire durer | 19 à 24 | Équipe et partenaires ; budget ; éthique et données ; maintenance ; apprentissage continu ; réseau de nœuds et réplication

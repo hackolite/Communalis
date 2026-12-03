@@ -141,6 +141,29 @@ class BookLayoutTests(unittest.TestCase):
         self.assertEqual(caption.style.name, "Caption")
         self.assertEqual(sum(isinstance(item, Preformatted) for item in story), 1)
 
+    def test_flowchart_schema_renders_as_vector_drawing(self):
+        story = self.parse(
+            "Schéma 2.1 — La boucle\n\n  flowchart LR\n    a[Capteur] --> b[Action]\n"
+            "\nSuite.\n\n  flowchart TB\n    x --> y\n"
+        )
+        drawings = [item for item in story if isinstance(item, Drawing)]
+        self.assertEqual(len(drawings), 2)
+        self.assertFalse(any(isinstance(item, Preformatted) for item in story))
+        caption = story[story.index(drawings[0]) + 1]
+        self.assertEqual(caption.style.name, "Caption")
+        self.assertIn("Schéma 2.1", caption.text)
+
+    def test_captioned_schema_table_allows_plus_and_v_in_words(self):
+        story = self.parse(
+            "Schéma 8.1 — Journée\n\nHeures | Service\nmidi | consultation + travaux\n"
+        )
+        self.assertTrue(any(isinstance(item, Table) for item in story))
+        self.assertFalse(any(isinstance(item, Preformatted) for item in story))
+
+    def test_invalid_flowchart_fails_clearly(self):
+        with self.assertRaisesRegex(ValueError, "Schéma illisible"):
+            self.parse("Schéma 1.1 — Cassé\n\n  flowchart LR\n    a -->\n")
+
     def test_underlined_line_is_subheading_and_part_tagline(self):
         story = self.parse(
             "PARTIE D — CONNECTER\n\nObserver sans confondre\n=====\n\n"

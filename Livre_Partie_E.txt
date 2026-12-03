@@ -19,14 +19,17 @@ l'apprentissage prudent à partir des usages, puis la coopération entre
 sites. Une conviction la traverse : la réplication vient après la
 capacité locale, non avant elle. On essaime à partir d'un lieu solide.
 
-  Chapitre 19 — Équipe, rôles et partenaires
-  Chapitre 20 — Budget et approvisionnement
-  Chapitre 21 — Éthique, droit et gouvernance des données
-        │
-        ▼  mise en service
-  Chapitre 22 — Maintenance et dépannage
-  Chapitre 23 — Apprentissage continu et mémoire d'expérience
-  Chapitre 24 — Réseau de nœuds et réplication
+  flowchart TB
+    subgraph PREP [Préparer]
+      direction LR
+      C19["Chapitre 19<br/>Équipe, rôles et partenaires"] --> C20["Chapitre 20<br/>Budget et approvisionnement"] --> C21["Chapitre 21<br/>Éthique, droit et gouvernance des données"]
+    end
+    subgraph DUR [Faire durer]
+      direction LR
+      C22["Chapitre 22<br/>Maintenance et dépannage"] --> C23["Chapitre 23<br/>Apprentissage continu et mémoire d'expérience"] --> C24["Chapitre 24<br/>Réseau de nœuds et réplication"]:::accent
+    end
+    C21 == mise en service ==> C22
+    C24 -.-> C19
 
 Ces mouvements ne se succèdent pas une fois pour toutes : ils tournent,
 comme une roue. Une panne peut révéler une lacune de formation ; une
@@ -175,15 +178,17 @@ responsable désigné accuse réception, protège les personnes et décide si
 l'activité doit être suspendue. La reprise requiert une vérification
 indépendante adaptée au risque et une trace de la décision.
 
-  Difficulté ou inquiétude
-            ↓
-  Signalement accessible ──→ personne de remplacement si conflit
-            ↓
-  Protection / suspension si nécessaire
-            ↓
-  Examen, correction, décision de reprise ou arrêt
-            ↓
-  Retour à la personne ayant signalé, sans divulgation excessive
+  flowchart TB
+    D(["Difficulté ou inquiétude"])
+    subgraph ALERTE [Voie courte]
+      direction LR
+      SIG["Signalement accessible"]:::accent -. si conflit .-> REMP["Personne de remplacement"]:::muted
+    end
+    D ==> SIG
+    SIG ==> PROT["Protection / suspension<br/>si nécessaire"]:::hot
+    REMP -.-> PROT
+    PROT ==> EX["Examen, correction<br/>décision de reprise ou arrêt"]
+    EX ==> RET["Retour à la personne ayant signalé<br/>sans divulgation excessive"]:::ok
 
 19.3 — Participer n'est pas simplement approuver
 
@@ -392,6 +397,18 @@ incessantes gaspille aussi du travail. Présentez distinctement le coût
 monétaire, le temps humain et les impacts matériels lorsque leur
 conversion en une seule valeur masquerait des choix importants.
 
+C'est ici que le bilan E·I·M·S (section 2.9) entre dans le coût de vie.
+Pour chaque poste, notez à côté du montant ce qu'il demande d'énergie sur
+toute la période, d'information à collecter, garder et sauvegarder, de
+matière à acheter, remplacer et retirer, et d'où viennent ces ressources.
+Une ligne peut coûter un peu plus en monnaie et beaucoup moins en
+matière : la remise en état d'un appareil par un atelier du quartier
+plutôt qu'un équipement neuf livré de loin, par exemple. Ces quatre
+colonnes ne se convertissent pas en argent ; elles éclairent l'arbitrage
+et rappellent la règle : le moins d'énergie, d'information et de matière
+possible, une source aussi locale que possible. Les valeurs restent
+celles de votre terrain : [RÉSULTATS TERRAIN À INSÉRER].
+
 20.2 — Pas à pas : établir le budget
 
 Six étapes, et autant d'occasions de découvrir un coût caché avant qu'il
@@ -432,12 +449,14 @@ TABLEAU 20.1 — GABARIT DE COÛT
 
 Poste | Quantité/unité | Coût unitaire et monnaie | Occurrences | Source/date | Initial | Récurrent | Incertitude
 Machine | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Réemploi et remise en état | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 Sauvegarde | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 Électricité | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 Connexion | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 Travail et formation | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 Participation et langues | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 Réparation / remplacement | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Pièces détachées et approvisionnement local | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 Fermeture et restitution | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 
 [À ACTUALISER — prix, taxes, tarifs, devis, disponibilité, monnaie et
@@ -513,6 +532,16 @@ et la possibilité de l'entretenir. Vérifiez les licences des logiciels
 nécessaires et les conditions de mise à jour : un logiciel gratuit à
 l'achat a, lui aussi, un coût de maintenance.
 
+Avant de chercher loin, cherchez près. Inventoriez d'abord le matériel
+déjà présent sur le lieu et chez les partenaires, puis les ateliers de
+réparation, ressourceries et fournisseurs du territoire : un composant
+standard trouvé à quelques rues se remplace le jour d'une panne, une pièce
+exotique commandée à l'autre bout du monde immobilise le service pendant
+des semaines. Ce choix d'une source locale vaut aussi pour les
+compétences : un réparateur joignable compte autant qu'une garantie
+lointaine. Lorsqu'une offre locale n'existe pas, notez-le comme une
+exception justifiée, pas comme une évidence.
+
 TABLEAU 20.2 — COMPARER DES OFFRES
 
 Critère | Offre A | Offre B | Matériel déjà disponible
@@ -520,6 +549,7 @@ Répond à l'usage démontré ? | [à vérifier] | [à vérifier] | [à vérifie
 Coût complet sur la période | [à calculer] | [à calculer] | [à calculer]
 Garantie et recours | [à vérifier] | [à vérifier] | [à vérifier]
 Pièces et réparateur accessibles | [à vérifier] | [à vérifier] | [à vérifier]
+Bilan E·I·M·S : énergie, information, matière, source locale | [à comparer] | [à comparer] | [à comparer]
 Délai, transport, taxes | [à vérifier] | [à vérifier] | [sans objet ou à vérifier]
 Documentation et licences | [à vérifier] | [à vérifier] | [à vérifier]
 Risques, exclusions et solution de repli | [à noter] | [à noter] | [à noter]
@@ -558,9 +588,21 @@ fin de vie sont établies avec des professionnels compétents et les
 règles locales vérifiées ; une liste générique ne constitue pas un plan
 technique.
 
-  Besoin et spécification → devis comparables → vérification des moyens
-             → décision motivée → commande → réception et essai
-             → inventaire → entretien / remplacement → fin de vie
+  flowchart TB
+    subgraph CHOISIR [Choisir]
+      direction LR
+      B(["Besoin et<br/>spécification"]) --> DV["Devis<br/>comparables"] --> VM["Vérification<br/>des moyens"] --> DM["Décision<br/>motivée"]:::accent
+    end
+    subgraph RECEVOIR [Recevoir]
+      direction LR
+      CO[Commande] --> RE["Réception<br/>et essai"] --> IN[Inventaire]
+    end
+    subgraph FAIRE [Faire durer]
+      direction LR
+      EN["Entretien<br/>ou remplacement"] --> FV(["Fin de vie"]):::muted
+    end
+    DM --> CO
+    IN --> EN
 
 Chaque transition laisse une trace : qui a décidé, sur quels éléments,
 quels écarts ont été acceptés et où se trouvent les justificatifs. Si une
@@ -709,10 +751,15 @@ temporaires produits par les applications s'ils contiennent des
 informations sur les personnes. Un schéma permet de repérer une copie
 oubliée avant de promettre son retrait.
 
-  Source → admission et contrôle → stockage restreint → usage autorisé
-                ↓                         ↓                  ↓
-           registre des droits       sauvegarde         partage éventuel
-                └──────────────→ révision / retrait / fin de conservation
+  flowchart TB
+    subgraph TRAJ [Trajet de la donnée]
+      direction LR
+      SO([Source]) --> AD["Admission<br/>et contrôle"] --> ST[("Stockage<br/>restreint")] --> US["Usage<br/>autorisé"]
+    end
+    AD --> RD["Registre<br/>des droits"]:::cold
+    ST --> SV[(Sauvegarde)]:::cold
+    US --> PA["Partage<br/>éventuel"]:::muted
+    RD & SV & PA --> FIN["Révision / retrait<br/>fin de conservation"]:::accent
 
 Étape 3. Vérifiez la base et les responsabilités applicables avec un
 conseil compétent avant traitement. Inscrivez l'identité et les contacts
@@ -904,9 +951,16 @@ précis sont à vérifier selon le cadre applicable ; en attendant,
 l'équipe fixe un délai interne de suivi sans le présenter comme un délai
 légal.
 
-  Demande → accusé de réception → vérification proportionnée
-          → recherche des usages et copies → décision motivée
-          → exécution et contrôle → réponse et possibilité de recours
+  flowchart TB
+    subgraph R1 [Recevoir]
+      direction LR
+      DE(["Demande"]) --> AR["Accusé<br/>de réception"] --> VP["Vérification<br/>proportionnée"]
+    end
+    subgraph R2 [Instruire et répondre]
+      direction LR
+      RU["Recherche des usages<br/>et copies"] --> DM["Décision<br/>motivée"]:::accent --> EC["Exécution<br/>et contrôle"] --> RP["Réponse<br/>et possibilité de recours"]:::ok
+    end
+    VP --> RU
 
 Si une demande ne peut pas être satisfaite entièrement, expliquez la
 raison vérifiée et les limites, proposez les mesures possibles et
@@ -1195,19 +1249,16 @@ moins exigeant.
 
 Schéma 22.1 — Cycle de sauvegarde et de preuve
 
-  Données et configuration autorisées
-                 |
-       sélection + droits documentés
-                 v
-  Copie protégée, séparée du système de production
-                 |
-       contrôle d'intégrité et accès autorisé
-                 v
-  Restauration en environnement isolé
-                 |
-       vérifier contenu, droits et fonction
-                 v
-  Compte rendu daté + corrections + nouveau test
+  flowchart TB
+    subgraph COPIER [Copier]
+      direction LR
+      D(["Données et configuration<br/>autorisées"]) -- sélection + droits documentés --> C[("Copie protégée<br/>séparée du système de production")]:::cold
+    end
+    subgraph PROUVER [Prouver]
+      direction LR
+      R["Restauration<br/>en environnement isolé"]:::accent -- vérifier contenu, droits et fonction --> CR["Compte rendu daté<br/>+ corrections + nouveau test"]:::ok
+    end
+    C -- contrôle d'intégrité et accès autorisé --> R
 
 Une séparation réelle protège contre la panne ou l'erreur qui affecte la
 source ; elle ne garantit pas à elle seule une protection contre tous les
@@ -1262,20 +1313,22 @@ la fin d'une enquête technique.
 
 Schéma 22.2 — Triage sans improvisation
 
-  Signalement -> danger immédiat ? -- oui --> procédure d'urgence / professionnel
-                       |
-                      non
-                       v
-       données ou accès compromis ? -- possible --> contenir et alerter
-                       |
-                       v
-       identifier la fonction touchée et activer le mode dégradé autorisé
-                       |
-                       v
-       diagnostic documenté -> correction contrôlée -> vérification
-                       |
-                       v
-       information des usagers -> bilan -> action préventive ou retrait
+  flowchart TB
+    S(["Signalement"]) --> DI{"Danger<br/>immédiat ?"}
+    DI -- oui --> URG["Procédure d'urgence<br/>professionnel"]:::stop
+    DI -- non --> DC{"Données ou accès<br/>compromis ?"}
+    DC -- possible --> CT["Contenir<br/>et alerter"]:::hot
+    DC --> FT["Fonction touchée identifiée<br/>mode dégradé autorisé activé"]:::accent
+    subgraph REP [Réparer]
+      direction LR
+      DG["Diagnostic<br/>documenté"] --> CC["Correction<br/>contrôlée"] --> VE[Vérification]
+    end
+    subgraph CLO [Clore]
+      direction LR
+      IU["Information<br/>des usagers"] --> BI[Bilan] --> AP["Action préventive<br/>ou retrait"]:::ok
+    end
+    FT --> DG
+    VE --> IU
 
 Pour un stockage plein, commencez par vérifier l'espace et les alertes,
 puis identifiez les éléments qu'une politique autorise à supprimer ou
@@ -1309,6 +1362,29 @@ possibilité de récupérer les configurations et la disponibilité d'une
 relève. La pièce la moins chère à l'achat peut coûter davantage si
 personne ne sait la remplacer ou si elle rend toute récupération
 impossible.
+
+Réparer sur place, c'est appliquer le bilan E·I·M·S à la maintenance. Une
+pièce détachée standard rangée dans l'armoire du local, un atelier de
+réparation du quartier et une personne du lieu formée au geste utile
+valent mieux qu'un contrat d'échange standard à l'autre bout du pays :
+moins de matière jetée, moins de transport, un service rétabli plus
+vite. Tenez dans le registre du tableau 22.2 la liste des pièces
+critiques, leur fournisseur le plus proche et les personnes qui savent
+les remplacer ; quand une compétence ne se trouve pas sur le territoire,
+faites-en une priorité de formation plutôt qu'une dépendance
+permanente.
+
+Encadré — Bilan E·I·M·S : maintenance
+• Énergie — Diagnostiquer sur place avant de déplacer du matériel ou des
+  personnes ; profiter de chaque visite pour vérifier qu'aucun équipement
+  ne reste allumé « au cas où ».
+• Information — Une fiche d'incident courte et un registre à jour, pas
+  une télémétrie permanente ; les journaux techniques sont effacés à date.
+• Matière — Réparer avant de remplacer, remplacer une pièce plutôt qu'un
+  appareil ; un petit stock de pièces détachées standards, sans stock qui
+  se dégrade ; fin de vie confiée à une filière de recyclage identifiée.
+• Source — Pièces achetées et réparations faites près du lieu ;
+  compétences entretenues localement, avec une relève formée.
 
 Le retrait est une décision légitime, et parfois courageuse, lorsque la
 sécurité, la confiance ou les ressources ne permettent plus de maintenir
@@ -1604,20 +1680,20 @@ ou déclencher une action.
 
 Schéma 23.1 — Cycle d'apprentissage maîtrisé
 
- Retour autorisé -> tri et protection -> vérification -> décision motivée
-                                              |
-                                              v
-                version candidate hors production + fiche de changement
-                                              |
-                                              v
-          tests de qualité, sécurité, langues, accès et non-régression
-                                              |
-                          échec ou doute <----+----> résultats examinés
-                                |                         |
-                         corriger / renoncer       approbation explicite
-                                                          |
-                                                          v
-                       déploiement contrôlé -> suivi -> maintien ou retour
+  flowchart TB
+    subgraph TRI [Recueillir]
+      direction LR
+      RA(["Retour<br/>autorisé"]) --> TP["Tri<br/>et protection"] --> VF[Vérification] --> DM["Décision<br/>motivée"]
+    end
+    DM --> VC["Version candidate hors production<br/>+ fiche de changement"]:::cold
+    VC --> TS["Tests<br/>qualité, sécurité, langues, accès, non-régression"]
+    TS -- échec ou doute --> CR["Corriger<br/>ou renoncer"]:::stop
+    TS --> AE{"Résultats examinés :<br/>approbation explicite ?"}:::accent
+    subgraph DEP [Déployer]
+      direction LR
+      DC["Déploiement<br/>contrôlé"]:::ok --> SU[Suivi] --> MR["Maintien<br/>ou retour"]
+    end
+    AE ==> DC
 
 La fiche de changement identifie la version précédente et la candidate, les
 sources et droits concernés, les paramètres utiles, la personne responsable,
@@ -1846,15 +1922,13 @@ n'est pas réellement libre de partir.
 
 Schéma 24.1 — Partager par choix, conserver la maîtrise locale
 
-   Nœud A                         Nœud B
-   usages, équipe,                usages, équipe,
-   données et règles A            données et règles B
-        |                               |
-        +---- méthodes autorisées ------+
-        +---- versions convenues -------+
-        +---- données ? seulement si autorisées et nécessaires
-        |
-   capacité locale maintenue, y compris en cas de déconnexion
+  flowchart LR
+    %%{init: {"flowchart": {"wrappingWidth": 150}}}%%
+    A(["Nœud A<br/>usages, équipe, données et règles A ; capacité locale maintenue, y compris déconnecté"]):::accent
+    B(["Nœud B<br/>usages, équipe, données et règles B ; capacité locale maintenue, y compris déconnecté"]):::accent
+    A <-->|par choix| ME["Méthodes<br/>autorisées"]:::ok <--> B
+    A <--> VE["Versions<br/>convenues"]:::ok <--> B
+    A -.- DO["Données ?<br/>seulement si autorisées et nécessaires"]:::muted -.- B
 
 Une fédération peut fonctionner sans serveur central pour les contenus,
 mais elle a besoin d'un minimum de coordination : savoir à qui parler,
@@ -1897,6 +1971,29 @@ transmettre ou de l'entraîner ailleurs. Une personne peut accepter une
 consultation locale et refuser une publication. Les accords doivent rendre
 ces choix compréhensibles et opérationnels.
 
+Le bilan E·I·M·S s'applique aussi au réseau. Entre deux sites, il circule
+le moins d'information possible : des méthodes, des fiches de maillon, des
+procédures et des retours d'expérience, pas des données brutes. Un site
+voisin a besoin de savoir comment vous avez choisi un seuil, pas de
+recevoir chaque mesure de votre capteur. Moins de données échangées, c'est
+moins d'énergie pour les transmettre, moins de stockage pour les garder
+et moins de risques pour les personnes. Chaque site, de son côté, reste
+sa propre source : il produit son énergie ou utilise celle du lieu, traite
+et garde ses données sur place, achète, répare et forme près de chez lui.
+Répliquer une méthode n'oblige pas à acheter le même matériel au même
+fournisseur ; la fiche dit ce que doit faire une brique, et chaque lieu
+la construit avec ce qu'il trouve.
+
+Encadré — Bilan E·I·M·S : réseau de nœuds
+• Énergie — Des échanges rares et groupés, en différé, sans serveur
+  commun allumé en permanence pour un usage occasionnel.
+• Information — Circulent les méthodes, fiches, versions et résultats
+  agrégés autorisés ; les données brutes restent sur leur site.
+• Matière — Aucun équipement imposé par le réseau ; chaque site réemploie
+  ce qu'il possède et choisit des composants standards et réparables.
+• Source — Chaque site s'approvisionne, répare et forme localement ; le
+  réseau partage des savoirs, pas des dépendances.
+
 Une convention précise également qui finance la coordination et la
 maintenance, comment les contributions sont reconnues, qui décide des
 versions communes et ce qui se passe en cas de désaccord. Prévoyez un
@@ -1926,18 +2023,21 @@ moyens et les risques, et documentez qui les contrôle.
 
 Schéma 24.2 — Réception contrôlée d'un paquet
 
-  Préparer et autoriser -> identifier version et provenance -> transmettre
-                                                           |
-                                                           v
-  Accusé ou constat d'échec <- vérifier identité, intégrité, droits et contenu
-                                                           |
-                                              quarantaine / refus si doute
-                                                           |
-                                                           v
-                                    décision locale d'importer ou non
-                                                           |
-                                                           v
-                                  journal de décision et version retenue
+  flowchart TB
+    subgraph ENV [Site qui envoie]
+      direction LR
+      PR(["Préparer<br/>et autoriser"]) --> IV["Identifier version<br/>et provenance"] --> TR[Transmettre]
+    end
+    subgraph RECV [Site qui reçoit]
+      direction LR
+      VER{"Vérifier identité, intégrité,<br/>droits et contenu"}:::accent
+      Q["Quarantaine<br/>ou refus si doute"]:::stop
+      DL{"Décision locale<br/>d'importer ou non"}
+      JD[("Journal de décision<br/>et version retenue")]:::ok
+    end
+    TR --> VER
+    VER -. retour à l'expéditeur .-> ACC["Accusé ou constat d'échec"]:::muted
+    VER --> Q --> DL --> JD
 
 N'importez jamais automatiquement un paquet non vérifié dans un corpus
 de production. La zone de réception est séparée du service actif ; les fichiers

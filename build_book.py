@@ -34,6 +34,7 @@ from reportlab.platypus import (
 from reportlab.platypus.flowables import DocIf
 from reportlab.platypus.tableofcontents import TableOfContents
 
+import diagrams
 import figures
 
 ROOT = Path(__file__).resolve().parent
@@ -85,11 +86,12 @@ BOX_CAPTION = re.compile(r"^(?:Encadré|ENCADRÉ)(?:\s+[\w.]+)?\s*[—–-]\s*(.
 FORM_LINE = re.compile(r"^([A-ZÀ-ÖØ-Ý][^:|•□\[\]]{1,70}?) : (.+)$")
 LIST_ITEM = re.compile(r"^(?:[•□]|\d+\.\s)")
 DIAGRAM_CHARS = "→←↑↓↔↕┌┐└┘├┤┬┴─│"
+FLOWCHART = re.compile(r"^(?:flowchart|graph)\s+(?:LR|RL|TB|TD|BT)$")
 EDITORIAL_NOTES = ("Texte de travail",)
 
 FONT_DIR = Path("/usr/share/fonts/truetype/freefont")
 PAGE_WIDTH, PAGE_HEIGHT = A4
-MARGIN_X = 20 * mm
+MARGIN_X = 22 * mm
 MARGIN_TOP = 24 * mm
 MARGIN_BOTTOM = 22 * mm
 TEXT_WIDTH = PAGE_WIDTH - 2 * MARGIN_X
@@ -154,10 +156,10 @@ def styles() -> dict[str, ParagraphStyle]:
         "BookBody",
         fontName="Book",
         fontSize=10.8,
-        leading=15.2,
+        leading=16.4,
         textColor=INK,
         alignment=TA_JUSTIFY,
-        spaceAfter=6.5,
+        spaceAfter=8.5,
         allowWidows=0,
         allowOrphans=0,
         hyphenationLang=hyphenation,
@@ -174,7 +176,7 @@ def styles() -> dict[str, ParagraphStyle]:
             parent=body,
             leftIndent=15,
             bulletIndent=4,
-            spaceAfter=3.5,
+            spaceAfter=5,
             bulletFontName="Book-SansBold",
             bulletFontSize=9.5,
             bulletColor=ACCENT,
@@ -184,7 +186,7 @@ def styles() -> dict[str, ParagraphStyle]:
             parent=body,
             leftIndent=19,
             bulletIndent=2,
-            spaceAfter=4,
+            spaceAfter=5.5,
             bulletFontName="Book-Sans",
             bulletFontSize=13,
             bulletColor=TEAL,
@@ -195,7 +197,7 @@ def styles() -> dict[str, ParagraphStyle]:
             parent=body,
             leftIndent=19,
             bulletIndent=0,
-            spaceAfter=4,
+            spaceAfter=5.5,
             bulletFontName="Book-SansBold",
             bulletFontSize=9.8,
             bulletColor=ACCENT,
@@ -239,8 +241,8 @@ def styles() -> dict[str, ParagraphStyle]:
             fontSize=12.6,
             leading=16.5,
             textColor=TEAL,
-            spaceBefore=12,
-            spaceAfter=6,
+            spaceBefore=20,
+            spaceAfter=9,
             keepWithNext=True,
         ),
         "label": ParagraphStyle(
@@ -249,8 +251,8 @@ def styles() -> dict[str, ParagraphStyle]:
             fontSize=10.2,
             leading=13.5,
             textColor=TEAL_MID,
-            spaceBefore=8,
-            spaceAfter=4,
+            spaceBefore=13,
+            spaceAfter=6,
             keepWithNext=True,
         ),
         "caption": ParagraphStyle(
@@ -259,8 +261,8 @@ def styles() -> dict[str, ParagraphStyle]:
             fontSize=9.6,
             leading=12.5,
             textColor=TEAL,
-            spaceBefore=8,
-            spaceAfter=5,
+            spaceBefore=9,
+            spaceAfter=8,
             keepWithNext=True,
         ),
         "note": ParagraphStyle(
@@ -276,11 +278,11 @@ def styles() -> dict[str, ParagraphStyle]:
             borderPadding=(5, 7, 6, 7),
             leftIndent=7,
             rightIndent=7,
-            spaceBefore=6,
-            spaceAfter=11,
+            spaceBefore=8,
+            spaceAfter=13,
         ),
         "box": ParagraphStyle(
-            "BoxBody", parent=body, fontSize=10.3, leading=14.4, spaceAfter=4
+            "BoxBody", parent=body, fontSize=10.3, leading=15.4, spaceAfter=6
         ),
         "small": ParagraphStyle(
             "SmallNote",
@@ -294,7 +296,7 @@ def styles() -> dict[str, ParagraphStyle]:
             "TableCell",
             fontName="Book",
             fontSize=9.6,
-            leading=12.6,
+            leading=13.4,
             textColor=INK,
             hyphenationLang=hyphenation,
             embeddedHyphenation=1,
@@ -586,8 +588,8 @@ def build_table(lines: list[str], available_width: float) -> Table:
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 4.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 5.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 6.5),
     ]
     row_heights: list[float | None] = []
     if not renders_as_grid(rows):
@@ -674,8 +676,8 @@ def build_form(fields: list[tuple[str, str]], width: float,
         ("LINEAFTER", (0, 0), (0, -1), 0.35, RULE),
         ("LEFTPADDING", (0, 0), (-1, -1), 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 4.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 5.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 6.5),
     ]))
     return table
 
@@ -693,8 +695,8 @@ def build_box(title: str, content: list[Flowable], width: float) -> Table:
         ("BOX", (0, 0), (-1, -1), 0.4, RULE),
         ("LEFTPADDING", (0, 0), (-1, -1), 10),
         ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-        ("TOPPADDING", (0, 0), (-1, -1), 7),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 9),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
     ]))
     return table
 
@@ -726,6 +728,41 @@ def build_diagram(lines: list[str], width: float) -> list[Flowable]:
         ),
         Spacer(1, 12),
     ]
+
+
+def is_flowchart(block: list[str]) -> bool:
+    return bool(block) and bool(FLOWCHART.match(block[0].strip()))
+
+
+def build_flowchart(block: list[str], caption: Paragraph | None,
+                    width: float) -> list[Flowable]:
+    """Render a Mermaid-style ``flowchart`` block as a vector schema."""
+    try:
+        drawing = diagrams.render("\n".join(block), width)
+    except diagrams.DiagramError as error:
+        raise ValueError(f"Schéma illisible ({block[0].strip()}…) : {error}") from error
+    tail = [caption] if caption is not None else []
+    return [
+        CondPageBreak(drawing.height + (18 * mm if caption else 10 * mm)),
+        Spacer(1, 6),
+        drawing,
+        *tail,
+        Spacer(1, 12),
+    ]
+
+
+def extend_keeping_heading(story: list[Flowable], flowables: list[Flowable]) -> None:
+    """Keep a heading or label that introduces a schema on the schema's page."""
+    head = flowables[0]
+    moved: list[Flowable] = []
+    while (story and isinstance(story[-1], Paragraph) and len(moved) < 2
+           and getattr(story[-1].style, "keepWithNext", False)):
+        moved.insert(0, story.pop())
+    if moved and isinstance(head, CondPageBreak):
+        head.height += sum(item.wrap(TEXT_WIDTH, PAGE_HEIGHT)[1] + 12 for item in moved)
+        story.extend([head, *moved, *flowables[1:]])
+    else:
+        story.extend([*moved, *flowables])
 
 
 def caption_paragraph(match: re.Match[str], style: dict[str, ParagraphStyle]) -> Paragraph:
@@ -842,10 +879,12 @@ def parse_lines(lines: list[str], style: dict[str, ParagraphStyle],
                 story.extend(build_illustration(block, caption, width))
             elif match.group(1).upper() in {"SCHÉMA", "FIGURE"}:
                 block, index = take_block(lines, index)
-                if block and "|" in block[0] and not any(
-                    c in "".join(block) for c in DIAGRAM_CHARS + "+v"
-                ):
-                    story.extend([caption, build_table(block, width), Spacer(1, 10)])
+                if block and is_flowchart(block):
+                    extend_keeping_heading(story, build_flowchart(block, caption, width))
+                elif block and "|" in block[0] and not any(
+                    c in "".join(block) for c in DIAGRAM_CHARS
+                ) and not any(re.fullmatch(r"[|v^+\s-]+", line.strip()) for line in block):
+                    story.extend([caption, build_table(block, width), Spacer(1, 14)])
                 elif block:
                     keep, *diagram = build_diagram(block, width)
                     story.extend([keep, caption, *diagram])
@@ -862,13 +901,18 @@ def parse_lines(lines: list[str], style: dict[str, ParagraphStyle],
                     flowable.style = style["box"]
             story.append(CondPageBreak(30 * mm))
             story.append(build_box(match.group(1), content, width))
-            story.append(Spacer(1, 10))
+            story.append(Spacer(1, 14))
             continue
         if line.startswith("  ") and not paragraph:
             end = index
             while end < len(lines) and lines[end].startswith("  ") and lines[end].strip():
                 end += 1
             block = lines[index:end]
+            if is_flowchart(block):
+                flush_paragraph()
+                extend_keeping_heading(story, build_flowchart(block, None, width))
+                index = end
+                continue
             if any(c in "".join(block) for c in DIAGRAM_CHARS):
                 story.extend(build_diagram(block, width))
                 index = end
@@ -884,7 +928,7 @@ def parse_lines(lines: list[str], style: dict[str, ParagraphStyle],
                 else:
                     break
             story.append(build_table(table_lines, width))
-            story.append(Spacer(1, 10))
+            story.append(Spacer(1, 14))
             continue
         if not paragraph and FORM_LINE.match(stripped) and FORM_LINE.match(
             next_line(index).strip()
@@ -902,7 +946,7 @@ def parse_lines(lines: list[str], style: dict[str, ParagraphStyle],
                     break
                 index += 1
             story.append(build_form(fields, width, style))
-            story.append(Spacer(1, 10))
+            story.append(Spacer(1, 14))
             continue
         underlined = bool(re.fullmatch(r"[-=]{3,}", next_line(index).strip()))
         if not paragraph and (is_heading(stripped) or underlined):
@@ -1009,19 +1053,13 @@ def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
     canvas.saveState()
     canvas.setFillColor(figures.PAPER)
     canvas.rect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, stroke=0, fill=1)
-    art_bottom = PAGE_HEIGHT * 0.47
-    art = figures.cover_field(PAGE_WIDTH, PAGE_HEIGHT - art_bottom,
-                              (PAGE_WIDTH * 0.6, (PAGE_HEIGHT - art_bottom) * 0.5))
+    art_bottom = PAGE_HEIGHT * 0.485
+    art = figures.cover_plate(PAGE_WIDTH, PAGE_HEIGHT - art_bottom, margin=24 * mm)
     renderPDF.draw(art, canvas, 0, art_bottom)
     canvas.setFillColor(figures.TERRA)
-    canvas.rect(0, PAGE_HEIGHT - 9 * mm, PAGE_WIDTH, 9 * mm, stroke=0, fill=1)
-    canvas.setFillColor(figures.PAPER)
-    canvas.setFont("Book-SansBold", 8.5)
-    canvas.drawString(24 * mm, PAGE_HEIGHT - 6 * mm, "SPATIAL INTELLIGENCE · SENSOR FUSION · EDGE AI")
-    canvas.setFillColor(figures.TERRA)
     canvas.setFont("Book-SansBold", 10)
-    canvas.drawString(24 * mm, art_bottom - 10 * mm, cover["label"])
-    y = art_bottom - 17 * mm
+    canvas.drawString(24 * mm, art_bottom - 9 * mm, cover["label"])
+    y = art_bottom - 16 * mm
     title_style = ParagraphStyle("CoverTitle", parent=style["title"], textColor=ink)
     subtitle_style = ParagraphStyle("CoverSubtitle", parent=style["subtitle"],
                                     textColor=figures.SAGE)
@@ -1038,13 +1076,15 @@ def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
     ))
     _, height = note.wrap(PAGE_WIDTH - 48 * mm, PAGE_HEIGHT)
     note.drawOn(canvas, 24 * mm, y - 4 * mm - height)
+    chain = figures.cover_chain(PAGE_WIDTH - 48 * mm)
+    renderPDF.draw(chain, canvas, 24 * mm, 28 * mm)
     canvas.setStrokeColor(ink)
     canvas.setLineWidth(0.5)
-    canvas.line(24 * mm, 26 * mm, PAGE_WIDTH - 24 * mm, 26 * mm)
+    canvas.line(24 * mm, 24 * mm, PAGE_WIDTH - 24 * mm, 24 * mm)
     canvas.setFillColor(ink)
     canvas.setFont("Book-SansBold", 10)
-    canvas.drawString(24 * mm, 19 * mm, BOOK_AUTHOR)
-    canvas.drawRightString(PAGE_WIDTH - 24 * mm, 19 * mm, cover["edition"])
+    canvas.drawString(24 * mm, 17 * mm, BOOK_AUTHOR)
+    canvas.drawRightString(PAGE_WIDTH - 24 * mm, 17 * mm, cover["edition"])
     canvas.restoreState()
 
 

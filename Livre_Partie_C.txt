@@ -20,14 +20,25 @@ de maillon en main ; elle n'est pas un préalable à la conception. Les
 chapitres suivent l'ordre de la chaîne et regroupent les maillons qui se
 conçoivent ensemble.
 
-  Énergie ──────► chapitre 8   S'alimenter en énergie de façon autonome
-  (calcul)  ────► chapitre 9   Matériel de calcul en périphérie
-  Capteur ──────► chapitre 10  Capteurs et acquisition de données
-  Transmission ─┐
-  Modèle ───────┼► chapitre 11 Du flux de données à l'état du monde
-  Trigger ──────┘
-  Trigger ──────► chapitre 12  La chaîne de décision sécurisée
-  Action ───────► chapitre 13  Piloter les actionneurs
+  flowchart LR
+    %%{init: {"flowchart": {"wrappingWidth": 220, "nodeSpacing": 14}}}%%
+    E([Énergie]):::accent --> C8["Chapitre 8<br/>S'alimenter en énergie de façon autonome"]
+    K([Calcul local]) --> C9["Chapitre 9<br/>Matériel de calcul en périphérie"]
+    S([Capteur]) --> C10["Chapitre 10<br/>Capteurs et acquisition de données"]
+    T([Transmission]) --> C11["Chapitre 11<br/>Du flux de données à l'état du monde"]
+    M([Modèle]) --> C11
+    G([Trigger]) --> C11
+    G --> C12["Chapitre 12<br/>La chaîne de décision sécurisée"]
+    A([Action]):::accent --> C13["Chapitre 13<br/>Piloter les actionneurs"]
+
+Chaque brique reçoit aussi son bilan E·I·M·S — Énergie, Information,
+Matière, Source —, introduit à la section 1.5 et détaillé maillon par
+maillon à la section 2.9. Puisque la boucle vit en périphérie, la règle
+reste la même d'un chapitre à l'autre : le moins d'énergie, d'information
+et de matière possible, et une source aussi locale que possible
+(E − · I − · M − · S local). Chaque chapitre se termine par un encadré qui
+traduit ce bilan pour sa brique ; mis bout à bout, ces encadrés forment le
+bilan du nœud entier.
 
 Un mot sur les chiffres et les repères que vous croiserez en chemin. Les
 chiffres explicitement présentés comme hypothèses servent uniquement à
@@ -261,12 +272,12 @@ où une source est disponible. Une opération risquée, en revanche, ne se
 programme jamais au seul motif que l'énergie semble abondante : les
 autorisations et la supervision restent nécessaires.
 
-SCHÉMA 8.1 — Exemple de lecture d'une journée, sans échelle de puissance
+Schéma 8.1 — Exemple de lecture d'une journée, sans échelle de puissance
 
-Heures       matin          milieu de journée       soir / nuit
-Service      consultation   consultation + travaux  arrêt ou veille
-Charges      essentielles   essentielles + différ.  [à mesurer]
-Questions    démarrage ?    simultanéité ?          veille nécessaire ?
+  Heures | Matin | Milieu de journée | Soir / nuit
+  Service | consultation | consultation + travaux | arrêt ou veille
+  Charges | essentielles | essentielles + différables | [à mesurer]
+  Questions | démarrage ? | simultanéité ? | veille nécessaire ?
 
 Le relevé des interruptions du réseau complète ce tableau : heure de début,
 durée, conséquence sur les usages, méthode de constat et éventuelle
@@ -412,16 +423,14 @@ utilisateurs, coordonnées d'urgence, garantie et calendrier d'entretien. Les
 schémas techniques d'exécution appartiennent au dossier établi par les
 professionnels ; la figure ci-dessous décrit seulement des fonctions.
 
-SCHÉMA 8.2 — Bilan fonctionnel, PAS un schéma de câblage
+Schéma 8.2 — Bilan fonctionnel, PAS un schéma de câblage
 
-Source(s) autorisée(s) → conversion et protections professionnelles
-                              ↕
-                      stockage protégé, si retenu
-                              ↓
-                  service prioritaire défini ensemble
-                  service différable ou interrompu
-                              ↓
-             relevés, maintenance et décision humaine
+  flowchart TB
+    SRC(["Source(s) autorisée(s)"]) --> CONV["Conversion et protections<br/>installées par des professionnels"]:::accent
+    CONV <--> STO[("Stockage protégé<br/>si retenu")]
+    STO --> PRIO["Service prioritaire<br/>défini ensemble"]:::ok
+    STO --> DIFF["Service différable<br/>ou interrompu"]:::muted
+    PRIO & DIFF --> SUIV["Relevés, maintenance<br/>et décision humaine"]
 
 L'équipe reçoit une explication compréhensible de ce qu'elle peut faire
 elle-même : par exemple lire un indicateur prévu par le fabricant ou arrêter
@@ -518,6 +527,23 @@ périmètre ; ne compensez jamais en contournant une protection. Si les
 risques ou le financement ne sont pas maîtrisés, revenez à une solution plus
 simple, voire renoncez à l'installation.
 
+Encadré — Bilan E·I·M·S : énergie
+• Énergie — Exprimez le besoin en Wh/jour, estimé puis mesuré sur le lieu ;
+  prévoyez veille profonde et réveil sur événement, et n'allumez rien « au
+  cas où ». L'énergie la plus sobre est celle que le service n'a pas besoin
+  de consommer.
+• Information — Suivez l'alimentation par un état utile (normal, réduit,
+  arrêt) et le relevé des coupures, plutôt que par une télémesure continue
+  que personne ne lit. [À ACTUALISER — cadence de relevé retenue.]
+• Matière — Dimensionnez au besoin convenu, sans surdimensionnement ;
+  préférez une batterie de réemploi vérifiée par un professionnel ou au moins
+  remplaçable, des composants standards et des pièces détachées identifiées ;
+  prévoyez dès l'achat la fin de vie (collecte, recyclage).
+• Source — Partez de l'énergie produite ou disponible sur place : réseau
+  existant, soleil du lieu, heures où une source est présente. Confiez
+  l'installation et l'entretien à des professionnels proches, joignables le
+  jour d'une panne.
+
 CHECK-LIST DU CHAPITRE 8
 
 □ Service prioritaire, heures et durée d'interruption acceptable décidés.
@@ -608,16 +634,22 @@ choisis et autorisés. Précisez ce qui se passe quand chacun d'eux est
 absent. La sauvegarde locale est commode mais insuffisante si elle partage
 le même risque physique que la machine principale.
 
-SCHÉMA 9.1 — Frontières à examiner
+Schéma 9.1 — Frontières à examiner
 
-Personne → interface → recherche dans documents autorisés → réponse + sources
-                         |                         |
-                    stockage local            calcul local, si retenu
-                         |
-            sauvegarde séparée et restauration vérifiée
-
-   Connexion extérieure éventuelle ↔ mises à jour / synchronisation autorisées
-   Coupure extérieure → mode local défini OU suspension annoncée du service
+  flowchart TB
+    subgraph LOC [Frontière locale du service]
+      direction LR
+      P([Personne]) ==> I[Interface] ==> R["Recherche<br/>dans les documents autorisés"] ==> REP["Réponse<br/>+ sources"]:::accent
+      I --- ST[(Stockage local)]
+      R --- CL["Calcul local<br/>si retenu"]:::muted
+    end
+    ST --> SAV["Sauvegarde séparée<br/>et restauration vérifiée"]:::cold
+    subgraph EXT [Liens avec l'extérieur]:::muted
+      direction LR
+      CX["Connexion extérieure<br/>éventuelle"] <--> MAJ["Mises à jour,<br/>synchronisation autorisées"]
+      CP["Coupure extérieure"]:::stop --> ML["Mode local défini<br/>OU suspension annoncée du service"]
+    end
+    SAV ~~~ CX
 
 La séparation des données ne découle pas de ce schéma : il reste à
 configurer les droits, contrôler les accès physiques et logiciels et décider
@@ -954,6 +986,21 @@ personne compétente. Si les pièces, l'énergie ou les compétences manquent,
 réduisez le périmètre ou choisissez une autre organisation plutôt que de
 promettre un service que personne ne peut maintenir.
 
+Encadré — Bilan E·I·M·S : calcul local
+• Énergie — Mesurez l'énergie par tâche, pas seulement la puissance de la
+  machine. Un calcul local ne se justifie que s'il évite de transmettre ou
+  s'il garde le service disponible hors connexion ; hors des heures
+  convenues, la machine est arrêtée ou en veille.
+• Information — Un petit modèle local, quantifié, suffit souvent aux tâches
+  comparées ; ne journalisez pas les questions des usagers au-delà du
+  besoin ; conservez peu et effacez à date.
+• Matière — Commencez par le matériel déjà présent ; choisissez une famille
+  standard et réparable, sans carte surdimensionnée ; identifiez la pièce
+  qui manquerait le jour d'une panne.
+• Source — Pas de cloud par défaut : documents, index et modèle restent sur
+  place, chaque flux sortant est une exception choisie. Une personne du lieu
+  sait redémarrer, sauvegarder et restaurer.
+
 CHECK-LIST DU CHAPITRE 9
 
 □ Usage, utilisateurs, critères de qualité et méthode de référence définis.
@@ -1171,15 +1218,15 @@ complète.
 
 Figure 10.1 — De la question à une observation exploitable
 
-  Question et autorisations
-            ↓
-  Phénomène → capteur → acquisition → contrôle local → stockage daté
-                           │                 │              │
-                           └── alimentation  └── défauts    └── accès limité
-                                     ↓
-                    transmission facultative → consultation
-                                     ↓
-                     décision humaine, hors de cette chaîne
+  flowchart TB
+    Q(["Question et autorisations"]):::accent
+    subgraph CH [Chaîne de mesure]
+      direction LR
+      PH([Phénomène]) --> CA[Capteur] --> AQ["Acquisition<br/>+ alimentation"] --> CT["Contrôle local<br/>+ défauts"] --> SD[("Stockage daté<br/>+ accès limité")]
+    end
+    Q --> PH
+    SD --> TR["Transmission<br/>facultative"]:::muted --> CO[Consultation]
+    CO --> DH["Décision humaine<br/>hors de cette chaîne"]:::dark
 
 Chaque flèche mérite une question. Le capteur fonctionne-t-il dans la plage
 prévue ? L'électronique peut-elle reconnaître une valeur impossible ou un
@@ -1367,6 +1414,20 @@ immédiat, alertez les services compétents par les procédures appropriées :
 un prototype exploratoire ne remplace pas un dispositif de sécurité ou de
 santé publique.
 
+Encadré — Bilan E·I·M·S : capteur
+• Énergie — Un échantillonnage adapté au phénomène : la cadence minimale
+  utile, un réveil sur événement quand c'est possible, rien entre deux
+  mesures.
+• Information — Mesurez seulement la grandeur qui sert la décision inscrite
+  dans la fiche de cadrage ; aucune donnée personnelle inutile ; résolution
+  et durée de conservation réduites au besoin.
+• Matière — Un capteur standard, réparable et étalonnable, un boîtier
+  réemployé quand c'est possible ; démontage et remise en état du lieu
+  prévus dès l'installation.
+• Source — Un fournisseur local ou un réparateur joignable, un emplacement
+  choisi avec les personnes du lieu ; le terrain lui-même, carnets et
+  signalements, est un capteur déjà présent.
+
 Check-list du chapitre 10
 -------------------------
 
@@ -1483,17 +1544,18 @@ de lui faire confiance des mois plus tard.
 
 Figure 11.1 — Chaîne de provenance et de consultation
 
-  Instrument / document autorisé
-             ↓
-  Observation d'origine ─────→ contrôle et qualification
-             │                            ↓
-             └────────────→ correction ou agrégation versionnée
-                                          ↓
-                        état situé : lieu + période + qualité
-                                          ↓
-                   recherche autorisée → éléments et leurs sources
-                                          ↓
-                      réponse contrôlée ou absence de réponse
+  flowchart TB
+    subgraph PROV [Provenance]
+      direction LR
+      IN(["Instrument<br/>ou document autorisé"]) --> OB[("Observation<br/>d'origine")]
+      OB --> QU["Contrôle<br/>et qualification"] --> CV["Correction ou agrégation<br/>versionnée"]
+      OB -. original conservé .-> CV
+    end
+    subgraph CONS [Consultation]
+      direction LR
+      ES["État situé<br/>lieu + période + qualité"]:::accent --> RA["Recherche<br/>autorisée"] --> EL["Éléments<br/>et leurs sources"] --> RC["Réponse contrôlée<br/>ou absence de réponse"]:::ok
+    end
+    CV ==> ES
 
 Conserver l'original et les transformations séparément rend possible un
 réexamen : si une calibration change, on peut comprendre quelle version a
@@ -1658,16 +1720,21 @@ défaillant d'un phénomène réel.
 
 Schéma 11.1 — Workflow modulaire orienté nœuds
 
-  [Acquisition] ─► [Validation] ─► [Filtrage] ─► [Détection] ─► [Trigger] ─► [Action chaude]
-        │                │              │              │             │              │
-        ▼                ▼              ▼              ▼             ▼              ▼
-  horodatage,      plage, unité,   valeur lissée,  état, score,   événement     accusé,
-  position,        absence         qualité         incertitude    journalisé    observation
-  instrument       signalée
-        └────────────────┴──────────────┴──────────────┴─────────────┘
-                                        │
-                                        ▼
-                      [Stockage local] ─► [Synchronisation différée] ─► base froide
+  flowchart TB
+    subgraph HOT1 [Boucle chaude : percevoir]:::hot
+      direction LR
+      AQ["Acquisition<br/>horodatage, position, instrument"] ==> VA["Validation<br/>plage, unité, absence signalée"] ==> FI["Filtrage<br/>valeur lissée, qualité"]
+    end
+    subgraph HOT2 [Boucle chaude : décider et agir]:::hot
+      direction LR
+      DE["Détection<br/>état, score, incertitude"] ==> TG["Trigger<br/>événement journalisé"] ==> AC["Action chaude<br/>accusé, observation"]:::hot
+    end
+    subgraph COLD [Boucle froide]:::cold
+      direction LR
+      ST[(Stockage local)] --> SY["Synchronisation<br/>différée"] --> BF[(Base froide)]:::cold
+    end
+    FI ==> DE
+    TG -. sorties de chaque nœud .-> ST
 
 Les outils de workflow orientés nœuds, visuels ou déclaratifs, rendent
 cette chaîne lisible par un non-développeur et modifiable sans
@@ -2042,6 +2109,19 @@ agrégation doit elle-même être examinée pour le risque de réidentification.
 Si l'information est trop ancienne ou contradictoire, rendez l'incertitude
 visible plutôt que de choisir la réponse la plus fluide.
 
+Encadré — Bilan E·I·M·S : transmission et modèle
+• Énergie — Émettre rarement et par paquets, sur une radio basse
+  consommation ; faire tourner un modèle sur le nœud seulement s'il évite
+  de transmettre.
+• Information — Envoyer des événements et des résumés, pas des flux bruts ;
+  choisir le niveau de modèle le plus simple qui répond à la question
+  (tableau 11.3) ; garder l'original seulement le temps prévu.
+• Matière — La passerelle existante plutôt qu'un équipement de plus ; pas de
+  carte surdimensionnée pour un modèle qui pourrait être plus petit.
+• Source — Un réseau maillé local et un stockage sur place ; la
+  synchronisation vers la base froide reste différée et facultative ; le
+  service local continue quand le lien extérieur tombe.
+
 Check-list du chapitre 11
 -------------------------
 
@@ -2235,33 +2315,23 @@ entraînent un refus.
 
 Schéma 12.1 — De la proposition à l'effet, sans voie directe
 
-  Documents autorisés + observations qualifiées
-                       |
-                       v
-  Modèle : texte, sources, incertitudes, proposition
-                       |
-                       v
-  Demande structurée à liste fermée
-                       |
-                       v
-  Règles indépendantes : admissible ? ---- non / inconnu ---> refus
-                       |
-                      oui
-                       v
-  Personne habilitée : approuve cette demande ? ---- non ---> refus
-                       |
-                      oui
-                       v
-  Recontrôle indépendant des conditions juste avant l'activation
-                       |
-                       v
-  Voie de commande autorisée + protections physiques indépendantes
-                       |
-                       v
-  Équipement ----> effet physique observé, ou effet inconnu
-
-  Arrêt, panne ou anomalie : appliquer l'état sûr défini pour le procédé ;
-  une nouvelle activation exige à nouveau toute la chaîne.
+  flowchart TB
+    %%{init: {"flowchart": {"wrappingWidth": 170}}}%%
+    subgraph PROP [Proposition, sans pouvoir d'agir]
+      direction LR
+      DOC(["Documents autorisés<br/>+ observations qualifiées"]) --> MOD["Modèle<br/>texte, sources, incertitudes, proposition"] --> DEM["Demande structurée<br/>à liste fermée"]
+    end
+    DEM --> REG{"Règles indépendantes :<br/>admissible ?"}
+    REG -- non / inconnu --> R1([Refus]):::stop
+    REG == oui ==> HUM{"Personne habilitée :<br/>approuve cette demande ?"}:::accent
+    HUM -- non --> R2([Refus]):::stop
+    HUM == oui ==> REC["Recontrôle indépendant<br/>des conditions juste avant l'activation"]
+    subgraph EFFET [Activation encadrée]
+      direction LR
+      VOIE["Voie de commande autorisée<br/>+ protections physiques indépendantes"] ==> EQ[Équipement] ==> EFF["Effet physique<br/>observé, ou effet inconnu"]
+    end
+    REC ==> VOIE
+    EFF -.-> SAFE["Arrêt, panne ou anomalie<br/>appliquer l'état sûr défini pour le procédé ; une nouvelle activation exige à nouveau toute la chaîne"]:::stop
 
 Le schéma représente des fonctions, pas un câblage ni une certification.
 Les protections physiques sont conçues pour le danger réel et ne doivent pas
@@ -2515,6 +2585,17 @@ porte sur les frontières et les responsabilités, non sur une formulation plus
 persuasive du prompt. Si les moyens de corriger et de vérifier manquent, le
 mode sans actionneur est la décision prudente.
 
+Encadré — Bilan E·I·M·S : trigger et décision
+• Énergie — Des seuils simples évalués au réveil, sans calcul permanent ; le
+  modèle n'est sollicité que lorsqu'une règle le demande.
+• Information — Une hystérésis et des fenêtres temporelles évitent les
+  rafales d'alertes ; le journal se limite aux déclenchements, à leur cause
+  et à la décision humaine, avec une durée de conservation fixée.
+• Matière — Aucune matière en plus : une règle écrite, versionnée et relue,
+  qui tourne sur le matériel déjà présent.
+• Source — Le propriétaire de chaque seuil et la personne habilitée sont du
+  territoire, joignables et familiers du procédé.
+
 Check-list du chapitre 12
 
 □ Besoin comparé à une solution manuelle ou sans action physique.
@@ -2613,13 +2694,21 @@ commande.
 
 Schéma 13.1 — Deux chemins à ne pas confondre
 
-  Demande approuvée → commande → interface de puissance → actionneur → milieu
-                               |                         |             |
-  Journal de commande <--------+      retour d'état <----+             |
-  Observation indépendante de l'effet <--------------------------------+
+  flowchart TB
+    subgraph CMDP [Chemin de commande]
+      direction LR
+      DA(["Demande<br/>approuvée"]) ==> CMD[Commande] ==> IP["Interface<br/>de puissance"] ==> ACT[Actionneur] ==> MIL([Milieu]):::accent
+    end
+    subgraph PREUVE [Chemin de preuve]:::ok
+      direction LR
+      JC[("Journal<br/>de commande")]:::muted ~~~ RE["Retour<br/>d'état"]:::muted ~~~ OBS["Observation indépendante<br/>de l'effet"]:::ok
+    end
+    CMD -.-> JC
+    IP -.-> RE
+    MIL --> OBS
 
-  Une absence, une contradiction ou une panne appelle la réponse prévue
-  dans l'analyse de risques, pas une affirmation de fonctionnement normal.
+Une absence, une contradiction ou une panne appelle la réponse prévue
+dans l'analyse de risques, pas une affirmation de fonctionnement normal.
 
 13.2  Choisir l'usage et définir les conditions d'arrêt
 
@@ -2913,6 +3002,16 @@ revenir à une procédure manuelle appropriée ou rester hors service sans
 mettre les personnes en danger. Si l'état sûr ne peut être maintenu, si les
 protections ne sont pas vérifiables ou si l'entretien n'est pas assuré,
 la fonction d'actionnement ne doit pas être exploitée.
+
+Encadré — Bilan E·I·M·S : action
+• Énergie — Un actionneur sollicité à la demande et hors tension au repos ;
+  un voyant avant un écran, une notification avant un moteur.
+• Information — Un message court, adressé seulement à qui peut agir ; le
+  journal de commande et l'observation de l'effet, rien de plus.
+• Matière — Mécanique ou manuel avant motorisé ; réemploi de l'existant
+  (vanne, store, afficheur), pièces standards et fin de vie prévue.
+• Source — Installation, entretien et réparation par des personnes qualifiées
+  proches du lieu ; une procédure manuelle de repli connue sur place.
 
 Check-list du chapitre 13
 

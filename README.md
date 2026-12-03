@@ -30,16 +30,28 @@ frugal (exécution concrète sans dépendance cloud lourde).
   fenêtre, thème) pour nourrir la conscience spatiale : percevoir,
   comprendre, projeter. Chaque sortie de modèle reste une observation
   dérivée, sourcée et versionnée, jamais un ordre.
+- **Le bilan E·I·M·S** : parce que tout tourne en local, en périphérie,
+  chaque maillon est arbitré sur quatre axes — le moins d'**É**nergie,
+  le moins d'**I**nformation, le moins de **M**atière possible, et une
+  **S**ource la plus locale possible (énergie captée sur place, donnée
+  traitée sur le nœud, matériel réemployé ou réparable près du lieu).
+  Introduit en 1.5 et 2.9, il revient dans chaque chapitre technique, dans
+  chaque cas sectoriel et dans les fiches et check-lists des annexes.
+
+![Bilan E·I·M·S](illustrations/eims.svg)
 
 ![Fusion multimodale](illustrations/fusion-multimodale.svg)
 
 ## Illustrations
 
-Le livre est illustré de 37 schémas vectoriels : fond bleu nuit, grille
+Le livre est illustré de 38 schémas vectoriels : fond bleu nuit, grille
 hexagonale façon H3, nœuds lumineux et accents ambrés. La couverture a sa
-propre identité, distincte de l'ouvrage sur les RAG : fond papier, courbes
-de niveau, rayons de capteurs et quatre témoins (mesure, texte, image, son)
-convergeant vers un point fusionné. Ils sont dessinés en code dans
+propre identité, distincte de l'ouvrage sur les RAG : une planche
+cartographique sur fond papier, avec cadre gradué et repères de carroyage,
+îlots bâtis le long des rues, cellules H3, courbes de niveau, boucles
+chaude et froide, quatre témoins (mesure, texte, image, son) convergeant
+vers le point « ICI », flèche du nord, échelle et cartouche E·I·M·S ; un
+bandeau reprend la chaîne Énergie → … → Action sous le titre. Ils sont dessinés en code dans
 [`figures.py`](figures.py), intégrés en vectoriel dans le PDF et exportés
 en SVG dans [`illustrations/`](illustrations).
 
@@ -54,6 +66,32 @@ Pour régénérer les SVG après une modification de `figures.py` :
 ```sh
 .venv-pdf/bin/python -c "import build_book, figures, pathlib; build_book.register_fonts(); figures.export_svg(pathlib.Path('illustrations'))"
 ```
+
+### Schémas de flux, style Mermaid
+
+Les schémas de flux du texte (`Schéma N.M — …`) sont écrits dans un
+sous-ensemble de la syntaxe [Mermaid](https://mermaid.js.org/) et dessinés
+en vectoriel par [`diagrams.py`](diagrams.py), sans dépendance externe :
+disposition par rangs, nœuds en boîtes arrondies, flèches orthogonales,
+sous-graphes titrés.
+
+```text
+Schéma N.M — Exemple de bilan E·I·M·S
+
+  flowchart LR
+    I{{Information<br/>la plus utile}} --> E([Énergie<br/>la plus faible])
+    E --> M[Matière<br/>la plus légère]
+    M --> S[(Source<br/>la plus locale)]:::accent
+    S -. effet observé .-> I
+```
+
+Pris en charge : `flowchart LR|TB` ; formes `[ ]`, `( )`, `([ ])`, `{ }`,
+`{{ }}`, `[( )]`, `(( ))` ; liens `-->`, `---`, `==>`, `-.->`, `~~~`,
+`<-->` avec étiquettes `|texte|` ou `-- texte -->` ; groupes `A & B` ;
+`subgraph id [Titre]` … `end` ; classes `:::accent`, `hot`, `cold`, `ok`,
+`stop`, `muted`, `dark`, `note` ; `<br/>` pour une ligne de détail ; et
+`%%{init: {"flowchart": {"wrappingWidth": …, "nodeSpacing": …,
+"rankSpacing": …}}}%%`. Le bloc ne doit pas contenir de ligne vide.
 
 ## Plan du livre
 
@@ -107,7 +145,8 @@ Les PDF sont versionnés à la racine du dépôt :
 Régénérez-les après toute modification des sources.
 
 Le livre est mis en page pour l'impression recto verso au format A4 :
-couverture papier à courbes de niveau et témoins fusionnés, sommaire cliquable et signets, ouverture de chaque partie sur
+couverture en planche cartographique sans bandeau, mise en page aérée
+(marges, interlignes et espacements généreux), sommaire cliquable et signets, ouverture de chaque partie sur
 une page de droite, chapitres sur une nouvelle page, en-têtes courants et
 numéros de page côté extérieur. Le texte est justifié avec césure
 française ; les tableaux matriciels, schémas de flux, fiches

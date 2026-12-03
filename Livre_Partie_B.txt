@@ -18,13 +18,10 @@ universelle : les mêmes règles s'appliquent à une rue commerçante, un
 quartier, une exploitation agricole, un service hospitalier, un entrepôt ou un
 site industriel. Seules les matrices sectorielles de la partie D changent.
 
-  Chapitre 5 — Concevoir : Quoi, Pourquoi, Comment, Où, Quand
-        │
-        ▼
-  Chapitre 6 — Animer : séquences, cartes, matrices, règles de parole
-        │
-        ▼
-  Chapitre 7 — Sortir : prototype de boucle, fiches de maillon, plan de déploiement
+  flowchart LR
+    c5["Chapitre 5 — Concevoir<br/>Quoi, Pourquoi, Comment, Où, Quand"] ==> c6["Chapitre 6 — Animer<br/>séquences, cartes, matrices, règles de parole"]
+    c6 ==> c7["Chapitre 7 — Sortir<br/>prototype de boucle, fiches de maillon, plan de déploiement"]
+    class c7 accent
 
 Un atelier n'est pas une réunion d'idées. C'est un dispositif de production,
 chaleureux mais exigeant, dont les livrables sont connus à l'avance : une
@@ -80,16 +77,18 @@ et il change tout.
 
 Les livrables sont au nombre de six. À la fin de la session, ils tiennent sur
 les murs de la salle, et les voir alignés procure une vraie satisfaction
-collective.
+collective. Un fil les traverse : le bilan E·I·M·S (Énergie, Information,
+Matière, Source) de chaque maillon, qui figure sur la boucle dessinée et sur
+chaque fiche de maillon.
 
 Tableau 5.2 — Livrables attendus
 
 Livrable | Forme | Validé par
 Fiche de situation | Une page : lieu, personnes, situation vécue, ce que l'on sait, ce que l'on ignore | Les usagers et le décideur présents
-Boucle terrain dessinée | Les six maillons, avec pour chacun une option retenue et une option écartée | Les trois métiers
+Boucle terrain dessinée | Les six maillons, avec pour chacun une option retenue, une option écartée et un bilan E·I·M·S (E − · I − · M − · S local) | Les trois métiers
 Matrice transversale remplie | Six lignes, trois colonnes, cases contestées marquées | Les trois métiers et le décideur
 Séparation chaud / froid | Deux colonnes : ce qui déclenche sur place, ce qui nourrit l'analyse et la décision lente | Le décideur et le responsable des données
-Fiches de maillon ouvertes | Une par maillon, avec responsable, grandeur, mode de défaillance, test prévu | Le responsable de chaque maillon
+Fiches de maillon ouvertes | Une par maillon, avec responsable, grandeur, bilan E·I·M·S, mode de défaillance, test prévu | Le responsable de chaque maillon
 Décision de passage | Prototype oui / non / sous conditions, calendrier, budget d'essai, date de revue | Le décideur, en présence de tous
 
 5.3 — Pourquoi : partir d'une situation, pas d'une technologie
@@ -134,20 +133,27 @@ déroulé type.
 
 Schéma 5.1 — Déroulé type d'un atelier
 
-  SÉQUENCE 1 — ANCRAGE (¼ du temps)
-    Situation vécue ► personnes et lieu ► ce que l'on sait / ignore ► question de service
-    Porte 1 : la question est-elle située, partagée, observable ?
-                                   │
-                                   ▼
-  SÉQUENCE 2 — CHAÎNE (½ du temps)
-    Cartes de maillon ► boucle terrain ► matrice des métiers ► chaud / froid
-    ► matrice morphologique ► choix d'un chemin frugal
-    Porte 2 : chaque maillon a-t-il un responsable, une grandeur, un mode de panne ?
-                                   │
-                                   ▼
-  SÉQUENCE 3 — EXÉCUTION (¼ du temps)
-    Fiches de maillon ► plan de prototype ► plan de déploiement ► critères d'arrêt
-    Porte 3 : décision de passage, budget d'essai, date de revue
+  flowchart LR
+    %%{init: {"flowchart": {"wrappingWidth": 130}}}%%
+    subgraph s1 [Séquence 1 — Ancrage · ¼ du temps]
+      direction TB
+      a1[Situation vécue] --> a2[Personnes et lieu] --> a3["Ce que l'on sait / ignore"] --> a4[Question de service]
+      a4 --> p1{{"Porte 1<br/>la question est-elle située, partagée, observable ?"}}
+    end
+    subgraph s2 [Séquence 2 — Chaîne · ½ du temps]
+      direction TB
+      b1[Cartes de maillon] --> b2[Boucle terrain] --> b3[Matrice des métiers] --> b4[Chaud / froid]
+      b4 --> b5[Matrice morphologique] --> b6[Chemin frugal]
+      b6 --> p2{{"Porte 2<br/>chaque maillon a-t-il un responsable, une grandeur, un mode de panne, un bilan E·I·M·S ?"}}
+    end
+    subgraph s3 [Séquence 3 — Exécution · ¼ du temps]
+      direction TB
+      c1[Fiches de maillon] --> c2[Plan de prototype] --> c3[Plan de déploiement] --> c4["Critères d'arrêt"]
+      c4 --> p3{{"Porte 3<br/>décision de passage, budget d'essai, date de revue"}}
+    end
+    p1 ==> b1
+    p2 ==> c1
+    class p1,p2,p3 accent
 
 Le chapitre 6 détaille l'animation de chaque séquence. À la conception, il
 suffit de fixer la durée de chacune, les cartes nécessaires et la personne
@@ -361,21 +367,26 @@ propriétaire.
 Étape 8 — Remplir la matrice transversale. Chaque métier passe en revue
 les six maillons du chemin retenu et inscrit sa case : ce qu'il livre, ce
 qu'il exige, ce qu'il ne peut pas garantir. Les cases contestées sont
-marquées pour la plénière.
+marquées pour la plénière. Puis la salle dresse, maillon par maillon, le
+bilan E·I·M·S au verso des cartes : énergie, information et matière le moins
+possible, source le plus local possible. Quand deux chemins se valent, la
+règle « le moins, mais d'ici » les départage (chapitre 1, section 1.5).
 
 Étape 9 — Plénière d'arbitrage et porte 2. Les cases contestées sont
 discutées une par une, avec la règle de la question. Un maillon sans
-responsable, sans grandeur ou sans mode de panne bloque la porte.
+responsable, sans grandeur, sans bilan E·I·M·S ou sans mode de panne bloque
+la porte.
 
 Schéma 6.1 — Exemple de chaîne frugale composée en séquence 2
 
-  Énergie      Capteur        Transmission   Modèle          Trigger            Action
-  ─────────    ───────────    ────────────   ─────────────   ────────────────   ─────────────
-  Batterie     Particules     LoRa vers      Filtrage        PM > seuil 15 min  Voyant orange
-  remplaçable  optique +      passerelle     médian +        + hystérésis       + pictogramme
-  6 mois       température    (1 msg / 10')  seuil adaptatif + fenêtre 7h–21h   + journal
-       ↑                                                                               │
-       └────────────────── chaud : voyant sur place ; froid : séries vers la base ◄────┘
+  flowchart LR
+    E["Énergie<br/>batterie remplaçable, 6 mois"] ==> C["Capteur<br/>particules optique + température"]
+    C ==> T["Transmission<br/>LoRa vers passerelle, 1 msg / 10 min"]
+    T ==> M["Modèle<br/>filtrage médian + seuil adaptatif"]
+    M ==> G["Trigger<br/>PM > seuil 15 min + hystérésis + fenêtre 7 h – 21 h"]
+    G ==> A["Action<br/>voyant orange + pictogramme + journal"]
+    A -. chaud : voyant sur place ; froid : séries vers la base .-> E
+    class E,A accent
 
 Encadré — Le déclic
 Il survient souvent à l'étape 5. Un groupe pose fièrement cinq cartes ;
@@ -391,6 +402,7 @@ Face | Contenu | Exemple (carte « Radio longue portée bas débit »)
 Recto | Nom, pictogramme, famille, une phrase | Transmission — quelques octets, quelques fois par heure, sur des centaines de mètres à des kilomètres
 Verso | Questions de vérification | Y a-t-il une passerelle alimentée à portée ? Le message tient-il en quelques octets ? Que se passe-t-il si trois messages successifs sont perdus ? Qui exploite la passerelle ?
 Verso | Incompatibilités fréquentes | Images, audio brut, cadence inférieure à la minute, acquittement garanti
+Verso | Bilan E·I·M·S : Énergie / Information / Matière / Source | Énergie : quelques émissions par heure, veille entre deux messages, [À ACTUALISER — Wh/jour mesurés] ; Information : événements et résumés de quelques octets, pas de flux ; Matière : un module radio et une antenne, passerelle existante si possible ; Source : passerelle du quartier exploitée par une personne du lieu
 
 6.4 — Séquence 3 : l'exécution
 
@@ -399,7 +411,8 @@ moment où l'enthousiasme devient un plan.
 
 Étape 10 — Ouvrir les fiches de maillon. Pour chaque maillon du chemin
 retenu, le responsable désigné remplit la fiche : spécification, grandeur
-de référence, mode de défaillance, test prévu. Les résultats restent vides.
+de référence, bilan E·I·M·S, mode de défaillance, test prévu. Les résultats
+restent vides.
 
 Étape 11 — Planifier le prototype. Un prototype de boucle complète, même
 grossier, est préféré à un prototype parfait d'un seul maillon. On fixe ce
@@ -449,6 +462,7 @@ Check-list — L'animation a-t-elle tenu la méthode ?
 □ Au moins un chemin frugal et un chemin de gouvernance ont été comparés.
 □ Chaud et froid ont été séparés pour chaque donnée et chaque action.
 □ Chaque seuil a reçu un propriétaire.
+□ Chaque maillon du chemin retenu a son bilan E·I·M·S au verso de sa carte.
 □ La décision de passage a été écrite et signée.
 
 Vous savez désormais tenir une salle hétérogène, faire composer des chaînes
@@ -558,15 +572,22 @@ Sans cette personne, le nœud mourra en silence.
 
 Schéma 7.1 — Architecture de déploiement frugal
 
-  LIEU                          PROXIMITÉ                         ORGANISATION
-  ┌───────────┐  radio locale   ┌─────────────────┐  réseau, différé  ┌──────────────────┐
-  │ Nœud      │ ──────────────► │ Passerelle       │ ────────────────► │ Base froide       │
-  │ capteur   │                 │ filtrage, trigger│                   │ séries, cartes    │
-  │ énergie   │ ◄────────────── │ action chaude    │ ◄──────────────── │ revue des seuils  │
-  │ voyant    │  seuils révisés │ stockage tampon  │  nouveaux seuils  │ décision froide   │
-  └───────────┘                 └─────────────────┘                   └──────────────────┘
-  fonctionne seul                fonctionne sans réseau                 peut être hors ligne
-                                                                        plusieurs jours
+  flowchart LR
+    subgraph lieu [Lieu]
+      N["Nœud<br/>capteur, énergie, voyant<br/>— fonctionne seul"]
+    end
+    subgraph prox [Proximité]
+      P["Passerelle<br/>filtrage, trigger, action chaude, stockage tampon<br/>— fonctionne sans réseau"]
+    end
+    subgraph org [Organisation]
+      B[("Base froide<br/>séries, cartes, revue des seuils, décision froide<br/>— peut être hors ligne plusieurs jours")]
+    end
+    N ==>|radio locale| P
+    P ==>|réseau, différé| B
+    B -.->|nouveaux seuils| P
+    P -.->|seuils révisés| N
+    class N hot
+    class B cold
 
 7.4 — Le plan de déploiement
 

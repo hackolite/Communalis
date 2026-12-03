@@ -86,7 +86,10 @@ responsables à désigner, les déclencheurs et les preuves à réunir.
   C à E seules, pour une consultation maillon par maillon et secteur par
   secteur.
 
-Les PDF ne sont pas versionnés ; ils se régénèrent à partir des sources.
+Les PDF sont versionnés à la racine du dépôt :
+[édition complète](Penser_l_Espace_Deployer_le_Reel.pdf) et
+[extrait technique](Penser_l_Espace_Deployer_le_Reel_Extrait_Technique.pdf).
+Régénérez-les après toute modification des sources.
 
 Le livre est mis en page pour l'impression recto verso au format A4 :
 couverture bleu nuit à motif hexagonal, sommaire cliquable et signets, ouverture de chaque partie sur

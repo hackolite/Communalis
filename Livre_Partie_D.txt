@@ -125,18 +125,25 @@ Illustration 14.1 — L'abri bus végétalisé : ombre, fraîcheur, calme
 
 Schéma 14.1 — Boucle terrain de l'abri bus végétalisé
 
-  ÉNERGIE          CAPTEUR              TRANSMISSION      MODÈLE              TRIGGER               ACTION
-  ──────────────   ──────────────────   ───────────────   ─────────────────   ───────────────────   ─────────────────────
-  Raccordement     PM2.5 optique        LoRa, 1 message   Filtrage médian     PM filtré > seuil     CHAUD : voyant vert /
-  éclairage        à 1,5 m sous abri    toutes les 10'    sur 15 minutes      pendant 15 min,       orange / rouge,
-  public +         T°/HR sous abri et   vers passerelle   Profil journalier   hystérésis, fenêtre   pictogramme, conseil
-  secours          hors abri            de la mairie      par abri            6 h – 22 h            ─────────────────────
-  batterie         Bruit en niveau      annexe ; tampon   Comparaison sous /  T° sous abri > T°     FROID : séries vers la
-  (nuit, panne)    Humidité substrat    local 48 h        hors abri           hors abri – 1 °C      base ; revue trimestrielle ;
-                                                          Corrélation entre   → signal « abri       carte des contrastes ;
-                                                          abris voisins       inefficace »          choix des emplacements
-        ▲                                                                                                      │
-        └─────────────── effet mesuré : écart de température sous / hors abri, séries de PM, fréquentation ◄──┘
+  flowchart TB
+  subgraph amont [Mesurer et transmettre]
+  direction LR
+  en["Énergie<br/>raccordement éclairage public<br/>batterie de secours (nuit, panne)"]
+  cap["Capteur<br/>PM2.5 optique à 1,5 m sous abri<br/>T°/HR sous et hors abri<br/>bruit en niveau, humidité substrat"]
+  tr["Transmission<br/>LoRa, 1 message toutes les 10 min<br/>vers passerelle de la mairie annexe<br/>tampon local 48 h"]
+  en --> cap --> tr
+  end
+  subgraph aval [Interpréter et agir]
+  direction LR
+  mod["Modèle<br/>médiane sur 15 min<br/>profil journalier par abri<br/>comparaison sous / hors abri<br/>corrélation entre abris voisins"]
+  trig["Trigger<br/>PM filtré > seuil pendant 15 min<br/>hystérésis, fenêtre 6 h – 22 h<br/>T° sous abri > T° hors abri – 1 °C :<br/>signal « abri inefficace »"]:::accent
+  chaud["Action chaude<br/>voyant vert / orange / rouge<br/>pictogramme, conseil"]:::hot
+  froid["Action froide<br/>séries vers la base<br/>revue trimestrielle<br/>carte des contrastes<br/>choix des emplacements"]:::cold
+  mod --> trig --> chaud
+  trig --> froid
+  end
+  tr ==> mod
+  froid -.->|effet mesuré : écart T° sous / hors abri, PM, fréquentation| en
 
 Le choix énergétique est une petite leçon de frugalité. Le raccordement
 à l'éclairage public est disponible la nuit, et pendant une partie du
@@ -341,17 +348,18 @@ croquis n'est pas la preuve de son absence sous le sol.
 
 Figure 14.1 — Schéma de discussion, non plan de construction
 
-        zone plantée envisagée          ombre à différentes heures ?
-       [choix et entretien]                 ↓
-    ┌──────────────────────┐       ┌───────────────────┐
-    │ sol / drainage       │       │ assise et appuis  │
-    └──────────────────────┘       └───────────────────┘
-             ↑                         ↑
-      racines et eau             accès et approche
-  =======================================================
-       cheminement continu : à vérifier sur place
-  =======================================================
-     [issues, réseaux et distances : à relever et valider]
+  flowchart TB
+  zone(["Zone plantée envisagée<br/>choix et entretien"])
+  ombre["Ombre à différentes heures ?"]:::note
+  sol["Sol / drainage"]
+  assise["Assise et appuis"]
+  chem["Cheminement continu<br/>à vérifier sur place"]:::accent
+  issues["Issues, réseaux et distances<br/>à relever et valider"]:::note
+  zone --> sol
+  ombre --> assise
+  sol ---|racines et eau| chem
+  assise ---|accès et approche| chem
+  chem -.- issues
 
 Le plan définitif porte des dimensions, des matériaux, des détails de
 fixation et les validations propres au site. Les dimensions
@@ -440,20 +448,25 @@ d'eau.
 
 Figure 14.2 — Choisir une aide à l'entretien
 
-  Besoin horticole documenté
-             ↓
-  Arrosage manuel possible et suivi ? ── oui ──→ comparer service et effort
-             │
-             ↓
-  Mesure complémentaire utile ? ── non ──→ rester sans capteur
-             │
-            oui
-             ↓
-  Mesure calibrée + responsable + maintenance ──→ lecture et décision humaine
-             │
-  Commande physique envisagée ?
-             ↓
-  Analyse de risques et chaîne indépendante : chapitres 12 et 13
+  flowchart TB
+  besoin(["Besoin horticole documenté"])
+  q1{"Arrosage manuel<br/>possible et suivi ?"}
+  comp["Comparer service et effort"]
+  q2{"Mesure complémentaire<br/>utile ?"}
+  sans(["Rester sans capteur"]):::ok
+  mes["Mesure calibrée<br/>+ responsable + maintenance"]
+  lect(["Lecture et décision humaine"]):::ok
+  q3{"Commande physique<br/>envisagée ?"}
+  risk["Analyse de risques et chaîne indépendante<br/>chapitres 12 et 13"]:::stop
+  besoin --> q1
+  q1 -->|oui| comp
+  q1 -->|non| q2
+  comp --> q2
+  q2 -->|non| sans
+  q2 -->|oui| mes
+  mes --> q3
+  q3 -->|non| lect
+  q3 -->|oui| risk
 
 Une électrovanne n'est pas une simple extension d'un graphique : elle
 fait couler de l'eau dans le monde réel. Avant toute commande, les
@@ -552,6 +565,22 @@ abandon. Le projet prévoit dès le début qui décide, paie et remet en
 état : savoir comment on s'arrête est ce qui permet de commencer
 sereinement.
 
+14.14 — Bilan E·I·M du cas
+----------------------------
+
+Avant de refermer le cas, passons-le au bilan E·I·M : pour chaque
+maillon, le moins d'énergie, d'information et de matière possible, et le
+plus local possible (E − · I − · M −).
+
+Tableau 14.6 — Bilan E·I·M du cas abri bus
+
+Maillon | Énergie (moins, local) | Information (moins, local) | Matière (moins, local)
+Énergie | Raccordement à l'éclairage existant plutôt qu'un panneau neuf ; nœud en veille entre deux cycles ; réseau déjà présent sur l'avenue | Télémesure de tension dans le message de mesure, rien de plus | Batterie de secours dimensionnée au besoin réel, remplaçable, reprise prévue en fin de vie
+Capteurs | Capteur de particules réveillé le temps de la mesure seulement | Niveau sonore sans enregistrement, comptage non individuel, rien sur les personnes | Sondes standards, boîtier réparable, aucun capteur ajouté « au cas où »
+Transmission | LoRa, un message par cycle, aucune liaison permanente | Médiane et profil calculés sur le nœud ; un résumé transmis, pas la série brute ; données gardées par la collectivité | Passerelle du quartier réutilisée plutôt qu'un réseau dédié
+Action chaude | Voyant basse consommation, aucune brumisation la première saison | Trois états lisibles, aucune valeur brute affichée | Voyant intégré au montant existant de l'abri
+Action froide | Revue trimestrielle sur séries agrégées, pas d'écran allumé en continu | Séries conservées le temps de l'étude, puis effacées [À ACTUALISER — durée de conservation retenue] | Retrait et réemploi du nœud prévus en fin d'étude
+
 Check-list — L'objet et la boucle
 ---------------------------------
 
@@ -632,19 +661,24 @@ Action froide | Tournées de collecte, plan lumière, règlement de stationnemen
 
 Schéma 15.1 — Boucle terrain d'un éclairage adaptatif
 
-  Énergie : réseau d'éclairage (nuit), supercondensateur pour la logique
-      │
-  Capteur : présence par radar basse résolution ou infrarouge passif, luminosité ambiante
-      │
-  Transmission : bus local entre capteur et pilote de luminaire ; radio courte portée entre luminaires voisins
-      │
-  Modèle : filtrage des déclenchements parasites (animaux, végétation), profil horaire
-      │
-  Trigger : présence confirmée 2 s → montée à 100 % pendant 60 s, propagation aux deux luminaires suivants ;
-            absence → retour à 30 % après temporisation ; jamais sous 30 % avant minuit (règle du conseil)
-      │
-  Action chaude : variation de l'éclairage ; aucune donnée individuelle transmise
-  Action froide : journal agrégé des présences par heure → plan lumière, horaires, économies mesurées
+  flowchart TB
+  subgraph amont [Mesurer et transmettre]
+  direction LR
+  en["Énergie<br/>réseau d'éclairage (nuit)<br/>supercondensateur pour la logique"]
+  cap["Capteur<br/>présence : radar basse résolution<br/>ou infrarouge passif<br/>luminosité ambiante"]
+  tr["Transmission<br/>bus local capteur – pilote<br/>radio courte portée<br/>entre luminaires voisins"]
+  en --> cap --> tr
+  end
+  subgraph aval [Interpréter et agir]
+  direction LR
+  mod["Modèle<br/>filtrage des déclenchements<br/>parasites (animaux, végétation)<br/>profil horaire"]
+  trig["Trigger<br/>présence confirmée 2 s :<br/>100 % pendant 60 s<br/>et deux luminaires suivants<br/>absence : retour à 30 %<br/>après temporisation<br/>jamais sous 30 % avant minuit<br/>(règle du conseil)"]:::accent
+  chaud["Action chaude<br/>variation de l'éclairage<br/>aucune donnée individuelle transmise"]:::hot
+  froid["Action froide<br/>journal agrégé des présences<br/>par heure : plan lumière, horaires,<br/>économies mesurées"]:::cold
+  mod --> trig --> chaud
+  trig --> froid
+  end
+  tr ==> mod
 
 La règle « jamais sous 30 % avant minuit » est une décision froide
 inscrite dans le trigger chaud : elle a un propriétaire, le conseil
@@ -708,6 +742,22 @@ restent dans une base dont la collectivité détient les clés, les formats
 et l'export. Une plateforme peut servir à la restitution ; elle ne doit
 jamais être la seule copie. Une ville qui garde ses données garde aussi
 sa liberté de choisir demain un autre outil.
+
+15.6 — Bilan E·I·M du cas
+---------------------------
+
+Passons l'éclairage adaptatif et la collecte au bilan E·I·M : ici,
+l'économie d'énergie est le service lui-même, et la discrétion des
+capteurs rejoint la sobriété informationnelle.
+
+Tableau 15.3 — Bilan E·I·M du cas ville
+
+Maillon | Énergie (moins, local) | Information (moins, local) | Matière (moins, local)
+Luminaire | Abaissement à 30 % hors présence : l'énergie évitée est le service rendu [RÉSULTATS TERRAIN À INSÉRER] ; réseau d'éclairage déjà en place | Aucune donnée produite par l'abaissement lui-même | Pilote ajouté au luminaire existant, pas de mât ni de lanterne neufs
+Capteur de présence | Radar basse résolution ou infrarouge passif alimenté par le luminaire | Présence oui / non, jamais d'image ni d'identifiant | Un capteur là où il sert, pas sur chaque mât par principe
+Transmission | Bus local et radio courte portée : aucun serveur pour allumer | Décision prise sur le luminaire ; seul le journal agrégé par heure remonte ; données gardées par la collectivité, format ouvert | Réseau de l'éclairage réutilisé
+Conteneurs | Sonde de remplissage réveillée quelques fois par jour [À ACTUALISER — fréquence retenue] | Un événement « conteneur plein » plutôt qu'un niveau continu | Sonde fixée sur le conteneur existant, pile remplaçable par l'équipe de collecte
+Action froide | Plan lumière revu sur journal agrégé, pas de tableau de bord permanent | Comptages par heure, effacés à la date convenue | Retrait des capteurs qui ne servent aucune décision
 
 Check-list — Ville intelligente
 -------------------------------
@@ -788,19 +838,24 @@ Action froide | Organisation de la ventilation, remplacement d'un réfrigérateu
 
 Schéma 16.1 — Boucle terrain d'une surveillance de réfrigérateur
 
-  Énergie : pile longue durée dans la sonde, boîtier de service sur réseau avec secours
-      │
-  Capteur : température par sonde dans une masse thermique (pas dans l'air), contact de porte
-      │
-  Transmission : radio courte portée vers le boîtier du service ; tampon local ; réseau du bâtiment
-      │
-  Modèle : filtrage, détection de dérive (pente), distinction ouverture de porte / panne
-      │
-  Trigger : température hors plage depuis 30 min ET porte fermée → alerte ; porte ouverte > 5 min → rappel ;
-            propriétaire : responsable pharmacie ; revue semestrielle
-      │
-  Action chaude : notification au personnel de permanence, voyant sur le réfrigérateur
-  Action froide : journal continu opposable lors des contrôles, décision de remplacement, organisation des livraisons
+  flowchart TB
+  subgraph amont [Mesurer et transmettre]
+  direction LR
+  en["Énergie<br/>pile longue durée dans la sonde<br/>boîtier de service sur réseau<br/>avec secours"]
+  cap["Capteur<br/>température par sonde<br/>dans une masse thermique<br/>(pas dans l'air), contact de porte"]
+  tr["Transmission<br/>radio courte portée<br/>vers le boîtier du service<br/>tampon local ; réseau du bâtiment"]
+  en --> cap --> tr
+  end
+  subgraph aval [Interpréter et agir]
+  direction LR
+  mod["Modèle<br/>filtrage<br/>détection de dérive (pente)<br/>distinction ouverture<br/>de porte / panne"]
+  trig["Trigger<br/>hors plage depuis 30 min<br/>ET porte fermée : alerte<br/>porte ouverte > 5 min : rappel<br/>propriétaire : responsable pharmacie<br/>revue semestrielle"]:::accent
+  chaud["Action chaude<br/>notification au personnel<br/>de permanence<br/>voyant sur le réfrigérateur"]:::hot
+  froid["Action froide<br/>journal continu opposable<br/>décision de remplacement<br/>organisation des livraisons"]:::cold
+  mod --> trig --> chaud
+  trig --> froid
+  end
+  tr ==> mod
 
 La sonde dans une masse thermique est un bel exemple de mesure située :
 elle représente la température du produit, pas celle de l'air qui varie
@@ -851,6 +906,22 @@ Situation | Boucle chaude | Boucle froide
 Salle d'attente | Voyant de ventilation, consigne d'aération affichée | Organisation des flux, horaires, travaux de ventilation
 Réfrigérateur | Alerte au personnel, voyant | Journal opposable, remplacement, livraisons
 Domicile | Appel au référent désigné | Ajustement du profil avec la personne, ou rien
+
+16.5 — Bilan E·I·M du cas
+---------------------------
+
+En santé, le bilan E·I·M rejoint l'éthique du chapitre : mesurer
+peu, garder sur place, ne rien savoir des personnes qui ne serve une
+décision de soin ou de sécurité du produit.
+
+Tableau 16.3 — Bilan E·I·M du cas santé
+
+Maillon | Énergie (moins, local) | Information (moins, local) | Matière (moins, local)
+Sonde de réfrigérateur | Pile longue durée, radio réveillée sur événement ou pour un résumé périodique | Température du produit et état de porte, rien d'autre | Sonde standard en masse thermique, pile remplaçable, réfrigérateur existant conservé
+Boîtier de service | Branché sur le réseau secouru déjà présent | Alerte transmise seulement hors plage ; journal tenu sur place ; données gardées dans l'établissement | Un boîtier pour tout le service, pas un par équipement
+Modèle et fusion | Modèle de langage sollicité à la saisie d'une note, pas en continu | Heure, équipement et type d'événement extraits ; aucune donnée de patient ; traitement sur place, rien ne sort de l'établissement | Matériel informatique de l'établissement réutilisé
+Domicile | Capteurs d'ambiance sur pile, réveil sur événement (porte, lumière) | Absence d'activité inhabituelle seulement ; aucun profil de vie transmis ; données gardées chez la personne | Peu de capteurs, posés sans travaux, repris à l'arrêt
+Action froide | Revue semestrielle sur le journal, pas de suivi en continu | Journal conservé la durée applicable, puis effacé [À ACTUALISER — durée réglementaire] | Remplacement d'un réfrigérateur décidé sur données, pas par principe
 
 Check-list — Santé
 ------------------
@@ -915,21 +986,30 @@ Action froide | Calendrier cultural, choix des cultures, dimensionnement du froi
 
 Schéma 17.1 — Boucle terrain d'une irrigation bornée
 
-  Énergie : panneau 20 W et batterie, nœud en veille entre deux mesures
-      │
-  Capteur : humidité du sol à 20 et 40 cm, température d'air, pluviomètre à auget
-      │
-  Transmission : LoRa vers la passerelle de la ferme ; tampon 72 h ; synchronisation Wi-Fi le soir
-      │
-  Modèle : filtrage, bilan hydrique simplifié, prévision d'assèchement à 24 h avec incertitude
-      │
-  Trigger : humidité à 40 cm < seuil pendant 6 h ET aucune pluie dans les 12 h précédentes ET fenêtre 5 h – 8 h
-            → proposition d'irrigation ; propriétaire : exploitant ; revue mensuelle en saison
-      │
-  Action chaude (saison 1) : notification à l'exploitant, qui ouvre manuellement
-  Action chaude (saison 2, après analyse de risques) : ouverture de vanne bornée à 40 min et à un volume maximal,
-            arrêt manuel accessible, état sûr = vanne fermée, observation de l'effet par la sonde à 20 cm
-  Action froide : bilan de saison, ajustement des seuils par parcelle, choix des porte-greffes et du paillage
+  flowchart TB
+  subgraph amont [Mesurer et transmettre]
+  direction LR
+  en["Énergie<br/>panneau 20 W et batterie<br/>veille entre deux mesures"]
+  cap["Capteur<br/>humidité du sol à 20 et 40 cm<br/>température d'air<br/>pluviomètre à auget"]
+  tr["Transmission<br/>LoRa vers passerelle de la ferme<br/>tampon 72 h<br/>synchronisation Wi-Fi le soir"]
+  en --> cap --> tr
+  end
+  subgraph decide [Interpréter et décider]
+  direction LR
+  mod["Modèle<br/>filtrage, bilan hydrique simplifié<br/>prévision d'assèchement à 24 h<br/>avec incertitude"]
+  trig["Trigger<br/>humidité à 40 cm < seuil pendant 6 h<br/>ET aucune pluie depuis 12 h<br/>ET fenêtre 5 h – 8 h :<br/>proposition d'irrigation<br/>propriétaire : exploitant<br/>revue mensuelle en saison"]:::accent
+  mod --> trig
+  end
+  subgraph agir [Agir]
+  direction LR
+  s1["Action chaude, saison 1<br/>notification à l'exploitant,<br/>qui ouvre manuellement"]:::hot
+  s2["Action chaude, saison 2<br/>après analyse de risques<br/>vanne bornée à 40 min et volume maximal<br/>arrêt manuel accessible<br/>état sûr = vanne fermée<br/>effet observé par la sonde à 20 cm"]:::hot
+  froid["Action froide<br/>bilan de saison<br/>seuils ajustés par parcelle<br/>porte-greffes et paillage"]:::cold
+  s1 -.->|une saison validée| s2
+  end
+  tr ==> mod
+  trig ==> s1
+  trig --> froid
 
 La progression entre la saison 1 et la saison 2 résume toute la
 méthode : on commence par une action d'information ; on vérifie pendant
@@ -992,6 +1072,23 @@ aucune actuation à risque sans analyse de risques, protections
 indépendantes, état sûr, arrêt manuel et observation de l'effet. Ce
 cadre n'est pas un frein : c'est lui qui permet, un jour, de confier une
 vanne à la boucle en toute sérénité.
+
+17.5 — Bilan E·I·M du cas
+---------------------------
+
+Terminons par le bilan E·I·M de la parcelle au quai : une ferme
+connaît déjà la sobriété, et la boucle doit s'y couler sans rien
+ajouter d'inutile.
+
+Tableau 17.3 — Bilan E·I·M du cas agroalimentaire
+
+Maillon | Énergie (moins, local) | Information (moins, local) | Matière (moins, local)
+Énergie | Panneau et batterie dimensionnés au besoin, veille entre deux mesures ; soleil de la parcelle | Tension de batterie glissée dans le message de mesure | Panneau et batterie standards, réparables, batterie reprise en fin de vie
+Sonde de sol | Mesure à un intervalle adapté à la saison | Deux profondeurs utiles, pas une grille dense | Sonde standard, réemployée d'une saison à l'autre après vérification
+Transmission | LoRa vers la passerelle, Wi-Fi le soir seulement | Proposition d'irrigation et résumé quotidien ; la série complète reste sur la passerelle ; données gardées à la ferme | Passerelle de ferme partagée entre plusieurs usages
+Notes vocales et photos | Transcription sur la passerelle, seulement à l'arrivée d'une note | Notes réduites à rang, observation, action | Téléphone et passerelle existants, aucun serveur ajouté
+Irrigation | Vanne bornée, ouverte seulement sur proposition validée | Ouverture et effet observé, pas de suivi continu | Vanne et réseau d'irrigation existants, arrêt manuel ; eau disponible sur l'exploitation
+Chambre froide | Pile longue durée, réveil sur dérive ou porte ouverte | Alerte et journal, aucun flux continu | Sonde ajoutée au groupe existant ; maintenance par un frigoriste du territoire
 
 Check-list — Agroalimentaire
 ----------------------------
@@ -1069,19 +1166,24 @@ Action froide | Plan de prévention, aménagement, organisation des rondes, assu
 
 Schéma 18.1 — Boucle terrain d'une détection de fuite
 
-  Énergie : pile longue durée, autotest de tension transmis chaque jour
-      │
-  Capteur : sonde d'eau au point bas, température ambiante, contact de porte
-      │
-  Transmission : radio courte portée vers la centrale du bâtiment ; perte de liaison détectée en 10 min
-      │
-  Modèle : filtrage (humidité de condensation vs eau libre), corrélation avec la température (gel)
-      │
-  Trigger : eau libre détectée 60 s → alerte ; température < 3 °C 30 min → pré-alerte gel ;
-            perte de liaison 10 min → alerte technique ; propriétaire : responsable du bâtiment
-      │
-  Action chaude : notification au responsable et à l'astreinte, voyant au tableau du local
-  Action froide : plan de maintenance, remplacement des canalisations, isolation, assurance
+  flowchart TB
+  subgraph amont [Mesurer et transmettre]
+  direction LR
+  en["Énergie<br/>pile longue durée<br/>autotest de tension<br/>transmis chaque jour"]
+  cap["Capteur<br/>sonde d'eau au point bas<br/>température ambiante<br/>contact de porte"]
+  tr["Transmission<br/>radio courte portée<br/>vers la centrale du bâtiment<br/>perte de liaison détectée en 10 min"]
+  en --> cap --> tr
+  end
+  subgraph aval [Interpréter et agir]
+  direction LR
+  mod["Modèle<br/>filtrage : condensation<br/>ou eau libre<br/>corrélation avec la température (gel)"]
+  trig["Trigger<br/>eau libre 60 s : alerte<br/>T° < 3 °C pendant 30 min : pré-alerte gel<br/>perte de liaison 10 min : alerte technique<br/>propriétaire : responsable du bâtiment"]:::accent
+  chaud["Action chaude<br/>notification au responsable<br/>et à l'astreinte<br/>voyant au tableau du local"]:::hot
+  froid["Action froide<br/>plan de maintenance<br/>remplacement des canalisations<br/>isolation, assurance"]:::cold
+  mod --> trig --> chaud
+  trig --> froid
+  end
+  tr ==> mod
 
 Le trigger de perte de liaison est le point distinctif du secteur : en
 sécurité, le silence d'un nœud est une information. Le système détecte
@@ -1139,6 +1241,22 @@ tape un compte rendu bref ; un modèle de langage le range en champs
 comptes rendus mesurent enfin le taux de fausses alertes par type de
 témoin, et désignent la sonde à déplacer ou l'étiquette audio à
 réentraîner sur le site.
+
+18.6 — Bilan E·I·M du cas
+---------------------------
+
+Le bilan E·I·M de la fuite d'eau montre qu'en sécurité aussi, la
+sobriété est une qualité : un nœud qui dort et ne parle que lorsqu'il le
+faut dure plus longtemps et alerte plus juste.
+
+Tableau 18.3 — Bilan E·I·M du cas sécurité
+
+Maillon | Énergie (moins, local) | Information (moins, local) | Matière (moins, local)
+Énergie | Pile longue durée, nœud en veille, réveil sur eau détectée | Autotest de tension une fois par jour | Pile standard remplaçable
+Sonde d'eau | Contact passif qui réveille le nœud | Eau oui / non au point bas, température ambiante | Sonde simple et réparable
+Modèle audio | Calcul sur le nœud, parce qu'il évite de transmettre du son | L'étiquette « écoulement » seule, jamais d'enregistrement ; étiquette réentraînée sur le site | Microcontrôleur du nœud, aucun matériel ajouté
+Transmission | Radio courte portée, message sur événement et autotest seulement | Événements et perte de liaison, aucun flux continu ; données gardées dans le bâtiment | Centrale du bâtiment réutilisée
+Action froide | Revue sur comptes rendus, pas de surveillance continue | Taux de fausses alertes par type de témoin | Remplacement ciblé des canalisations ; capteurs inutiles retirés et réemployés
 
 Check-list — Sécurité
 ---------------------

@@ -1302,6 +1302,54 @@ def fig_reseau() -> Drawing:
     return f.build()
 
 
+def fig_eim() -> Drawing:
+    f = Figure(268)
+    f.title("Énergie, information, matière : le moins possible, le plus local "
+            "possible", "Bilan E·I·M")
+    gauges = [
+        ("energie", "ÉNERGIE", "Wh par jour", "veille, réveil sur événement"),
+        ("base", "INFORMATION", "octets utiles", "résumer sur le nœud"),
+        ("outil", "MATIÈRE", "grammes, pièces", "réemploi, réparable"),
+    ]
+    for k, (icon, name, unit, hint) in enumerate(gauges):
+        x = 52 + k * 92
+        f.drawing.add(Rect(x - 13, 66, 26, 140, rx=13, ry=13, fillColor=NODE,
+                           strokeColor=mix(SKY, 0.6), strokeWidth=0.7))
+        for level in range(5):
+            y = 84 + level * 24
+            colour = AMBER if level == 0 else mix(SKY, 0.25 + 0.1 * level)
+            f.drawing.add(Rect(x - 8, y - 8, 16, 16, rx=3, ry=3,
+                               fillColor=colour if level == 0 else None,
+                               strokeColor=colour, strokeWidth=0.6))
+        f.arrow(x, 196, x, 98, AMBER, 1.3)
+        f.icon(icon, x, 222, 11, AMBER)
+        f.text(x, 50, name, 7.6, WHITE, True)
+        f.text(x, 40, unit, 6.2, MIST)
+        f.text(x, 22, hint, 6.0, AMBER)
+    f.text(144, 8, "le moins possible", 6.4, mix(MIST, 0.8), True)
+    cx, cy = 384, 120
+    rings = [(66, "ailleurs"), (49, "région"), (32, "quartier"), (16, "")]
+    for k, (r, name) in enumerate(rings):
+        f.drawing.add(Circle(cx, cy, r, fillColor=mix(LEAF, 0.08 + 0.07 * k),
+                             strokeColor=mix(LEAF, 0.35 + 0.15 * k), strokeWidth=0.7))
+        if name:
+            f.text(cx, cy + r - 9, name, 6.0, MIST)
+    f.text(cx, cy - 2.5, "ici", 7.2, WHITE, True)
+    arrows = ((155, "énergie du site", "end", -4, 4),
+              (25, "données traitées ici", "end", 14, 9),
+              (270, "réparé, fourni ici", "middle", 0, -10))
+    for angle, label, anchor, dx, dy in arrows:
+        a = math.radians(angle)
+        x1, y1 = cx + 84 * math.cos(a), cy + 84 * math.sin(a)
+        x2, y2 = cx + 19 * math.cos(a), cy + 19 * math.sin(a)
+        f.arrow(x1, y1, x2, y2, LEAF, 1.1, dash=(3, 2))
+        f.text(x1 + dx, y1 + dy, label, 6.4, LEAF, True, anchor)
+    f.text(cx, 222, "AU PLUS PRÈS", 7.6, WHITE, True)
+    f.text(cx, 211, "le plus local possible", 6.4, LEAF, True)
+    f.note("Ordres de grandeur : chaque nœud tient son propre bilan")
+    return f.build()
+
+
 def fig_plan_livre() -> Drawing:
     f = Figure(240)
     f.title("Le parcours du livre", "Plan")
@@ -1365,6 +1413,7 @@ def fig_fusion_multimodale() -> Drawing:
 
 FIGURES: dict[str, Callable[[], Drawing]] = {
     "plan-livre": fig_plan_livre,
+    "eim": fig_eim,
     "trois-cultures": fig_trois_cultures,
     "boucle-terrain": fig_boucle_terrain,
     "double-boucle": fig_double_boucle,
@@ -1449,8 +1498,8 @@ def contour_segments(field: Callable[[float, float], float], width: float,
     return segments
 
 
-def cover_field(width: float, height: float, focus: Point, seed: int = 11
-                ) -> Drawing:
+def cover_field(width: float, height: float, focus: Point, seed: int = 11,
+                fade_bottom: bool = True, layers: Sequence[Group] = ()) -> Drawing:
     """Topographic field, sensor nodes and converging field witnesses.
 
     Drawn on warm paper to set this book apart from the night-blue,
@@ -1471,13 +1520,17 @@ def cover_field(width: float, height: float, focus: Point, seed: int = 11
                    for px, py, a, s in peaks)
 
     def fade(y: float) -> float:
+        if not fade_bottom:
+            return 1.0
         return min(1.0, max(0.0, (y - height * 0.04) / (height * 0.3)))
 
     for index, level in enumerate([0.08 + 0.075 * k for k in range(14)]):
         tone = SAGE if index % 4 else TERRA
         for (x1, y1), (x2, y2) in contour_segments(field, width, height, level, 9.0):
             alpha = (0.42 if index % 4 else 0.5) * fade((y1 + y2) / 2)
-            if alpha > 0.02:
+            inside = all(0 <= x <= width and 0 <= y <= height
+                         for x, y in ((x1, y1), (x2, y2)))
+            if alpha > 0.02 and inside:
                 drawing.add(Line(x1, y1, x2, y2, strokeColor=mix(tone, alpha, PAPER),
                                  strokeWidth=0.55 if index % 4 else 0.8))
 
@@ -1487,6 +1540,8 @@ def cover_field(width: float, height: float, focus: Point, seed: int = 11
     for (x1, y1), (x2, y2) in streets:
         drawing.add(Line(x1, y1, x2, y2, strokeColor=mix(INK_DARK, 0.12, PAPER),
                          strokeWidth=5))
+    for layer in layers:
+        drawing.add(layer)
 
     nodes = [(rng.uniform(30, width - 30), rng.uniform(height * 0.3, height - 30))
              for _ in range(9)]
@@ -1538,6 +1593,242 @@ def cover_field(width: float, height: float, focus: Point, seed: int = 11
                          focus[0] + dx * 60, focus[1] + dy * 60,
                          strokeColor=TERRA, strokeWidth=1.1))
     drawing.add(Circle(*focus, 7, fillColor=TERRA, strokeColor=PAPER, strokeWidth=1.5))
+    return drawing
+
+
+def rotated_rect(cx: float, cy: float, w: float, h: float, angle: float
+                 ) -> list[float]:
+    cos, sin = math.cos(angle), math.sin(angle)
+    points: list[float] = []
+    for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)):
+        points.extend([cx + dx * cos - dy * sin, cy + dx * sin + dy * cos])
+    return points
+
+
+def cover_plate(width: float, height: float, margin: float = 46.0,
+                seed: int = 11) -> Drawing:
+    """The cover art as a map plate: the field framed like an atlas sheet.
+
+    The territory (contours, streets, building blocks, hexagonal cells) sits
+    inside a graduated neatline with grid references, a north arrow and a
+    scale bar. Sensor rings, the four field witnesses (measure, text, image,
+    sound) and the hot and cold loops converge on a single situated point; a
+    cartouche carries the keywords and the E·I·M rule of the book.
+    """
+    drawing = Drawing(width, height)
+    x0, y0 = margin, 14.0
+    w, h = width - 2 * margin, height - margin - y0
+    focus = (w * 0.6, h * 0.52)
+    rng = random.Random(seed + 3)
+    ink = lambda alpha: mix(INK_DARK, alpha, PAPER)  # noqa: E731
+
+    streets = [((0, h * 0.62), (w, h * 0.78)),
+               ((w * 0.18, h), (w * 0.42, h * 0.12)),
+               ((w * 0.7, h), (w * 0.92, h * 0.18))]
+    blocks = Group()
+    for (sx1, sy1), (sx2, sy2) in streets:
+        length = math.hypot(sx2 - sx1, sy2 - sy1)
+        angle = math.atan2(sy2 - sy1, sx2 - sx1)
+        nx, ny = -math.sin(angle), math.cos(angle)
+        t = 10.0
+        while t < length - 10:
+            bw, bh = rng.uniform(9, 17), rng.uniform(6, 10)
+            for side in (-1, 1):
+                if rng.random() < 0.28:
+                    continue
+                off = side * (bh / 2 + 5.5)
+                cx = sx1 + (sx2 - sx1) * t / length + nx * off
+                cy = sy1 + (sy2 - sy1) * t / length + ny * off
+                if math.hypot(cx - focus[0], cy - focus[1]) < 62:
+                    continue
+                if not (6 < cx < w - 6 and 6 < cy < h - 6):
+                    continue
+                blocks.add(Polygon(rotated_rect(cx, cy, bw, bh, angle),
+                                   fillColor=ink(0.1), strokeColor=ink(0.22),
+                                   strokeWidth=0.35))
+            t += bw + rng.uniform(2.5, 5)
+
+    cells = Group()
+    radius = 11.0
+    col, row = 1.5 * radius, math.sqrt(3) * radius
+    for i in range(-8, 9):
+        for j in range(-6, 7):
+            cx = focus[0] + i * col
+            cy = focus[1] + j * row + (row / 2 if i % 2 else 0)
+            d = math.hypot(cx - focus[0], cy - focus[1])
+            if d > 100 or d < 50:
+                continue
+            heat = max(0.0, 1 - d / 100)
+            tone = TERRA if rng.random() < 0.3 else SAGE
+            fill = mix(tone, 0.06 + 0.2 * heat, PAPER) if rng.random() < 0.18 + heat \
+                else None
+            cells.add(Polygon(hexagon_points(cx, cy, radius * 0.96),
+                              fillColor=fill, strokeColor=mix(SAGE, 0.12 + 0.3 * heat, PAPER),
+                              strokeWidth=0.4))
+    field = cover_field(w, h, focus, seed, fade_bottom=False, layers=(blocks, cells))
+    plate = Group(transform=(1, 0, 0, 1, x0, y0))
+    for shape in field.contents:
+        plate.add(shape)
+    drawing.add(plate)
+    overlay = Group(transform=(1, 0, 0, 1, x0, y0))
+    fx, fy = focus
+
+    def arc(r: float, start: float, end: float, colour: colors.Color, width_: float,
+            dash: Sequence[float] | None) -> None:
+        points = [(fx + r * math.cos(math.radians(start + (end - start) * k / 40)),
+                   fy + r * math.sin(math.radians(start + (end - start) * k / 40)))
+                  for k in range(41)]
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            overlay.add(Line(ax, ay, bx, by, strokeColor=colour, strokeWidth=width_,
+                             strokeDashArray=dash))
+        (px, py), (qx, qy) = points[-2], points[-1]
+        a = math.atan2(qy - py, qx - px)
+        overlay.add(Polygon([qx, qy,
+                             qx + 5 * math.cos(a + 2.65), qy + 5 * math.sin(a + 2.65),
+                             qx + 5 * math.cos(a - 2.65), qy + 5 * math.sin(a - 2.65)],
+                            fillColor=colour, strokeColor=None))
+
+    arc(70, 200, 330, TERRA, 1.1, None)
+    arc(104, 215, 320, SAGE, 0.9, (3, 2.5))
+    overlay.add(String(fx + 70 * math.cos(math.radians(338)) + 4,
+                       fy + 70 * math.sin(math.radians(338)) - 3, "boucle chaude",
+                       fontName="Book-Italic", fontSize=6.5, fillColor=TERRA))
+    overlay.add(String(fx + 104 * math.cos(math.radians(326)) + 4,
+                       fy + 104 * math.sin(math.radians(326)) - 4, "boucle froide",
+                       fontName="Book-Italic", fontSize=6.5, fillColor=SAGE))
+    witnesses = [((fx - 150, fy + 95), "MESURE"), ((fx + 120, fy + 120), "TEXTE"),
+                 ((fx - 175, fy - 35), "IMAGE"), ((fx + 150, fy - 10), "SON")]
+    for (wx, wy), name in witnesses:
+        overlay.add(String(wx, wy - 25, name, fontName="Book-SansBold", fontSize=5.8,
+                           fillColor=INK_DARK, textAnchor="middle"))
+    overlay.add(String(fx, fy - 24, "ICI", fontName="Book-SansBold", fontSize=7.5,
+                       fillColor=INK_DARK, textAnchor="middle"))
+    overlay.add(String(fx, fy - 33, "un lieu, un moment", fontName="Book-Italic",
+                       fontSize=6, fillColor=INK_DARK, textAnchor="middle"))
+    # North arrow.
+    nx_, ny_ = 24, h - 40
+    overlay.add(Polygon([nx_, ny_ + 16, nx_ - 5, ny_ - 6, nx_, ny_ - 2],
+                        fillColor=INK_DARK, strokeColor=None))
+    overlay.add(Polygon([nx_, ny_ + 16, nx_ + 5, ny_ - 6, nx_, ny_ - 2],
+                        fillColor=PAPER, strokeColor=INK_DARK, strokeWidth=0.6))
+    overlay.add(String(nx_, ny_ + 20, "N", fontName="Book-SansBold", fontSize=7.5,
+                       fillColor=INK_DARK, textAnchor="middle"))
+    # Scale bar.
+    sx, sy = 14, 16
+    for k in range(4):
+        overlay.add(Rect(sx + k * 16, sy, 16, 3.2, strokeColor=INK_DARK,
+                         strokeWidth=0.5, fillColor=INK_DARK if k % 2 == 0 else PAPER))
+    for k, value in ((0, "0"), (2, "50"), (4, "100 m")):
+        overlay.add(String(sx + k * 16, sy + 6, value, fontName="Book-Sans",
+                           fontSize=5.5, fillColor=INK_DARK, textAnchor="middle"))
+    drawing.add(overlay)
+
+    # Neatline with a graduated border, grid references outside.
+    drawing.add(Rect(x0, y0, w, h, fillColor=None, strokeColor=INK_DARK,
+                     strokeWidth=0.9))
+    band = 4.0
+    drawing.add(Rect(x0 - band, y0 - band, w + 2 * band, h + 2 * band, fillColor=None,
+                     strokeColor=INK_DARK, strokeWidth=0.4))
+    step = 28.35
+    for k in range(int(w / step) + 1):
+        if k % 2 == 0:
+            a, b = x0 + k * step, min(x0 + (k + 1) * step, x0 + w)
+            drawing.add(Rect(a, y0 + h, b - a, band, fillColor=INK_DARK, strokeColor=None))
+            drawing.add(Rect(a, y0 - band, b - a, band, fillColor=INK_DARK,
+                             strokeColor=None))
+    for k in range(int(h / step) + 1):
+        if k % 2 == 0:
+            a, b = y0 + k * step, min(y0 + (k + 1) * step, y0 + h)
+            drawing.add(Rect(x0 - band, a, band, b - a, fillColor=INK_DARK,
+                             strokeColor=None))
+            drawing.add(Rect(x0 + w, a, band, b - a, fillColor=INK_DARK, strokeColor=None))
+    columns = "ABCDEF"
+    for k, letter in enumerate(columns):
+        x = x0 + w * (k + 0.5) / len(columns)
+        drawing.add(String(x, y0 + h + band + 5, letter, fontName="Book-SansBold",
+                           fontSize=6.5, fillColor=ink(0.65), textAnchor="middle"))
+        if k:
+            drawing.add(Line(x0 + w * k / len(columns), y0, x0 + w * k / len(columns),
+                             y0 + h, strokeColor=ink(0.1), strokeWidth=0.35,
+                             strokeDashArray=(1, 3)))
+    rows = 4
+    for k in range(rows):
+        y = y0 + h - h * (k + 0.5) / rows
+        drawing.add(String(x0 - band - 6, y - 2.5, str(k + 1), fontName="Book-SansBold",
+                           fontSize=6.5, fillColor=ink(0.65), textAnchor="middle"))
+        drawing.add(String(x0 + w + band + 6, y - 2.5, str(k + 1),
+                           fontName="Book-SansBold", fontSize=6.5, fillColor=ink(0.65),
+                           textAnchor="middle"))
+        if k:
+            drawing.add(Line(x0, y0 + h * k / rows, x0 + w, y0 + h * k / rows,
+                             strokeColor=ink(0.1), strokeWidth=0.35,
+                             strokeDashArray=(1, 3)))
+
+    # Cartouche: keywords and the E·I·M rule.
+    cw, ch = 178.0, 50.0
+    cx, cy = x0 + w - cw - 10, y0 + 10
+    drawing.add(Rect(cx, cy, cw, ch, fillColor=PAPER, strokeColor=INK_DARK,
+                     strokeWidth=0.8))
+    drawing.add(Rect(cx, cy + ch - 14, cw, 14, fillColor=INK_DARK, strokeColor=None))
+    drawing.add(String(cx + cw / 2, cy + ch - 9.8,
+                       "SPATIAL INTELLIGENCE · SENSOR FUSION · EDGE AI",
+                       fontName="Book-SansBold", fontSize=6, fillColor=PAPER,
+                       textAnchor="middle"))
+    chips = (("E", "énergie", "moins", SAGE), ("I", "information", "moins", SAGE),
+             ("M", "matière", "moins", SAGE))
+    for k, (letter, name, rule, colour) in enumerate(chips):
+        px = cx + 30 + k * (cw - 60) / 2
+        py = cy + 19
+        drawing.add(Circle(px, py, 7.5, fillColor=colour, strokeColor=None))
+        drawing.add(String(px, py - 2.6, letter, fontName="Book-SansBold", fontSize=7.5,
+                           fillColor=PAPER, textAnchor="middle"))
+        drawing.add(String(px + 9.5, py + 1, "−", fontName="Book-SansBold",
+                           fontSize=7, fillColor=colour))
+        drawing.add(String(px, py - 15, f"{name} {rule}", fontName="Book-Sans",
+                           fontSize=5.3, fillColor=INK_DARK, textAnchor="middle"))
+    return drawing
+
+
+def cover_chain(width: float) -> Drawing:
+    """The boucle terrain as a thin strip of labelled stations for the cover."""
+    names = ("Énergie", "Capteur", "Transmission", "Modèle", "Trigger", "Action")
+    drawing = Drawing(width, 30)
+    gap = 14.0
+    widths = [stringWidth(name, "Book-SansBold", 7) + 16 for name in names]
+    spare = (width - sum(widths) - gap * (len(names) - 1)) / len(names)
+    widths = [value + spare for value in widths]
+    x, y, centres = 0.0, 14.0, []
+    for k, (name, w) in enumerate(zip(names, widths)):
+        accent = k in (0, len(names) - 1)
+        drawing.add(Rect(x, y, w, 15, rx=7.5, ry=7.5,
+                         fillColor=mix(TERRA, 0.12, PAPER) if accent else PAPER,
+                         strokeColor=TERRA if accent else SAGE, strokeWidth=0.7))
+        drawing.add(String(x + w / 2, y + 4.6, name, fontName="Book-SansBold",
+                           fontSize=7, fillColor=TERRA if accent else SAGE,
+                           textAnchor="middle"))
+        centres.append(x + w / 2)
+        if k < len(names) - 1:
+            ax = x + w + 2.5
+            drawing.add(Line(ax, y + 7.5, ax + gap - 5, y + 7.5, strokeColor=SAGE,
+                             strokeWidth=0.7))
+            drawing.add(Polygon([ax + gap - 5, y + 9.8, ax + gap - 1.5, y + 7.5,
+                                 ax + gap - 5, y + 5.2], fillColor=SAGE, strokeColor=None))
+        x += w + gap
+    first, last = centres[0], centres[-1]
+    drawing.add(Line(last, y, last, 5, strokeColor=TERRA, strokeWidth=0.7,
+                     strokeDashArray=(2, 2)))
+    drawing.add(Line(last, 5, first, 5, strokeColor=TERRA, strokeWidth=0.7,
+                     strokeDashArray=(2, 2)))
+    drawing.add(Line(first, 5, first, y - 3.5, strokeColor=TERRA, strokeWidth=0.7,
+                     strokeDashArray=(2, 2)))
+    drawing.add(Polygon([first - 2.3, y - 3.5, first, y, first + 2.3, y - 3.5],
+                        fillColor=TERRA, strokeColor=None))
+    label = "effet observé sur le lieu"
+    lw = stringWidth(label, "Book-Italic", 6.2) + 8
+    mid = (first + last) / 2
+    drawing.add(Rect(mid - lw / 2, 1, lw, 8, fillColor=PAPER, strokeColor=None))
+    drawing.add(String(mid, 3, label, fontName="Book-Italic", fontSize=6.2,
+                       fillColor=TERRA, textAnchor="middle"))
     return drawing
 
 

@@ -18,11 +18,12 @@ sur la même grille. Nul besoin de compétence préalable en électronique, en
 logiciel ou en design : les chapitres suivants construisent, pas à pas, le
 vocabulaire commun dont les ateliers de la partie B ont besoin.
 
-  Situation vécue ──► Boucle terrain ──► Deux temporalités ──► Matrice des métiers
-   (chapitre 1)        (chapitre 2)        (chapitre 3)          (chapitre 4)
-                                                                       │
-                                                                       ▼
-                                                      Ateliers (partie B) et briques (partie C)
+  flowchart LR
+    s1["Situation vécue<br/>chapitre 1"] ==> s2["Boucle terrain<br/>chapitre 2"]
+    s2 ==> s3["Deux temporalités<br/>chapitre 3"]
+    s3 ==> s4["Matrice des métiers<br/>chapitre 4"]
+    s4 ==> s5(["Ateliers et briques<br/>parties B et C"])
+    class s5 accent
 
 
 CHAPITRE 1 — LE POSITIONNEMENT MÉTHODOLOGIQUE
@@ -108,17 +109,28 @@ moment le plus gratifiant, celui où le lieu commence à répondre.
 
 Schéma 1.1 — Les trois mouvements et leurs points de passage
 
-  ANCRAGE                 CHAÎNE                    EXÉCUTION FRUGALE
-  (Design Thinking)       (Ingénierie système)      (Prototypage, déploiement)
-  ─────────────────       ────────────────────      ─────────────────────────
-  Observer le lieu   ──►  Boucle terrain       ──►  Prototype de bout en bout
-  Formuler l'usage        Bilans et interfaces       Premier nœud installé
-  Choisir les personnes   Modes de défaillance       Mesure de l'effet
-          │                       │                          │
-          ▼                       ▼                          ▼
-  Porte 1 : le besoin     Porte 2 : chaque maillon   Porte 3 : poursuivre,
-  est-il situé et         a un responsable, un       corriger ou arrêter,
-  partagé ?               bilan, un mode de panne ?  avec preuve
+  flowchart LR
+    subgraph ancrage [Ancrage]
+      direction TB
+      a1["Design Thinking<br/>observer le lieu<br/>formuler l'usage<br/>choisir les personnes"]
+      p1{{"Porte 1<br/>le besoin est-il situé et partagé ?"}}
+      a1 --> p1
+    end
+    subgraph chaine [Chaîne]
+      direction TB
+      b1["Ingénierie système<br/>boucle terrain<br/>bilans et interfaces<br/>modes de défaillance"]
+      p2{{"Porte 2<br/>chaque maillon a un responsable, un bilan, un mode de panne ?"}}
+      b1 --> p2
+    end
+    subgraph exec [Exécution frugale]
+      direction TB
+      c1["Prototypage, déploiement<br/>prototype de bout en bout<br/>premier nœud installé<br/>mesure de l'effet"]
+      p3{{"Porte 3<br/>poursuivre, corriger ou arrêter, avec preuve"}}
+      c1 --> p3
+    end
+    p1 ==> b1
+    p2 ==> c1
+    class p1,p2,p3 accent
 
 Les portes ne sont pas des formalités. Une équipe qui ne peut pas répondre à
 la question de la porte revient au mouvement précédent, sans honte : c'est là
@@ -188,6 +200,108 @@ dessinent une première boucle : des capteurs de température sous les auvents,
 un relevé partagé avec les placiers, et une décision d'ombrage discutée en fin
 de saison.
 
+1.5 — Travailler en local : énergie, information, matière
+
+Un système situé vit sur son lieu, à la périphérie des réseaux : c'est ce que
+l'on appelle travailler en edge. Ce choix a une conséquence que la méthode
+rend explicite dès le premier atelier : chaque nœud doit se contenter de peu.
+Peu d'énergie, parce qu'il vit souvent d'une batterie ou d'un petit panneau ;
+peu d'information, parce que chaque mesure transmise coûte de l'énergie, du
+temps de maintenance et un risque pour les personnes ; peu de matière, parce
+que chaque boîtier installé devra être entretenu, réparé, puis démonté. Et ce
+peu doit être aussi local que possible : l'énergie du lieu, des données
+traitées sur le lieu, du matériel réparé près du lieu.
+
+Nous appelons ce regard le bilan E·I·M : Énergie, Information, Matière. Il se
+note en raccourci « E − · I − · M − » : trois grandeurs à faire baisser, et à
+chercher au plus près. Il s'applique à chaque maillon de la boucle terrain
+comme à la boucle entière, et chacun des quatre lecteurs peut le remplir avec
+ses propres mots. Chaque dimension repose sur des travaux publiés, cités
+ci-dessous et détaillés en annexe H.
+
+Énergie — le moins possible, le plus local possible. On raisonne en Wh/jour,
+pas en puissance de crête. La carte dort en veille profonde et se réveille sur
+événement ; aucun équipement n'est allumé « au cas où ». L'énergie vient du
+lieu : réseau d'éclairage existant, soleil capté sur place. Le calcul au plus
+près du capteur n'est justifié que s'il évite de transmettre, car la radio
+domine le budget d'un capteur autonome : transmettre un kilobit à cent mètres
+coûte à peu près autant d'énergie qu'exécuter trois millions d'instructions
+(Pottie et Kaiser, 2000). C'est la raison d'être du calcul en périphérie :
+traiter près de la source pour envoyer moins (Shi et al., 2016 ;
+Satyanarayanan, 2017). Un traitement local qui ne fait économiser aucun
+message n'est qu'une consommation de plus.
+
+Information — le moins possible, le plus local possible. On mesure seulement
+ce qui sert une décision ; on résume et on agrège sur le nœud ; on transmet
+des événements plutôt que des flux ; on conserve peu et on efface à date. Pour
+les données personnelles, ce n'est pas une option : le RGPD impose des données
+« adéquates, pertinentes et limitées à ce qui est nécessaire » et une durée de
+conservation limitée (règlement (UE) 2016/679, article 5). Garder les données
+sur le lieu réduit aussi la charge des réseaux et des centres de données,
+dont la consommation n'est contenue que par des gains d'efficacité continus
+(Masanet et al., 2020 ; The Shift Project, 2018). Moins d'information n'est
+pas moins d'intelligence : c'est une information mieux choisie, plus facile à
+expliquer aux personnes du lieu.
+
+Matière — le moins possible, le plus local possible. Le réemploi passe en
+premier, puis le matériel déjà présent : un mât d'éclairage, un coffret, une
+vitrine, un store qui existe déjà. Viennent ensuite des composants standards
+et réparables, achetés et réparés près du lieu, sans surdimensionnement, avec
+des pièces détachées identifiées et une fin de vie prévue dès la conception :
+démontage, recyclage, responsable du retrait. La raison est mesurée : en
+France, la fabrication des équipements pèse davantage que leur usage dans
+l'empreinte environnementale du numérique (ADEME et Arcep, 2022) ; dans le
+monde, moins d'un cinquième des déchets électroniques est collecté et recyclé
+de façon documentée (Forti et al., 2020) ; et le recyclage des métaux
+mélangés dans les composants reste imparfait (Bihouix, 2014).
+
+Illustration 1.2 — Le bilan E·I·M : moins d'énergie, d'information, de matière, et au plus près
+@eim
+
+
+Les trois dimensions ne tirent pas toujours dans le même sens, et c'est
+précisément là que le bilan devient un outil de conception. Calculer sur le
+nœud coûte de l'énergie, mais évite de transmettre un flux : on calcule
+localement seulement si la transmission évitée pèse plus lourd. Une énergie
+captée sur place, un panneau plutôt qu'un raccordement lointain, ajoute de la
+matière : un panneau, une batterie, un support. Garder un appareil ancien
+économise de la matière mais peut consommer davantage qu'un appareil neuf et
+sobre : le réemploi se discute sur la durée de vie complète, pas au catalogue.
+
+Schéma 1.2 — Trois dimensions, trois arbitrages, une règle
+
+  flowchart LR
+    %%{init: {"flowchart": {"wrappingWidth": 140}}}%%
+    subgraph dims [Trois dimensions]
+      I["Information −<br/>quelle décision sert cette mesure ?"]
+      E["Énergie −<br/>combien de Wh/jour ? que peut-on endormir ?"]
+      M["Matière −<br/>qu'existe-t-il déjà ? qu'est-ce qui se répare ?"]
+    end
+    subgraph arb [Arbitrages à écrire]
+      a1{{"Calcul ou transmission ?<br/>calculer seulement s'il évite de transmettre"}}
+      a2{{"Réemploi ou efficacité ?<br/>comparer sur toute la durée de vie"}}
+      a3{{"Énergie du lieu ou matière ?<br/>un panneau sur place ajoute du matériel"}}
+    end
+    I & E --> a1
+    E & M --> a2
+    E & M --> a3
+    a1 & a2 & a3 ==> R(["Le moins, mais d'ici<br/>E − · I − · M −"])
+    class R accent
+
+Pour trancher, la méthode retient une règle simple : « le moins, mais d'ici ».
+À service égal, on choisit l'option qui consomme le moins d'énergie,
+d'information et de matière ; entre deux options également sobres, on choisit
+celle qui s'appuie le plus sur le lieu ; et lorsque les dimensions s'opposent,
+on écrit l'arbitrage, ses raisons et sa date de revue, comme on le fait pour
+un seuil. Les valeurs propres à votre terrain, consommation journalière,
+volume transmis, masse de matériel installé, se mesurent sur place :
+[RÉSULTATS TERRAIN À INSÉRER].
+
+Le bilan E·I·M n'est pas une rubrique de plus à remplir en fin de projet : il
+accompagne chaque maillon dès sa première carte. Le chapitre 2 le dresse
+maillon par maillon (section 2.9), le chapitre 4 l'inscrit sur chaque fiche de
+maillon, et la partie B en fait l'un des critères de la porte 2.
+
 LIMITES DU POSITIONNEMENT
 
 La méthode ne garantit pas la réussite d'un projet ; elle rend ses échecs
@@ -229,15 +343,14 @@ Illustration 2.1 — La boucle terrain, de l'énergie à l'action
 
 Schéma 2.1 — La boucle terrain
 
-  ┌──────────┐  ┌──────────┐  ┌──────────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐
-  │ ÉNERGIE  │─►│ CAPTEUR  │─►│ TRANSMISSION │─►│  MODÈLE  │─►│ TRIGGER  │─►│  ACTION  │
-  └──────────┘  └──────────┘  └──────────────┘  └──────────┘  └──────────┘  └──────────┘
-   autonomie     physique      bus local         filtrage      seuils        voyant
-   solaire       environnement radio             détection     événements    notification
-   stockage      audio         réseau            prévision     fenêtres      actionneur
-   sobriété      visuel        push              corrélation   combinaisons  aménagement
-        ▲                                                                        │
-        └───────────────────── effet mesuré sur le lieu ◄────────────────────────┘
+  flowchart LR
+    E["Énergie<br/>autonomie, solaire, stockage, sobriété"] ==> C["Capteur<br/>physique, environnement, audio, visuel"]
+    C ==> T["Transmission<br/>bus local, radio, réseau, push"]
+    T ==> M["Modèle<br/>filtrage, détection, prévision, corrélation"]
+    M ==> G["Trigger<br/>seuils, événements, fenêtres, combinaisons"]
+    G ==> A["Action<br/>voyant, notification, actionneur, aménagement"]
+    A -. effet mesuré sur le lieu .-> E
+    class E,A accent
 
 La lecture de gauche à droite suit le trajet de la donnée. La flèche de retour
 rappelle que l'action modifie le lieu, donc les mesures suivantes. Un système
@@ -432,6 +545,44 @@ Check-list — La chaîne est-elle complète ?
 □ La flèche de retour existe : l'effet de l'action est observé par la chaîne ou par une personne.
 □ Aucun maillon ne dépend d'un service distant pour la fonction de base.
 
+2.9 — Le bilan E·I·M de la boucle
+
+Une boucle complète n'est pas encore une boucle sobre. Une fois la chaîne
+dessinée, chaque maillon reçoit son bilan E·I·M : ce qu'il consomme
+d'énergie, ce qu'il produit et transmet d'information, ce qu'il demande de
+matière, et ce qui peut en être trouvé sur le lieu. Le tableau suivant donne,
+pour chaque maillon, les questions qui font baisser chaque colonne et la
+rapprochent du lieu.
+
+Le bilan se lit aussi en colonne : additionnées sur la boucle, les
+consommations forment le bilan énergétique du nœud (chapitre 8), les
+informations forment son registre de données (chapitre 21), les matières
+forment sa liste de matériel et de retrait (chapitre 20). Les valeurs
+chiffrées restent celles de votre terrain : [RÉSULTATS TERRAIN À INSÉRER].
+
+Tableau 2.4 — Bilan E·I·M par maillon
+
+Maillon | Énergie (moins, local) | Information (moins, local) | Matière (moins, local)
+Énergie | Wh/jour estimés puis mesurés ; veille profonde ; énergie disponible sur place : éclairage existant, soleil du lieu | Télémesure de la batterie réduite à un état utile, lue sur place | Batterie et panneau dimensionnés au besoin ; batterie remplaçable, achetée près du lieu
+Capteur | Réveil sur événement, cadence minimale utile | Seulement la grandeur qui sert une décision ; aucune donnée personnelle inutile | Capteur standard et réparable, boîtier réemployé ; position choisie avec les personnes du lieu
+Transmission | Émettre rarement, par paquets, vers une passerelle proche | Événements plutôt que flux, messages de quelques octets, sans service distant | Passerelle existante plutôt qu'un équipement de plus
+Modèle | Calcul sur le nœud seulement s'il évite de transmettre | Résumer et agréger sur le nœud ; données traitées et gardées sur place ; effacer à date | Pas de carte de calcul surdimensionnée
+Trigger | Règles simples, sans calcul permanent | Journal limité aux déclenchements et à leur cause ; seuil tenu par une personne du territoire | Aucune matière en plus : une règle écrite
+Action | Signal sobre, actionneur sollicité à la demande | Message court, adressé seulement à qui peut agir | Réemploi de l'existant (store, vanne, afficheur) ; entretien et réparation sur place ; fin de vie prévue
+
+Check-list — Bilan E·I·M d'un nœud
+
+□ La consommation du nœud est estimée en Wh/jour, puis mesurée sur le lieu.
+□ Aucun équipement n'est allumé « au cas où » ; veille profonde et réveil sur événement sont prévus.
+□ Chaque grandeur mesurée sert une décision nommée.
+□ Le nœud transmet des événements ou des résumés, pas des flux bruts.
+□ Une durée de conservation et une date d'effacement sont fixées ; aucune donnée personnelle inutile n'est collectée.
+□ Le matériel déjà présent sur le lieu a été inventorié avant tout achat.
+□ Les composants sont standards et réparables, avec des pièces détachées identifiées.
+□ La fin de vie est prévue : démontage, recyclage, responsable du retrait.
+□ L'énergie, le traitement des données et le matériel viennent du lieu autant que possible ; chaque exception est justifiée.
+□ Les arbitrages entre dimensions sont écrits, avec une date de revue.
+
 Vous savez désormais lire, dessiner et auditer une boucle terrain. Une
 question reste ouverte : toutes les données n'ont pas le même rythme. Le
 chapitre suivant distingue le réflexe de la mémoire.
@@ -473,22 +624,21 @@ des réunions. C'est la mémoire du lieu.
 
 Schéma 3.1 — Les deux boucles et leur articulation
 
-  BOUCLE CHAUDE (secondes – minutes, sur le lieu)
-  ┌────────────────────────────────────────────────────────────┐
-  │  donnée chaude ──► trigger immédiat ──► action chaude       │
-  │  (mesure, événement)  (seuil, fenêtre)  (voyant, notification│
-  │                                         actuation physique) │
-  └──────────────┬──────────────────────────────────▲───────────┘
-                 │ stockage structuré                │ seuils, règles,
-                 ▼                                   │ fenêtres révisés
-  ┌────────────────────────────────────────────────────────────┐
-  │  base de données ──► analyse historique ──► action froide   │
-  │  (séries, lieux,      et spatiale          (décision        │
-  │   contexte)           (tendances, cartes,   stratégique,    │
-  │                        corrélations)        aménagement,    │
-  │                                             politique)      │
-  └────────────────────────────────────────────────────────────┘
-  BOUCLE FROIDE (semaines – années, sur le territoire)
+  flowchart TB
+    subgraph chaud [Boucle chaude — secondes à minutes, sur le lieu]:::hot
+      direction LR
+      h1["Donnée chaude<br/>mesure, événement"] ==> h2["Trigger immédiat<br/>seuil, fenêtre"]
+      h2 ==> h3["Action chaude<br/>voyant, notification, actuation physique"]
+    end
+    subgraph froid [Boucle froide — semaines à années, sur le territoire]:::cold
+      direction LR
+      f1[("Base de données<br/>séries, lieux, contexte")] ==> f2["Analyse historique et spatiale<br/>tendances, cartes, corrélations"]
+      f2 ==> f3["Action froide<br/>décision stratégique, aménagement, politique"]
+    end
+    h1 -->|stockage structuré| f1
+    f3 -. seuils, règles, fenêtres révisés .-> h2
+    class h1,h2,h3 hot
+    class f1,f2,f3 cold
 
 La flèche descendante alimente la boucle froide avec les traces de la boucle
 chaude. La flèche montante est la plus importante et, curieusement, la plus
@@ -697,15 +847,21 @@ forme du signal et de la réversibilité perçue.
 
 Schéma 4.1 — Workflow orienté nœuds d'un nœud de terrain
 
-  [Acquisition] ──► [Filtrage] ──► [Détection] ──► [Trigger] ──► [Action locale]
-        │                │               │              │               │
-        ▼                ▼               ▼              ▼               ▼
-  [Horodatage,     [Indicateur     [Score et       [Journal        [Accusé et
-   position]        de qualité]     incertitude]    d'événements]   observation]
-        └────────────────┴───────────────┴──────────────┴───────────────┘
-                                         │
-                                         ▼
-                        [Stockage local] ──► [Synchronisation différée] ──► base froide
+  flowchart TB
+    subgraph wf [Workflow du nœud]
+      direction LR
+      n1["Acquisition<br/>horodatage, position"] ==> n2["Filtrage<br/>indicateur de qualité"]
+      n2 ==> n3["Détection<br/>score et incertitude"]
+      n3 ==> n4["Trigger<br/>journal d'événements"]
+      n4 ==> n5["Action locale<br/>accusé et observation"]
+    end
+    subgraph sync [Mémoire]
+      direction LR
+      st[("Stockage local")] --> sy["Synchronisation différée"] --> bf[("Base froide")]
+    end
+    n1 & n2 & n3 & n4 & n5 --> st
+    class st accent
+    class bf cold
 
 4.4 — Lire la matrice en ligne : le point de vue du maillon
 
@@ -772,7 +928,10 @@ pas répondre. En moins d'une heure, vous tenez la liste des fiches de maillon
 Chaque case validée devient une fiche de maillon, document d'une page qui
 accompagne le prototype puis le déploiement. La fiche porte le responsable,
 la spécification, le bilan, le mode de défaillance, le test prévu et le
-résultat observé. La partie C détaille le contenu de ces fiches pour
+résultat observé. Le bilan y prend la forme d'un bilan E·I·M :
+énergie, information et matière consommées par le maillon, et part trouvée
+sur le lieu (section 2.9). Une fiche sans ce bilan n'est pas
+prête pour la porte 2. La partie C détaille le contenu de ces fiches pour
 chaque maillon ; l'annexe F en donne le gabarit.
 
 Fiche de maillon — Gabarit minimal
@@ -781,6 +940,7 @@ Maillon : [énergie / capteur / transmission / modèle / trigger / action]
 Responsable : [à désigner]
 Spécification retenue : [option de la matrice morphologique]
 Grandeur de référence : [watts, incertitude, portée, erreur, délai, effet]
+Bilan E·I·M : [énergie / information / matière]
 Mode de défaillance : [description et conduite à tenir]
 Test prévu : [protocole, date, personnes]
 Résultat observé : [RÉSULTATS TERRAIN À INSÉRER]

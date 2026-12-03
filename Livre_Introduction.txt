@@ -1,160 +1,180 @@
-COMMUNALIS
-Concevoir des services territoriaux utiles, adoptés et maintenables
+PENSER L'ESPACE, DÉPLOYER LE RÉEL
+La méthode Spatial Intelligence : de l'atelier collaboratif au déploiement terrain
 
-Avant-propos, mode d'emploi et repères pour le terrain
-Édition de référence — pilote proposé à Baguida, Togo
+Loïc Lauréote
+
+AVANT-PROPOS — POURQUOI UNE MÉTHODE, ET POURQUOI MAINTENANT
+
+Les systèmes intelligents situés ne manquent pas de composants. Les
+capteurs coûtent quelques euros, les cartes de calcul tiennent dans la
+main, les radios basse consommation couvrent un quartier et les modèles de
+détection tournent sans connexion. Ce qui manque, dans la plupart des
+projets qui échouent, n'est pas la technologie : c'est la méthode qui relie
+une situation vécue, un flux physique, une décision et un objet installé
+dans la rue, le champ, l'atelier ou le service de soins.
+
+Ce livre propose cette méthode. Il s'adresse en même temps à quatre
+lecteurs qui travaillent rarement autour de la même table : la personne
+qui décide et finance, celle qui conçoit l'usage et l'objet, celle qui
+dessine la carte électronique et celle qui écrit le logiciel. La méthode
+Spatial Intelligence leur donne une grille commune, des ateliers pour la
+remplir ensemble et des critères pour passer du papier au terrain.
+
+Le parti pris est frugal. Un système situé n'a pas besoin d'une plateforme
+cloud lourde pour être utile ; il a besoin d'une boucle complète, mesurée
+et maintenable, dont chaque maillon est compris par quelqu'un de présent.
+La frugalité n'est pas une contrainte subie, c'est une discipline de
+conception : moins de dépendances, plus de responsabilité locale.
+
+Le livre ne raconte pas un déploiement accompli. Il décrit des procédures,
+des grilles et des gabarits que chaque équipe applique à son propre
+terrain. Les résultats, les coûts et les décisions appartiennent à ceux qui
+les produisent. Les repères d'actualisation qui jalonnent le texte
+rappellent cette règle : on n'écrit pas un fait de terrain que l'on n'a
+pas observé.
 
 STATUT ET MODE D'EMPLOI
 
-Ce cahier est d'abord un guide de conception et d'adoption de services,
-un support de bootcamp et un cadre de décision pour les institutions. Il
-part des tâches et des besoins exprimés, puis conduit vers un prototype
-borné, un essai avec le public et une décision de maintien, de correction
-ou d'arrêt. Les dossiers techniques viennent soutenir ce parcours lorsqu'un
-cas d'usage les nécessite.
+Ce livre est un manuel de méthode. Il peut se lire d'une traite, mais il
+est conçu pour être ouvert par un atelier : les parties A et B donnent le
+cadre et la méthode, les parties C à E fournissent les briques, les
+matrices sectorielles et les conditions du déploiement durable. Les
+annexes contiennent les gabarits à photocopier, le glossaire et la
+bibliographie méthodologique.
 
-ORGANISATION DU CAHIER
+Les repères « À ACTUALISER », « À CONFIRMER » et « RÉSULTATS TERRAIN À
+INSÉRER » ont un sens précis. Ils signalent une information qui dépend
+du temps ou du lieu, une décision encore ouverte ou un résultat qui n'existe
+pas encore. Ne pas les remplacer par une estimation présentée comme un
+fait. Une mesure publiée précise période, lieu ou niveau d'agrégation,
+protocole, source, dénominateur, données manquantes, limites et personne
+ayant validé la diffusion.
 
-Le volume complet suit un seul fil : introduction et parcours produit,
-préparation, énergie, services linguistiques, capteurs, décisions en
-sécurité, maintenance, réplication et annexes pratiques. Le parcours
-produit est à lire en premier par les équipes de bootcamp et les décideurs.
-Les dossiers techniques approfondissent les choix nécessaires au cas
-d'usage ; ils ne sont pas un préalable à la découverte ou au test du service.
-Une association peut se concentrer sur l'écoute, l'inclusion et les retours.
-Une institution peut examiner les responsabilités, les coûts, les critères
-de passage et la procédure d'arrêt.
+Une méthode décrite ici ne prouve pas qu'elle fonctionne sur votre site.
+Les textes applicables, les instruments, les prix et les partenaires
+changent ; ce livre ne constitue ni avis juridique, médical, électrique ou
+professionnel, ni certification de sécurité. Chaque fois qu'un système agit
+sur le monde physique ou touche à des personnes, l'analyse de risques et la
+validation par des professionnels qualifiés restent indispensables.
 
-Les repères « À ACTUALISER », « À CONFIRMER » et « RÉSULTATS TOGO À
-INSÉRER » ont un sens précis. Ils indiquent une information à vérifier, une
-décision encore ouverte ou un résultat qui n'existe pas encore dans les
-sources du livre. Ne pas les remplacer par une estimation présentée comme
-un fait. Une mesure publiée doit préciser période, lieu ou agrégation
-autorisée, protocole, source, dénominateur, données manquantes, limites et
-personne ayant validé la diffusion.
+Comment lire selon son rôle
+---------------------------
 
-Une méthode ou une architecture décrite dans le cahier ne prouve pas qu'elle
-est déployée à Baguida. Les partenariats, fonctions des services HubCity,
-autorisations, coûts, textes applicables, instruments et résultats restent
-à vérifier auprès des personnes compétentes. Les lois et règles locales
-évoluent ; ce cahier ne constitue ni avis juridique, médical, électrique
-ou professionnel ni certification de sécurité.
+Rôle | Entrée recommandée | Ce que la méthode lui apporte
+Décideur, élu, financeur | Chapitres 1, 3, 7 puis partie D | Une grille de décision qui distingue réflexe et gouvernance, un budget par maillon et des critères d'arrêt
+Designer, urbaniste, médiateur | Chapitres 1, 4, 5 et 6 | Un cadre d'atelier qui part de l'usage et place l'acceptabilité au même rang que la faisabilité
+Électronicien, intégrateur | Chapitres 2, 4, 8 à 13 | Une chaîne physique explicite, de l'énergie à l'actionneur, et des fiches de maillon
+Développeur, data scientist | Chapitres 2, 3, 11 et 12 | Des workflows modulaires orientés nœuds, deux temporalités de données et une chaîne de décision bornée
 
-Un service peut ne pas être adopté, tomber en panne, exclure un groupe ou
-coûter plus cher que la difficulté qu'il résout. Il faut donner au public
-un moyen de comprendre, de corriger, de refuser une collecte et de faire
-remonter une plainte. Le projet doit pouvoir modifier ou arrêter une
-expérimentation sans pénaliser les personnes concernées.
+INTRODUCTION — DE L'ESPACE PENSÉ AU RÉEL DÉPLOYÉ
 
-AVANT-PROPOS — UN SERVICE SE CONSTRUIT AVEC SON TERRITOIRE
-
-Un territoire ne se réduit ni à une carte ni aux données qu'un capteur peut
-enregistrer. Il est fait de personnes, de relations, d'habitudes, de
-langues, de ressources et de conflits d'usage. Un service numérique peut
-contribuer à traiter une partie d'un problème ; il ne possède pas pour
-autant l'autorité de parler à la place de celles et ceux qui y vivent.
-
-Communalis explore la façon dont les acteurs locaux peuvent mieux
-comprendre une situation, choisir une réponse, et en rendre compte. Le mot
-« intelligence » désigne ici une capacité collective : écouter, organiser
-des informations, observer, décider et apprendre. Une documentation claire,
-un artisan capable de réparer, un locuteur qui corrige une traduction, un
-agent qui donne suite et une personne qui choisit de ne pas participer
-contribuent autant à la qualité du service que le logiciel.
-
-Les services Urbanatic, SocialHub et PLUS, ainsi que SPATIOTEMP_RAG, sont
-des points de départ proposés par l'équipe. Leurs fonctions, responsables,
-versions et interfaces doivent être documentés avant intégration. Chaque
-service doit répondre à un besoin propre ; la remontée vers Communalis ne
-doit pas diminuer son utilité ni conditionner un droit ou un accès.
-
-Ce cahier accompagne un projet, mais ne raconte pas des résultats à
-l'avance. Les habitants et institutions doivent pouvoir juger si le service
-est utile, accessible, fiable et soutenable. Un essai peut conclure à une
-correction, à un changement de méthode ou à un arrêt. Ces décisions font
-partie du travail produit.
-
-INTRODUCTION — UNE BOUCLE DE SERVICE, D'OBSERVATION ET D'ACTION
-
-Partir d'une tâche
-------------------
-
-Une personne cherche un lieu culturel, un jardinier veut suivre une
-ressource, un chef de quartier reçoit une demande d'ombre ou un opérateur
-doit rétablir un service. Ces tâches ne réclament pas forcément une IA.
-Le bon point de départ est ce que la personne essaie de faire, la manière
-dont elle le fait aujourd'hui et la réponse qui lui serait utile.
-
-Le modèle d'ingénierie est volontairement simple :
-
-  Capteur / observation → processeur / interprétation → action autorisée
-  Énergie → continuité du service ; communication → transmission et retour
-
-« Capteur » inclut aussi une observation humaine ou un document autorisé.
-« Processeur » peut être une personne, une règle simple, un programme ou
-un modèle. « Action » peut être une réponse d'information, un ticket
-transmis, une intervention programmée ou un aménagement à décider. La
-technologie choisie doit être proportionnée à la tâche et au risque.
-
-Traiter le quartier comme un système dynamique
------------------------------------------------
-
-Les usages, la météo, la végétation, les services et les ressources varient
-dans le temps. Une observation isolée ne décrit donc pas tout le quartier.
-Pour comprendre une évolution, conserver le lieu ou le niveau d'agrégation,
-la période, la méthode, les sources et les changements qui ont eu lieu.
-Une carte ou une valeur calculée est une aide à la discussion, pas une
-description exhaustive du territoire ni une preuve de causalité.
-
-Les données chaudes sont des observations fréquentes ou récentes, souvent
-issues de capteurs et de journaux de service. Les données froides, comme
-des objets OpenStreetMap ou des documents, changent moins souvent mais
-peuvent être incomplètes ou anciennes. Les retours des habitants décrivent
-une expérience et un canal de participation ; ils ne représentent pas
-automatiquement toute la population. Pour chaque source, noter date,
-provenance, unité, qualité, droits et limites.
-
-Une action temps réel demande une information suffisamment fraîche, une
-personne responsable et une procédure de panne ou de doute. Une action de
-long terme — par exemple ombrage, plantation ou modification d'un service —
-requiert une consultation, des observations répétées, un budget et un
-suivi après l'intervention. Dans les deux cas, une information manquante
-vaut « à vérifier », pas une valeur inventée.
-
-Le modèle assiste, les personnes décident
------------------------------------------
-
-Un assistant peut rechercher des documents autorisés, résumer une source
-ou proposer un classement de demandes. Sa réponse peut être fausse,
-obsolète ou inadaptée à une langue. Afficher la source et sa date, donner
-accès à une correction, permettre l'abstention et proposer un relais humain.
-Le nombre d'utilisateurs ou de clics ne suffit pas à démontrer l'utilité.
-
-Une recommandation n'est pas une autorisation. Toute décision qui engage
-des droits, des ressources publiques ou la sécurité revient à une personne
-ou une institution habilitée, selon des règles connues. Un modèle de langage
-ou d'apprentissage par renforcement ne commande jamais directement un
-actionneur. Les protections et règles critiques restent indépendantes du
-modèle ; les installations sont évaluées par les professionnels compétents.
-
-Mesurer l'adoption et l'effet
+Trois cultures, un seul objet
 -----------------------------
 
-L'évaluation distingue la découverte du service, le premier usage, la
-réussite de la tâche, la qualité de la réponse, le retour volontaire et
-l'effet attendu sur le service ou le lieu. Une personne peut connaître
-l'application sans l'utiliser ; une utilisation ne prouve ni satisfaction,
-ni changement de décision, ni amélioration du quotidien.
+Un abri bus qui rafraîchit, un verger qui déclenche son irrigation, une
+salle d'attente qui signale la saturation de l'air, un entrepôt qui
+détecte une chaîne du froid rompue : ces objets ont en commun d'être à la
+fois un lieu, un circuit et un programme. Ils relèvent de trois cultures de
+conception qui se parlent peu.
 
-Avant le test, préciser le résultat attendu, la valeur de référence, la
-méthode, les groupes qui risquent d'être absents, la période, le
-dénominateur et les effets indésirables. Si la référence n'existe pas,
-le premier objectif est de la mesurer correctement. Les résultats négatifs,
-les abandons, les plaintes et les données manquantes sont utiles pour
-améliorer ou arrêter le service.
+Le Design Thinking apporte l'ancrage humain : observer, formuler le
+problème du point de vue de l'usager, prototyper vite, tester avec les
+personnes concernées. Il sait poser la question « pour qui, et pourquoi »,
+mais il peine à garantir qu'un prototype survivra à la pluie, au manque
+d'énergie ou à l'absence de réseau.
 
-Le parcours produit des pages suivantes transforme ces principes en
-ateliers, tests, gabarits et portes de décision. Les parties techniques
-approfondissent les méthodes de données, de capteurs, d'énergie, de langue
-et de sécurité ; elles ne remplacent jamais l'écoute du public ni la
-responsabilité des institutions.
+L'ingénierie système apporte les contraintes physiques et les flux : bilans
+d'énergie, chaînes de mesure, interfaces, modes de défaillance, exigences
+vérifiables. Elle sait rendre un objet fiable, mais elle produit volontiers
+des cahiers des charges que personne n'a demandés.
+
+Le prototypage rapide et le déploiement frugal apportent l'exécution :
+cartes ouvertes, radios locales, modèles embarqués, outils de workflow
+visuels, matériaux disponibles. Ils savent faire exister un objet en une
+semaine, mais sans méthode ils multiplient les démonstrateurs qui ne
+deviennent jamais des services.
+
+La méthode Spatial Intelligence tient les trois ensemble. Elle part de
+l'usage et du lieu, traverse la chaîne physique complète et débouche sur un
+plan de déploiement que l'on peut exécuter sans dépendance lourde.
+
+La boucle terrain
+-----------------
+
+Le cœur de la méthode est une chaîne de six maillons que toute équipe,
+quel que soit son métier, apprend à lire dans le même ordre :
+
+  Énergie → Capteur → Transmission → Modèle → Trigger → Action
+     ↑                                                    │
+     └──────────── effet observé sur le lieu ◄────────────┘
+
+L'énergie conditionne tout le reste : autonomie, solaire, stockage,
+sobriété. Le capteur mesure une grandeur physique, environnementale,
+sonore ou visuelle. La transmission achemine la donnée par bus local,
+radio, réseau ou push. Le modèle filtre, détecte, prévoit ou corrèle des
+anomalies. Le trigger transforme une sortie de modèle en événement selon
+des seuils, des fenêtres temporelles ou des combinaisons. L'action, enfin,
+modifie le monde : un voyant, une notification, un actionneur, ou une
+décision d'aménagement. Et la boucle se referme : l'effet de l'action
+redevient une grandeur à mesurer.
+
+Deux temporalités
+-----------------
+
+Une même donnée vit deux vies. Dans la boucle chaude, elle est fraîche,
+locale, et appelle un réflexe : un seuil franchi, une alerte lumineuse, une
+vanne qui se ferme, une notification à l'agent de permanence. Dans la
+boucle froide, elle est stockée, structurée, croisée avec d'autres séries
+et avec l'espace ; elle nourrit une analyse historique et spatiale, puis
+une action lente : une décision stratégique, un aménagement urbain, une
+politique publique.
+
+Les projets qui confondent ces deux boucles échouent de deux façons
+symétriques : ils construisent des tableaux de bord là où il fallait un
+voyant, ou ils déclenchent des réflexes là où il fallait une délibération.
+La méthode les sépare dès l'atelier, puis les relie par une gouvernance
+explicite.
+
+Une grille commune aux métiers et aux secteurs
+----------------------------------------------
+
+La boucle terrain se lit en lignes ; les métiers se lisent en colonnes.
+Pour chaque maillon, l'électronique, le logiciel et le design ont quelque
+chose à dire et quelque chose à livrer. Cette matrice transversale est
+l'outil central des ateliers : elle oblige des profils hétérogènes à
+remplir les mêmes cases, et elle rend visibles les cases vides.
+
+La même ossature se décline ensuite par secteur : écologie, villes
+intelligentes, santé, agroalimentaire, sécurité. Les matrices sectorielles
+de la partie D ne sont pas des catalogues de solutions ; ce sont des
+exemples de remplissage, dont un cas filé de reverdissement de quartier
+avec capteurs de qualité de l'air et de température, et des abris bus
+végétalisés offrant ombre, réduction du bruit et purification de l'air.
+
+Ce que ce livre ne fait pas
+---------------------------
+
+Il ne choisit pas une marque de carte, une radio ou une base de données ;
+il explique comment les choisir et quoi vérifier. Il ne promet pas qu'un
+modèle est fiable ; il décrit comment borner ce qu'on lui confie. Il ne
+remplace pas une analyse de risques, une étude électrique ni une
+consultation du public ; il indique quand elles deviennent obligatoires.
+Il n'inventorie pas les résultats d'un terrain particulier ; il laisse à
+chaque équipe les champs pour les consigner.
+
+PLAN DU LIVRE
+
+Partie | Chapitres | Contenu
+A — Fondements : penser l'espace | 1 à 4 | Positionnement méthodologique ; la boucle terrain ; la double temporalité ; la matrice transversale des métiers
+B — La méthode d'atelier | 5 à 7 | Concevoir l'atelier (Quoi, Pourquoi, Comment, Où, Quand) ; animer les séquences et les cartes ; sortir de l'atelier vers le prototype et le plan de déploiement
+C — Les briques de la boucle | 8 à 13 | Énergie autonome ; calcul en périphérie ; capteurs ; du flux à l'état du monde ; chaîne de décision sécurisée ; actionneurs
+D — Matrices sectorielles | 14 à 18 | Écologie et reverdissement (cas filé) ; villes intelligentes ; santé ; agroalimentaire ; sécurité
+E — Déployer et faire durer | 19 à 24 | Équipe et partenaires ; budget ; éthique et données ; maintenance ; apprentissage continu ; réseau de nœuds et réplication
+Annexes | A à H | Calendrier type ; matériel ; schémas ; code et données ; check-lists ; gabarits ; glossaire ; bibliographie et sources méthodologiques
+
+Les chapitres de la partie B constituent le cœur méthodologique : ils
+peuvent être lus seuls par une équipe qui prépare un atelier. Les parties
+C et E développent les briques et les conditions d'exploitation ; elles
+reprennent des procédures éprouvées de conception frugale et renvoient
+systématiquement à la grille de la partie A. La partie D montre la méthode
+appliquée.

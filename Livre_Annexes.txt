@@ -1,77 +1,86 @@
-COMMUNALIS — ANNEXES ET SUIVI ÉDITORIAL
+PENSER L'ESPACE, DÉPLOYER LE RÉEL
+La méthode Spatial Intelligence : de l'atelier collaboratif au déploiement terrain
 
-Les annexes sont des outils à adapter, pas des preuves d'un déploiement.
-Les données, dates, noms, coûts, accords et mesures restent à compléter
-après vérification et avec les autorisations nécessaires.
+ANNEXES — GABARITS, CHECK-LISTS, GLOSSAIRE ET SOURCES
+
+Les annexes sont des outils à photocopier et à adapter, pas des preuves
+d'un déploiement. Les données, dates, noms, coûts, accords et mesures
+restent à compléter après vérification et avec les autorisations
+nécessaires.
 
 ANNEXE A — CALENDRIER TYPE DE DÉPLOIEMENT
 
 Le calendrier suit des décisions plutôt qu'une durée imposée. Chaque phase
-se termine par une revue qui peut décider de revenir en arrière ou d'arrêter.
+se termine par une revue qui peut décider de revenir en arrière ou
+d'arrêter. Les phases reprennent les trois mouvements et les trois portes
+de la méthode.
 
 Phase | Travaux | Livrable | Décision de passage
-1 | Écouter, identifier le besoin et les risques | Diagnostic partagé |
-    Un usage prioritaire et ses responsables sont-ils définis ?
-2 | Vérifier les droits, les moyens et les coûts | Registre et budget |
-    Les ressources et autorisations sont-elles suffisantes ?
-3 | Préparer un prototype limité | Version documentée | Peut-on l'évaluer
-    sans exposer des personnes à un risque disproportionné ?
-4 | Tester avec les personnes concernées | Mesures et retours | Le service
-    est-il utile, compréhensible et maintenable ?
-5 | Décider d'une évolution ou d'un arrêt | Bilan et plan de maintenance |
-    Qui finance et assume les responsabilités dans la durée ?
-6 | Éventuellement répliquer | Accord et diagnostic du second site |
-    Le nouveau lab a-t-il les moyens d'adapter et de refuser ?
+1 — Ancrage | Visiter le lieu, écouter, formuler la situation vécue | Fiche de situation, question de service | Porte 1 : la question est-elle située, partagée, observable ?
+2 — Atelier | Composer les chaînes, remplir les matrices, séparer chaud et froid | Boucle dessinée, matrice des métiers, fiches de maillon | Porte 2 : chaque maillon a-t-il un responsable, une grandeur, un mode de panne ?
+3 — Prototype | Faire exister les six maillons ensemble, passer les quatre tests de boucle | Prototype de boucle, fiche de test | Porte 3 : poursuivre, corriger ou arrêter, avec preuve
+4 — Premier nœud | Installer, observer une période convenue, tenir le journal | Séries, journal des déclenchements, retours d'usage | Les critères d'arrêt sont-ils respectés ? L'effet attendu est-il observable ?
+5 — Revue froide | Analyser, restituer, réviser les seuils, décider | Compte rendu, seuils révisés, décision d'aménagement ou de retrait | Qui finance et assume les responsabilités dans la durée ?
+6 — Montée en nombre ou réplication | Deuxième puis dixième nœud, ou deuxième site | Plan de déploiement révisé, accord du second site | Le nouveau site a-t-il les moyens d'adapter et de refuser ?
 
 Fiche de jalon
+
 Date prévue : [À ACTUALISER — date]
 Date effective et motif d'écart : [À ACTUALISER — après revue]
-Responsable et suppléant : [À ACTUALISER — nomination]
-Décision : poursuivre / corriger / suspendre / arrêter.
-Preuves consultées, restrictions et prochaine revue : [à compléter].
+Responsable et suppléant : [à désigner]
+Décision : poursuivre / corriger / suspendre / arrêter
+Preuves consultées, restrictions et prochaine revue : [à compléter]
 
-[RÉSULTATS TOGO À INSÉRER] Dates réelles de la période décembre–mars
-concernée, sans présumer l'année ; jalons atteints, reports, décisions et
-personnes autorisées à valider leur publication.
+[RÉSULTATS TERRAIN À INSÉRER] Dates réelles, jalons atteints, reports,
+décisions et personnes autorisées à valider leur publication.
 
 ANNEXE B — LISTES DE MATÉRIEL ET COÛTS
 
 La liste est une base de comparaison et non un bon de commande. Les devis
-datés, la disponibilité et la compatibilité effective priment.
+datés, la disponibilité et la compatibilité effective priment. Elle suit
+la chaîne, maillon par maillon.
 
-Parcours minimal :
-• ordinateur existant ou adapté à la tâche retenue ;
-• support de stockage, sauvegarde et protection d'alimentation adaptés ;
-• documents autorisés, temps de préparation, formation et maintenance.
-Parcours intermédiaire :
-• éléments du parcours minimal ;
-• moyens de mesure choisis selon le protocole et réseau protégé ;
-• pièces de rechange, contrôle de qualité et compétences correspondantes.
-Parcours complet, si autorisé :
-• capacité de calcul adaptée à l'expérience linguistique ;
-• dispositifs de test et protections indépendantes selon l'analyse de risques ;
-• expertise et contrôle professionnels des installations concernées.
+Kit d'atelier :
+• jeux de cartes Énergie, Capteur, Transmission, Modèle, Trigger, Action, Contrainte, Personne ;
+• affiches murales : boucle terrain, matrice des métiers, matrice morphologique, grille chaud / froid ;
+• une carte de calcul, deux ou trois capteurs, un module radio, un panneau portatif, une batterie, un voyant, un relais ;
+• gabarits imprimés : fiche de situation, fiches de maillon, fiche de décision de passage.
+Prototype de boucle :
+• carte de développement avec bus locaux usuels et mode veille documenté ;
+• capteurs correspondant aux grandeurs de la question, avec notice d'étalonnage ;
+• module radio de l'étage retenu et passerelle alimentée ;
+• alimentation de prototype, puis source et stockage dimensionnés par le bilan ;
+• voyant ou afficheur, relais basse consommation si une actuation douce est prévue ;
+• mini-ordinateur ou serveur local pour la base froide et le workflow.
+Premier nœud :
+• boîtier adapté au lieu (indice de protection, ventilation, fixation, accès de maintenance) ;
+• pièces de rechange : capteur, batterie, antenne, fusibles ;
+• outillage de mesure pour les tests de boucle ;
+• panneau d'information du public et canal de retour.
 
 Fiche d'achat
-Poste : [à compléter] ; usage : [à compléter] ; quantité : [à compléter].
-Spécification utile et compatibilité vérifiée : [à compléter].
-Prix unitaire, monnaie, taxes, livraison et date : [à compléter].
-Fournisseur, garantie, délai et pièces disponibles : [à compléter].
-Coûts d'installation, d'énergie, d'entretien et de fin de vie : [à compléter].
-Alternative réparable ou matériel déjà disponible : [à compléter].
-Décision et responsable : [à compléter].
 
-Tableau budgétaire à renseigner :
-Poste | Initial | Périodique | Fréquence | Source | Incertitude | Responsable
-Matériel | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
-Électricité | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
-Connexion et hébergement | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
-Temps des contributeurs | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
-Entretien et remplacement | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
-Formation et sécurité | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Poste et usage : [à compléter]
+Maillon concerné : [énergie / capteur / transmission / modèle / trigger / action]
+Spécification utile et compatibilité vérifiée : [à compléter]
+Prix unitaire, monnaie, taxes, livraison et date : [à compléter]
+Fournisseur, garantie, délai et pièces disponibles : [à compléter]
+Coûts d'installation, d'énergie, d'entretien et de fin de vie : [à compléter]
+Alternative réparable, disponible localement ou déjà possédée : [à compléter]
+Décision et responsable : [à compléter]
+
+Tableau budgétaire par maillon :
+Maillon | Achat | Installation | Maintenance / an | Remplacement | Retrait | Responsable
+Énergie | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Capteur | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Transmission | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Modèle et calcul | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Trigger et journal | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Action | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Humain (revues, information, relectures) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 
 [À ACTUALISER — devis, tarifs, taux de change et budget de remplacement.]
-[RÉSULTATS TOGO À INSÉRER] Dépenses réelles, écarts et motifs.
+[RÉSULTATS TERRAIN À INSÉRER] Dépenses réelles, écarts et motifs.
 
 ANNEXE C — SCHÉMAS ET PLANS
 
@@ -79,7 +88,26 @@ Ces figures sont conceptuelles. Les plans de puissance, les protections,
 les ancrages et les dimensions destinés à une installation doivent être
 établis puis contrôlés par les professionnels compétents pour le site.
 
-C1. Énergie : bilan sans câblage
+C1. La boucle terrain
+
+  Énergie → Capteur → Transmission → Modèle → Trigger → Action
+     ↑                                                    │
+     └──────────── effet observé sur le lieu ◄────────────┘
+
+À documenter pour chaque maillon : responsable, grandeur de référence,
+mode de défaillance, test prévu, résultat observé, date de revue.
+
+C2. Les deux boucles
+
+  donnée chaude → trigger immédiat → action chaude   (secondes – minutes, sur le lieu)
+        │                                  ▲
+        ▼                                  │ seuils révisés
+  base de données → analyse → action froide (semaines – années, sur le territoire)
+
+À documenter : propriétaire de chaque seuil, instance et périodicité de la
+revue froide, journal des déclenchements, décisions tracées.
+
+C3. Énergie : bilan sans câblage
 
   Production ──→ conversion et protections ──→ stockage protégé
                                                   │
@@ -91,163 +119,291 @@ C1. Énergie : bilan sans câblage
 simultané ; pertes ; saison défavorable ; protections ; personne qualifiée ;
 procédure d'arrêt et d'entretien.
 
-C2. Acquisition en lecture seule
+C4. Acquisition et transmission
 
-  Grandeur → capteur → acquisition → transport protégé → stockage
-                                                    ↓
-                              date, lieu, unité, qualité et autorisation
+  Grandeur → capteur → bus local → carte → radio → passerelle → réseau → base froide
+                                     ↓                 ↓
+                          horodatage, position,   tampon local,
+                          qualité, autorisation   reprise, chiffrement
 
-À documenter : position, intervalle, mesure de référence, valeurs absentes,
-droits d'accès et fréquence de vérification. La transmission réussie ne
-prouve pas l'exactitude de la mesure.
+À documenter : position et hauteur, intervalle, mesure de référence,
+valeurs absentes, portée mesurée, comportement en coupure, droits d'accès.
+La transmission réussie ne prouve pas l'exactitude de la mesure.
 
-C3. Chaîne d'action autorisée
+C5. Chaîne d'action autorisée
 
-  proposition du LLM → règles indépendantes → validation humaine
-                     → interface contrôlée → protection physique → action
+  sortie du modèle → trigger écrit → règles indépendantes → validation humaine si requise
+                   → interface contrôlée → protection physique → action → observation de l'effet
   anomalie → refus et état sûr spécifié par l'analyse de risques
 
 À documenter : action permise, limite, contrôle, autorité de validation,
-arrêt, panne de communication, reprise et preuve du test protégé. Le LLM ne
-dispose pas d'un accès direct à l'actionneur.
+arrêt, panne de communication, reprise et preuve du test protégé. Le
+modèle ne dispose pas d'un accès direct à l'actionneur.
 
-C4. Mobilier — emplacement de plan à établir
+C6. Objet et mobilier — emplacement de plan à établir
 
   Vue de dessus : [dimensions, circulation et accès]
-  Vue de face   : [hauteurs, assise et points de fixation]
-  Vue de côté   : [stabilité, supports et drainage]
+  Vue de face   : [hauteurs, assise, capteurs et points de fixation]
+  Vue de côté   : [stabilité, supports, drainage, panneau éventuel]
   Matériaux     : [provenance, état, traitement et entretien]
 
 [À ACTUALISER — plans cotés, calculs, autorisations, légendes et crédits.]
-[RÉSULTATS TOGO À INSÉRER] Plans réalisés, retours d'usage et contrôles,
+[RÉSULTATS TERRAIN À INSÉRER] Plans réalisés, retours d'usage et contrôles,
 uniquement après accord de publication.
 
-ANNEXE D — CODE, NOTEBOOKS ET DONNÉES
+ANNEXE D — CODE, WORKFLOWS ET DONNÉES
 
 Fiche de ressource
-Nom et fonction : [à compléter].
-Adresse ou lieu de conservation : [à compléter].
-Version exacte, date et responsable : [à compléter].
-Licence du code, du modèle et des données : [à vérifier séparément].
-Prérequis matériels et logiciels : [à compléter].
-Procédure de reproduction et paramètres : [à compléter].
-Jeux d'entraînement, validation et test : [versions et accès à compléter].
-Restrictions, risques, limites et contact : [à compléter].
+
+Nom et fonction : [à compléter]
+Nœud du workflow concerné : [acquisition / validation / filtrage / détection / trigger / action / stockage / synchronisation]
+Adresse ou lieu de conservation : [à compléter]
+Version exacte, date et responsable : [à compléter]
+Licence du code, du modèle et des données : [à vérifier séparément]
+Prérequis matériels et logiciels : [à compléter]
+Procédure de reproduction et paramètres : [à compléter]
+Jeux de référence, d'évaluation et périodes couvertes : [versions et accès à compléter]
+Restrictions, risques, limites et contact : [à compléter]
 
 Ne pas placer les mots de passe, clés ou données personnelles dans les
-notebooks ou les dépôts publics. Vérifier les droits avant toute
-redistribution. Un lien vers un dépôt ou un modèle ne confirme ni son
-maintien, ni sa licence future, ni son adéquation à une langue.
+workflows, les configurations de nœuds ou les dépôts publics. Vérifier les
+droits avant toute redistribution. Un lien vers un dépôt ou un modèle ne
+confirme ni son maintien, ni sa licence future, ni son adéquation au lieu.
 [À ACTUALISER — liens et identifiants réellement utilisés par le projet.]
 
 ANNEXE E — CHECK-LISTS
 
-Avant le lancement
-□ Le problème est formulé avec les personnes concernées.
-□ Une solution existante et une solution sans modèle ont été comparées.
-□ Les responsables, suppléants, budgets et critères d'arrêt sont connus.
-□ Les finalités et les droits des données ont été vérifiés.
-□ Les risques, les personnes absentes et les moyens de recours sont notés.
+Avant l'atelier
+□ Les cinq questions (Quoi, Pourquoi, Comment, Où, Quand) ont une réponse écrite.
+□ La situation vécue est documentée par une visite et quelques entretiens.
+□ Chaque colonne de la matrice et chaque ligne implicite sont représentées.
+□ Une décision est possible à la sortie : budget, autorisation, date de revue.
+
+À la sortie de l'atelier
+□ La boucle terrain est dessinée avec six maillons, chacun avec un responsable.
+□ La matrice des métiers est remplie ; les cases contestées ont un arbitrage daté.
+□ Chaud et froid sont séparés ; chaque seuil a un propriétaire.
+□ Au moins un chemin frugal et un chemin de gouvernance ont été comparés.
+□ La décision de passage est écrite et signée.
 
 Avant une collecte
 □ Les finalités et les bases légales sont explicitées.
-□ L'information est compréhensible dans les langues pertinentes.
-□ La rémunération et les conditions de refus sont annoncées.
+□ L'information est compréhensible et accessible aux personnes concernées.
+□ Le capteur retenu est le moins identifiant qui réponde à la question.
 □ L'accès, la conservation, le retrait et les limites sont documentés.
-□ Les autorisations distinctes de publication et d'entraînement sont traitées.
-
-Avant la mise à disposition d'un assistant
-□ Les documents sont autorisés et leur version est connue.
-□ Les utilisateurs n'accèdent qu'aux sources permises.
-□ Les réponses, citations et abstentions ont été évaluées.
-□ Une procédure de correction et de suspension est accessible.
-□ Les limites linguistiques et les usages exclus sont affichés.
 
 Avant une action physique
 □ L'analyse de risques et l'état sûr sont propres au procédé.
 □ Le modèle ne commande jamais directement l'équipement.
 □ Les règles et protections sont indépendantes du modèle.
-□ Une personne habilitée valide chaque activation.
+□ Une personne habilitée valide chaque activation à risque.
 □ Arrêt, panne, perte réseau et reprise sont testés en milieu protégé.
 □ L'installation et les contrôles sont confiés à des professionnels qualifiés.
+□ L'effet de l'action est observé par la chaîne ou par une personne.
 
-À chaque revue de maintenance
-□ Inventaire, responsables et contacts à jour.
-□ Sauvegarde restaurée à l'essai et accès vérifiés.
-□ Incidents, pièces et dépenses consignés.
-□ Documents, licences et logiciels revus.
-□ Procédure de mise hors service disponible.
+À chaque revue froide
+□ Journal des déclenchements et des actions consulté.
+□ Seuils confirmés ou révisés, avec motif et date.
+□ Plaintes, retours d'usage et fausses alertes examinés.
+□ Décision tracée : maintenir, modifier, étendre, retirer.
+□ Inventaire, responsables, sauvegardes et licences à jour.
 
-ANNEXE F — GABARITS DE GOUVERNANCE
+ANNEXE F — GABARITS
 
-Ces modèles doivent être adaptés et vérifiés au regard du droit applicable.
-Ils ne constituent pas un avis juridique et ne garantissent pas la validité
-d'une collecte ou d'une convention.
+Ces modèles doivent être adaptés et vérifiés au regard du droit
+applicable. Ils ne constituent pas un avis juridique et ne garantissent
+pas la validité d'une collecte ou d'une convention.
 
-F1. Charte communautaire
-Objet et territoire concernés : [à compléter].
-Finalités autorisées et exclues : [à compléter].
-Membres, représentation, durée des mandats et modalités de renouvellement :
-[à compléter].
-Décisions, quorum, traitement des désaccords et droit d'arrêt : [à compléter].
-Accès aux données, sécurité, partage et retrait : [à compléter].
-Rémunération, bénéfices, plaintes et communication : [à compléter].
-Procédure et date de révision : [à compléter].
-Validation et version : [à compléter].
+F1. Fiche de situation
 
-F2. Notice d'information et recueil du consentement, si approprié
-Responsable, contact et finalité : [à compléter].
-Contribution demandée et durée : [à compléter].
-Choix distincts pour consultation, publication, partage et entraînement :
-[à compléter ; ne pas présumer qu'un choix vaut pour les autres].
-Destinataires, conservation et transferts : [à compléter].
-Rémunération, risques, refus et modalités de retrait : [à compléter].
-Limites du retrait après publication ou entraînement : [à compléter].
-Langue, date, moyen de preuve et procédure adaptée : [à compléter].
-Faire valider la base légale et les modalités par un conseil compétent.
+Lieu : [à compléter]
+Personnes concernées : [à compléter]
+Situation vécue (une phrase, un moment, une gêne ou un risque) : [à compléter]
+Ce que l'on sait : [à compléter]
+Ce que l'on ignore (premières grandeurs à mesurer) : [à compléter]
+Question de service (sans composant) : [à compléter]
+Porte 1 franchie le : [à compléter]
 
-F3. Convention de partenariat
-Parties, représentants et contacts : [à compléter].
-Objet, activités, durée et zone : [à compléter].
-Ressources, dépenses, rémunérations et obligations : [à compléter].
-Droits sur les contributions, accès aux données et sécurité : [à compléter].
-Décisions, suivi, communication et traitement des différends : [à compléter].
-Fin de l'accord, restitution, conservation et sortie : [à compléter].
-Date, validation juridique et signatures : [à compléter].
+F2. Fiche de maillon
+
+Maillon : [énergie / capteur / transmission / modèle / trigger / action]
+Responsable : [à désigner]
+Spécification retenue (option de la matrice morphologique) : [à compléter]
+Grandeur de référence (watts, incertitude, portée, erreur, délai, effet) : [à compléter]
+Mode de défaillance et conduite à tenir : [à compléter]
+Test prévu (protocole, date, personnes) : [à compléter]
+Résultat observé : [RÉSULTATS TERRAIN À INSÉRER]
+Date de revue : [à définir]
+
+F3. Registre des triggers
+
+Identifiant | Condition | Hystérésis | Persistance | Fenêtre | Combinaison | Destination | Propriétaire et revue
+[ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+[ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+[ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+
+F4. Fiche de décision de passage
+
+Atelier et date : [à compléter]
+Chemin morphologique retenu : [à compléter]
+Décision : prototype oui / non / sous conditions
+Conditions : [à compléter]
+Budget d'essai : [À CONFIRMER]
+Date de revue : [à définir]
+Décideur, signature : [à compléter]
+
+F5. Charte de gouvernance des données du territoire
+
+Objet et territoire concernés : [à compléter]
+Finalités autorisées et exclues : [à compléter]
+Membres, représentation et instance de revue froide : [à compléter]
+Décisions, quorum, traitement des désaccords et droit d'arrêt : [à compléter]
+Accès aux données, format ouvert, export, sécurité et retrait : [à compléter]
+Information du public, plaintes et communication : [à compléter]
+Procédure et date de révision : [à compléter]
+Validation et version : [à compléter]
+
+F6. Convention de partenariat
+
+Parties, représentants et contacts : [à compléter]
+Objet, activités, durée et zone : [à compléter]
+Ressources, dépenses, rémunérations et obligations : [à compléter]
+Propriété des nœuds, des données et de la base froide : [à compléter]
+Décisions, suivi, communication et traitement des différends : [à compléter]
+Fin de l'accord, restitution, retrait des nœuds et sortie : [à compléter]
+Date, validation juridique et signatures : [à compléter]
 
 ANNEXE G — GLOSSAIRE
 
 Actionneur : dispositif transformant une commande en effet physique.
-Adapter : ensemble de paramètres supplémentaires servant à adapter un modèle.
+Action chaude : action déclenchée sur le lieu, en secondes ou en minutes,
+par un trigger écrit à l'avance : voyant, notification, actuation bornée.
+Action froide : décision lente prise par des personnes après analyse des
+séries : aménagement, politique, organisation, retrait.
 Anonymisation : traitement visant à empêcher l'identification ; son
 efficacité dépend du contexte et ne peut pas être simplement présumée.
 BMS : système de gestion d'une batterie ; il ne remplace pas toutes les
 protections ni l'expertise d'installation.
-Corpus : ensemble organisé de documents ou de données linguistiques.
+Boucle chaude : chaîne donnée fraîche → trigger immédiat → action chaude,
+qui fonctionne sans réseau distant.
+Boucle froide : chaîne stockage structuré → analyse historique et spatiale
+→ action froide, qui gouverne les seuils de la boucle chaude.
+Boucle terrain : chaîne Énergie → Capteur → Transmission → Modèle →
+Trigger → Action, refermée par l'observation de l'effet.
+Bus local : liaison filaire courte entre capteurs et carte (I2C, SPI, UART,
+RS-485, 1-Wire).
+Carte de maillon : carte d'atelier portant une option pour un maillon et,
+au verso, ses questions de vérification.
+Chemin morphologique : solution obtenue en prenant une option par ligne de
+la matrice morphologique.
 Edge : calcul réalisé près du lieu de collecte ou d'utilisation.
 État sûr : comportement défini par une analyse des risques pour un procédé.
-LLM : modèle de langage capable de générer ou transformer du texte.
-LoRA : adaptation d'un modèle par l'apprentissage de matrices de faible
-rang, sans réentraîner tous ses paramètres. À distinguer de LoRa, la radio.
-LoRa : technologie radio longue portée ; ne décrit pas à elle seule toute
-une architecture réseau.
+Fiche de maillon : document d'une page qui suit un maillon du prototype
+au déploiement : responsable, spécification, grandeur, défaillance, test.
+Hystérésis : écart entre la valeur de déclenchement et la valeur de retour
+à la normale, qui évite le battement d'un trigger.
+LoRa : technologie radio longue portée bas débit ; ne décrit pas à elle
+seule toute une architecture réseau.
+Matrice morphologique : tableau des options par maillon, servant à
+générer et comparer des chemins ; héritée de l'analyse morphologique.
+Matrice sectorielle : remplissage type de la boucle terrain pour un
+secteur donné, à utiliser comme cartes de départ.
+Matrice transversale : grille six maillons × trois métiers (électronique,
+software, design) remplie en atelier.
+Modèle : tout traitement qui transforme des mesures en information :
+filtrage, détection, prévision, corrélation.
 MQTT : protocole de publication et d'abonnement à des messages.
+Passerelle : équipement de proximité qui reçoit les nœuds par radio,
+filtre, déclenche, stocke en tampon et synchronise vers la base froide.
+Persistance : durée minimale pendant laquelle une condition doit être
+vraie avant qu'un trigger se déclenche.
 PM2.5 : particules en suspension de diamètre aérodynamique jusqu'à 2,5 µm.
-QLoRA : méthode d'adaptation utilisant une base quantifiée et des adapters.
-Quantification : représentation numérique moins précise de paramètres.
-RAG : recherche de sources pertinentes suivie d'une génération contextualisée.
-RAG spatial : recherche contextualisée par des critères de lieu, de temps
-et de provenance ; elle ne rend pas une observation plus certaine.
-Souveraineté progressive : capacité construite dans la durée à décider des
-outils, des données, de l'architecture et de leur gouvernance.
-Traçabilité : possibilité de relier une donnée ou une décision à son origine
-et aux opérations qu'elle a subies.
+Porte de décision : question posée à la fin d'une séquence d'atelier ; on
+ne passe pas tant qu'elle n'a pas de réponse.
+Propriétaire de seuil : personne ou instance qui fixe et révise un seuil
+de trigger, à date fixée.
+Push : étage de transmission qui porte un événement jusqu'à une personne
+ou un système tiers.
+Question de service : formulation, sans composant, de ce que le système
+doit permettre, pour qui, et de ce qui changera.
+Situation vécue : phrase d'entrée de la méthode : un lieu, des personnes,
+un moment, une gêne ou un risque.
+Synchronisation différée : remontée des données par paquets, quand le lien
+existe, acceptée par la boucle froide.
+Traçabilité : possibilité de relier une donnée ou une décision à son
+origine et aux opérations qu'elle a subies.
+Trigger : règle écrite qui transforme une sortie de modèle en événement :
+condition, hystérésis, persistance, fenêtre, combinaison, destination.
+Workflow orienté nœuds : pipeline de traitement composé de nœuds typés et
+versionnés, lisible par un non-développeur.
 
-ANNEXE H — RESSOURCES ET BIBLIOGRAPHIE
+ANNEXE H — BIBLIOGRAPHIE ET SOURCES MÉTHODOLOGIQUES
 
-Les ressources suivantes constituent des points de départ, non une
-certification du projet. Vérifier les versions, licences et conditions
-d'accès à la date de chaque utilisation.
+La méthode Spatial Intelligence s'appuie sur des fondements théoriques et
+pratiques que cette section cite et situe. Chaque référence est suivie de
+ce qu'elle apporte à la méthode. Les éditions et traductions disponibles
+varient ; vérifier l'édition consultée au moment de citer.
+
+Fondements théoriques
+
+• Herbert A. Simon, The Sciences of the Artificial, MIT Press, 1969
+  (rééditions 1981, 1996). Sciences de la conception et systèmes
+  complexes : l'artefact comme interface entre un environnement intérieur
+  et un environnement extérieur ; la conception comme recherche sous
+  contraintes ; la hiérarchie des systèmes. Fonde l'idée que la boucle
+  terrain est un artefact à concevoir, pas un assemblage à acheter.
+• Donella H. Meadows, Thinking in Systems: A Primer, Chelsea Green, 2008.
+  Boucles de rétroaction, délais et gouvernance systémique : les stocks,
+  les flux, les boucles de renforcement et d'équilibrage, les délais qui
+  font osciller un système, les points de levier. Fonde la double
+  temporalité, la flèche de retour de la boucle terrain et la gouvernance
+  des seuils par la boucle froide.
+• Fritz Zwicky, Discovery, Invention, Research through the Morphological
+  Approach, Macmillan, 1969. Analyse morphologique et matrices
+  combinatoires d'ingénierie : décomposer un problème en paramètres,
+  lister les options de chacun, explorer systématiquement les
+  combinaisons. Fonde la matrice morphologique de l'atelier et la
+  comparaison de chemins frugaux et de gouvernance.
+• Mark Weiser, « The Computer for the 21st Century », Scientific American,
+  vol. 265, n° 3, septembre 1991. Informatique ubiquitaire et intelligence
+  située dans l'espace physique : la technologie la plus profonde est
+  celle qui disparaît dans le tissu de la vie quotidienne. Fonde le
+  caractère « situé » de la méthode et la place du design dans la matrice
+  transversale.
+
+Conception centrée humain et innovation frugale
+
+• Tim Brown (avec Barry Katz), Change by Design: How Design Thinking
+  Transforms Organizations and Inspires Innovation, Harper Business, 2009
+  (édition révisée 2019). Design Thinking et co-conception centrée
+  humain : inspiration, idéation, implémentation ; empathie, prototypage
+  rapide, test avec les personnes. Fonde la séquence d'ancrage, la règle
+  « le lieu d'abord » et la place des usagers dans la validation des
+  lignes de la matrice.
+• Navi Radjou, Jaideep Prabhu et Simone Ahuja, Jugaad Innovation: Think
+  Frugal, Be Flexible, Generate Breakthrough Growth, Jossey-Bass, 2012.
+  Ingénierie frugale et déploiement sous contraintes : chercher
+  l'opportunité dans l'adversité, faire plus avec moins, penser et agir
+  de façon flexible, rester simple, inclure la marge, suivre son cœur.
+  Fonde le déploiement frugal, les composants remplaçables et la
+  responsabilité locale.
+
+Boîtes à outils IoT et design ouvertes
+
+• Simone Mora, Francesco Gianni et Monica Divitini, « Tiles: A
+  Card-based Ideation Toolkit for the Internet of Things », Proceedings
+  of the 2017 Conference on Designing Interactive Systems (DIS '17), ACM,
+  2017. Tiles IoT Inventor Toolkit : cartes d'idéation pour objets
+  connectés, dont les familles Capteur, Trigger et Action, et un plateau
+  de jeu guidant l'atelier. Filiation directe des cartes de maillon ; la
+  méthode ajoute Énergie, Transmission et Modèle pour obtenir la chaîne
+  complète, et la grille chaud / froid.
+• IoT Design Kit, boîte à outils ouverte de conception d'objets connectés
+  par cartes (capteurs, déclencheurs, actions, contraintes). Filiation
+  pour la mécanique d'atelier par cartes et pour la carte Contrainte.
+  [À ACTUALISER — édition, auteurs et adresse de la version consultée.]
+
+Références complémentaires utilisées dans les parties C et E
 
 • NIST, AI Risk Management Framework :
   https://www.nist.gov/itl/ai-risk-management-framework
@@ -255,42 +411,23 @@ d'accès à la date de chaque utilisation.
   https://www.unesco.org/en/artificial-intelligence/recommendation-ethics
 • Gebru et al., Datasheets for Datasets :
   https://arxiv.org/abs/1803.09010
-• Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive
-  NLP Tasks (2020) — principe du RAG :
-  https://arxiv.org/abs/2005.11401
-• Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021) —
-  adaptation par paramètres de faible rang :
-  https://arxiv.org/abs/2106.09685
-• Dettmers et al., QLoRA :
-  https://arxiv.org/abs/2305.14314
 • Mitchell et al., Model Cards for Model Reporting (2019) — documentation
   des usages, des limites et de l'évaluation des modèles :
   https://arxiv.org/abs/1810.03993
-• FLORES, ressource d'évaluation multilingue :
-  https://github.com/facebookresearch/flores
-  Le dépôt indique ne plus être mis à jour et renvoie vers l'Open Language
-  Data Initiative pour les versions plus récentes. Vérifier la version, les
-  langues et les conditions du jeu retenu avant toute comparaison.
 • OMS, pollution de l'air :
   https://www.who.int/health-topics/air-pollution
 • OpenStreetMap, données contributives, attribution et licence ODbL :
   https://www.openstreetmap.org/copyright
-• Humanitarian OpenStreetMap Team, LearnOSM — guides de cartographie :
-  https://learnosm.org/
 • QGIS, documentation du système d'information géographique :
   https://docs.qgis.org/
 • Open Data Kit, documentation de collecte de données :
   https://docs.getodk.org/
-• Sutton et Barto, Reinforcement Learning: An Introduction :
-  http://incompleteideas.net/book/the-book-2nd.html
-  Référence théorique ; elle ne remplace pas l'évaluation de sécurité,
-  l'expertise métier ou la gouvernance d'une décision publique.
 
-[À ACTUALISER — références officielles applicables au Togo, sources
-primaires WoeLab et HubCity, licences et références effectivement utilisées.]
-Cette bibliographie est un point de départ à compléter selon les sources
-effectivement utilisées ; elle ne prouve pas les résultats du projet. Chaque
-résultat de terrain doit renvoyer à une preuve autorisée.
+[À ACTUALISER — références réglementaires applicables au territoire,
+normes de sécurité électrique et de sûreté concernées, licences et
+références effectivement utilisées.] Cette bibliographie situe la
+méthode ; elle ne prouve pas les résultats d'un projet. Chaque résultat
+de terrain doit renvoyer à une preuve autorisée.
 
 REGISTRE DE SUIVI DES PASSAGES ÉVOLUTIFS
 
@@ -299,33 +436,23 @@ texte indiquent l'endroit exact à reprendre. Une notification ne se réduit
 pas à supprimer un crochet : elle déclenche une décision documentée.
 
 Sujet | Où chercher | Déclencheur | Responsable à désigner | Preuve attendue
-Partenaires et gouvernance | Introduction, 2, 4, 18, F |
-  signature ou changement d'accord | [à désigner] | convention et validation.
-Budget et matériel | 3, 5, 6, B | devis, achat, panne ou changement de prix |
-  [à désigner] | devis daté, facture ou relevé autorisé.
-Énergie et disponibilité | 5, 6, A | fin d'une campagne ou panne |
-  [à désigner] | protocole, mesures et conditions.
-Corpus et langues | 7 à 10, D, F | collecte, correction ou retrait |
-  [à désigner] | registre de droits et bilan anonymisé.
-Modèle et évaluation | 9, 10, D | nouveau modèle, test ou licence |
-  [à désigner] | version, partitions, résultats et avis des locuteurs.
-Capteurs et aménagement | 11 à 13, C | installation, mesure ou changement |
-  [à désigner] | autorisation, méthode, séries et incertitudes.
-Sécurité et action | 14, 15, C, E | modification ou essai de dispositif |
-  [à désigner] | analyse de risques et validation qualifiée.
-Maintenance et réplication | 16 à 18, A | incident, revue ou nouveau site |
-  [à désigner] | journal, budget et décision locale.
-Droit, licences et sources | 4, D, F, H | revue périodique ou changement |
-  [à désigner] | texte applicable et avis compétent datés.
+Ateliers et décisions de passage | 5 à 7, F | atelier tenu, décision prise | [à désigner] | fiches signées, compte rendu
+Énergie et calcul | 8, 9, B, C | fin d'une campagne ou panne | [à désigner] | protocole, mesures et conditions
+Capteurs, transmission, modèles, triggers | 10, 11, C, D | installation, mesure, changement de seuil | [à désigner] | autorisation, méthode, séries, registre des triggers
+Sécurité et action | 12, 13, C, E | modification ou essai de dispositif | [à désigner] | analyse de risques et validation qualifiée
+Cas sectoriels | 14 à 18 | nouveau site, nouvelle saison | [à désigner] | résultats de terrain autorisés
+Équipe, budget, partenaires | 19, 20, A, B, F | signature, devis, achat, changement | [à désigner] | convention, devis daté, facture
+Droit, licences et sources | 21, D, F, H | revue périodique ou changement | [à désigner] | texte applicable et avis compétent datés
+Maintenance et réplication | 22 à 24, A | incident, revue ou nouveau site | [à désigner] | journal, budget et décision locale
 
 Procédure de mise à jour
 1. Rechercher les expressions « À ACTUALISER », « À CONFIRMER » et
-   « RÉSULTATS TOGO À INSÉRER » dans tous les fichiers du livre.
+   « RÉSULTATS TERRAIN À INSÉRER » dans tous les fichiers du livre.
 2. Identifier un responsable, une échéance ou un événement déclencheur
    et une preuve pour chaque repère ; consigner les décisions dans le
    registre local du projet sans y publier de données personnelles.
-3. Vérifier les droits de citation, les variantes linguistiques et la
-   confidentialité. Présenter les résultats négatifs et les incertitudes.
+3. Vérifier les droits de citation et la confidentialité. Présenter les
+   résultats négatifs et les incertitudes.
 4. Faire relire le passage par les personnes compétentes et concernées.
    Enregistrer la date, la version de la source et la décision.
 5. Remplacer le repère par le texte validé ; si la preuve manque, conserver

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the French Communalis field-book PDF from its editable text sources."""
+"""Build the PDF of « Penser l'Espace, Déployer le Réel » from its text sources."""
 
 from __future__ import annotations
 
@@ -34,41 +34,45 @@ from reportlab.platypus.flowables import DocIf
 from reportlab.platypus.tableofcontents import TableOfContents
 
 ROOT = Path(__file__).resolve().parent
+BOOK_TITLE = "PENSER L'ESPACE, DÉPLOYER LE RÉEL"
+BOOK_SUBTITLE = (
+    "La méthode Spatial Intelligence : "
+    "de l'atelier collaboratif au déploiement terrain"
+)
+BOOK_AUTHOR = "Loïc Lauréote"
 PRODUCT_SOURCES = (
     "Livre_Introduction.txt",
-    "Livre_Parcours_Produit.txt",
-)
-TECHNICAL_SOURCES = (
     "Livre_Partie_A.txt",
     "Livre_Partie_B.txt",
+)
+TECHNICAL_SOURCES = (
     "Livre_Partie_C.txt",
     "Livre_Partie_D.txt",
     "Livre_Partie_E.txt",
-    "Livre_Partie_F.txt",
 )
 ANNEX_SOURCES = (
     "Livre_Annexes.txt",
 )
 SOURCES = PRODUCT_SOURCES + TECHNICAL_SOURCES + ANNEX_SOURCES
 PLACEHOLDER = re.compile(
-    r"\[(?:À ACTUALISER|À CONFIRMER|RÉSULTATS TOGO À INSÉRER|"
+    r"\[(?:À ACTUALISER|À CONFIRMER|RÉSULTATS TERRAIN À INSÉRER|"
     r"à compléter|à remplir|à désigner)[^]]*\]",
     re.IGNORECASE,
 )
 HINT = re.compile(r"\[[^]]*\]")
 HEADING = re.compile(
-    r"^(?:PARTIE [A-F]\b|PARCOURS PRODUIT\b|CHAPITRE (?:P\d+|\d+)\b|ANNEXE [A-H]\b|"
+    r"^(?:PARTIE [A-E]\b|CHAPITRE \d+\b|ANNEXE [A-H]\b|"
     r"INTRODUCTION\b|AVANT-PROPOS\b|MODE D'EMPLOI\b|"
     r"ANNEXES\b|REGISTRE DE SUIVI\b|STATUT ET MODE D'EMPLOI\b|"
     r"PLAN DU LIVRE\b|POUR ALLER PLUS LOIN\b|AVANT DE PASSER AU PROTOTYPE\b)"
 )
-PART_HEADING = re.compile(r"^(PARTIE [A-F]\b|PARCOURS PRODUIT\b|ANNEXES\b)")
-CHAPTER_HEADING = re.compile(r"^(CHAPITRE (?:P\d+|\d+)\b|ANNEXE [A-H]\b)")
+PART_HEADING = re.compile(r"^(PARTIE [A-E]\b|ANNEXES\b)")
+CHAPTER_HEADING = re.compile(r"^(CHAPITRE \d+\b|ANNEXE [A-H]\b)")
 UNNUMBERED_CHAPTER = re.compile(
     r"^(INTRODUCTION\b|AVANT-PROPOS\b|MODE D'EMPLOI\b|"
-    r"STATUT ET MODE D'EMPLOI\b|REGISTRE DE SUIVI\b)"
+    r"STATUT ET MODE D'EMPLOI\b|REGISTRE DE SUIVI\b|PLAN DU LIVRE\b)"
 )
-NUMBERED_SECTION = re.compile(r"^(P?\d+(?:\.\d+)+)\s*(?:[—–-]\s*|\s)(\S.*)$")
+NUMBERED_SECTION = re.compile(r"^(\d+(?:\.\d+)+)\s*(?:[—–-]\s*|\s)(\S.*)$")
 CAPTION = re.compile(
     r"^(TABLEAU|Tableau|SCHÉMA|Schéma|FIGURE|Figure)\s+([\w.]+)\s*[—–-]\s*(.+)$"
 )
@@ -101,31 +105,31 @@ NOTE_TEXT = "#8A4512"
 
 def register_fonts() -> None:
     fonts = {
-        "Communalis": "FreeSerif.ttf",
-        "Communalis-Bold": "FreeSerifBold.ttf",
-        "Communalis-Italic": "FreeSerifItalic.ttf",
-        "Communalis-BoldItalic": "FreeSerifBoldItalic.ttf",
-        "Communalis-Sans": "FreeSans.ttf",
-        "Communalis-SansBold": "FreeSansBold.ttf",
-        "Communalis-SansItalic": "FreeSansOblique.ttf",
-        "Communalis-SansBoldItalic": "FreeSansBoldOblique.ttf",
-        "Communalis-Mono": "FreeMono.ttf",
+        "Book": "FreeSerif.ttf",
+        "Book-Bold": "FreeSerifBold.ttf",
+        "Book-Italic": "FreeSerifItalic.ttf",
+        "Book-BoldItalic": "FreeSerifBoldItalic.ttf",
+        "Book-Sans": "FreeSans.ttf",
+        "Book-SansBold": "FreeSansBold.ttf",
+        "Book-SansItalic": "FreeSansOblique.ttf",
+        "Book-SansBoldItalic": "FreeSansBoldOblique.ttf",
+        "Book-Mono": "FreeMono.ttf",
     }
     for name, filename in fonts.items():
         pdfmetrics.registerFont(TTFont(name, str(FONT_DIR / filename)))
     pdfmetrics.registerFontFamily(
-        "Communalis",
-        normal="Communalis",
-        bold="Communalis-Bold",
-        italic="Communalis-Italic",
-        boldItalic="Communalis-BoldItalic",
+        "Book",
+        normal="Book",
+        bold="Book-Bold",
+        italic="Book-Italic",
+        boldItalic="Book-BoldItalic",
     )
     pdfmetrics.registerFontFamily(
-        "Communalis-Sans",
-        normal="Communalis-Sans",
-        bold="Communalis-SansBold",
-        italic="Communalis-SansItalic",
-        boldItalic="Communalis-SansBoldItalic",
+        "Book-Sans",
+        normal="Book-Sans",
+        bold="Book-SansBold",
+        italic="Book-SansItalic",
+        boldItalic="Book-SansBoldItalic",
     )
 
 
@@ -141,7 +145,7 @@ def styles() -> dict[str, ParagraphStyle]:
     hyphenation = hyphenation_language()
     body = ParagraphStyle(
         "BookBody",
-        fontName="Communalis",
+        fontName="Book",
         fontSize=10.8,
         leading=15.2,
         textColor=INK,
@@ -164,7 +168,7 @@ def styles() -> dict[str, ParagraphStyle]:
             leftIndent=15,
             bulletIndent=4,
             spaceAfter=3.5,
-            bulletFontName="Communalis-SansBold",
+            bulletFontName="Book-SansBold",
             bulletFontSize=9.5,
             bulletColor=ACCENT,
         ),
@@ -174,7 +178,7 @@ def styles() -> dict[str, ParagraphStyle]:
             leftIndent=19,
             bulletIndent=2,
             spaceAfter=4,
-            bulletFontName="Communalis-Sans",
+            bulletFontName="Book-Sans",
             bulletFontSize=13,
             bulletColor=TEAL,
             alignment=TA_LEFT,
@@ -185,27 +189,27 @@ def styles() -> dict[str, ParagraphStyle]:
             leftIndent=19,
             bulletIndent=0,
             spaceAfter=4,
-            bulletFontName="Communalis-SansBold",
+            bulletFontName="Book-SansBold",
             bulletFontSize=9.8,
             bulletColor=ACCENT,
         ),
         "title": ParagraphStyle(
             "BookTitle",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=40,
             leading=46,
             textColor=colors.white,
         ),
         "subtitle": ParagraphStyle(
             "BookSubtitle",
-            fontName="Communalis-Sans",
+            fontName="Book-Sans",
             fontSize=17,
             leading=23,
             textColor=colors.white,
         ),
         "part": ParagraphStyle(
             "PartHeading",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=25,
             leading=31,
             textColor=colors.white,
@@ -214,7 +218,7 @@ def styles() -> dict[str, ParagraphStyle]:
         ),
         "chapter": ParagraphStyle(
             "ChapterHeading",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=18.5,
             leading=24,
             textColor=TEAL,
@@ -224,7 +228,7 @@ def styles() -> dict[str, ParagraphStyle]:
         ),
         "subheading": ParagraphStyle(
             "SubHeading",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=12.6,
             leading=16.5,
             textColor=TEAL,
@@ -234,7 +238,7 @@ def styles() -> dict[str, ParagraphStyle]:
         ),
         "label": ParagraphStyle(
             "Label",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=10.2,
             leading=13.5,
             textColor=TEAL_MID,
@@ -244,7 +248,7 @@ def styles() -> dict[str, ParagraphStyle]:
         ),
         "caption": ParagraphStyle(
             "Caption",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=9.6,
             leading=12.5,
             textColor=TEAL,
@@ -273,7 +277,7 @@ def styles() -> dict[str, ParagraphStyle]:
         ),
         "small": ParagraphStyle(
             "SmallNote",
-            fontName="Communalis-Sans",
+            fontName="Book-Sans",
             fontSize=9,
             leading=12.5,
             textColor=MUTED,
@@ -281,7 +285,7 @@ def styles() -> dict[str, ParagraphStyle]:
         ),
         "cell": ParagraphStyle(
             "TableCell",
-            fontName="Communalis",
+            fontName="Book",
             fontSize=9.6,
             leading=12.6,
             textColor=INK,
@@ -290,21 +294,21 @@ def styles() -> dict[str, ParagraphStyle]:
         ),
         "cell_head": ParagraphStyle(
             "TableHead",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=8.8,
             leading=11.5,
             textColor=colors.white,
         ),
         "cell_label": ParagraphStyle(
             "TableLabel",
-            fontName="Communalis-SansBold",
+            fontName="Book-SansBold",
             fontSize=8.8,
             leading=11.8,
             textColor=TEAL,
         ),
         "cell_hint": ParagraphStyle(
             "TableHint",
-            fontName="Communalis-Italic",
+            fontName="Book-Italic",
             fontSize=8.6,
             leading=11.2,
             textColor=MUTED,
@@ -413,19 +417,19 @@ class BookHeading(Paragraph):
             markup = ""
             if self.label:
                 markup += (
-                    f'<font name="Communalis-SansBold" size="11" '
+                    f'<font name="Book-SansBold" size="11" '
                     f'color="#F3B58C">{escape(self.label)}</font><br/>'
                 )
             markup += title
             if self.subtitle:
                 markup += (
-                    f'<br/><font name="Communalis-SansItalic" size="13" '
+                    f'<br/><font name="Book-SansItalic" size="13" '
                     f'color="#D6E6E9">{escape(self.subtitle)}</font>'
                 )
             return markup
         if self.kind == "chapter" and self.label:
             return (
-                f'<font name="Communalis-SansBold" size="10.5" color="#C2622A">'
+                f'<font name="Book-SansBold" size="10.5" color="#C2622A">'
                 f"{escape(self.label)}</font><br/>{title}"
             )
         if self.kind == "subheading":
@@ -460,7 +464,7 @@ class BookHeading(Paragraph):
             letter = re.search(r"PARTIE ([A-F])", self.label)
             if letter:
                 canvas.setFillColor(colors.HexColor("#1F5C6A"))
-                canvas.setFont("Communalis-SansBold", 150)
+                canvas.setFont("Book-SansBold", 150)
                 canvas.drawRightString(PAGE_WIDTH - 12 * mm, y + 10 * mm,
                                        letter.group(1))
             canvas.restoreState()
@@ -482,7 +486,7 @@ class BookHeading(Paragraph):
 
 def make_heading(stripped: str, style: dict[str, ParagraphStyle],
                  subtitle: str = "") -> BookHeading:
-    text = re.sub(r"^COMMUNALIS\s+[—–-]\s+", "", stripped)
+    text = re.sub(r"^PENSER L'ESPACE, DÉPLOYER LE RÉEL\s+[—–-]\s+", "", stripped)
     if PART_HEADING.match(text):
         label, title = split_title(text)
         if text.startswith("ANNEXES"):
@@ -520,6 +524,30 @@ def column_widths(rows: list[list[str]], available_width: float) -> list[float]:
     return [width * scale for width in widths]
 
 
+def is_blank_grid(rows: list[list[str]]) -> bool:
+    """True for fill-in tables whose data cells are empty or bracketed blanks."""
+    return len(rows) > 1 and all(
+        not re.sub(r"[\[\]\s]", "", cell) for row in rows[1:] for cell in row[1:]
+    )
+
+
+def renders_as_grid(rows: list[list[str]]) -> bool:
+    """Decide whether a source table keeps its columns or becomes records.
+
+    Narrow tables and compact matrices stay as grids; wide tables with long
+    prose cells are rendered as labelled records so the columns stay legible.
+    """
+    col_count = max(map(len, rows))
+    if col_count <= 3:
+        return True
+    if is_blank_grid(rows):
+        return True
+    longest = max(len(cell) for row in rows for cell in row)
+    if col_count <= 6 and longest <= 50:
+        return True
+    return col_count == 4 and longest <= 140
+
+
 def build_table(lines: list[str], available_width: float) -> Table:
     style = styles()
     rows: list[list[str]] = []
@@ -555,10 +583,7 @@ def build_table(lines: list[str], available_width: float) -> Table:
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
     ]
     row_heights: list[float | None] = []
-    blank_grid = col_count > 3 and len(rows) > 1 and all(
-        not re.sub(r"[\[\]\s]", "", cell) for row in rows[1:] for cell in row[1:]
-    )
-    if col_count > 3 and not blank_grid:
+    if not renders_as_grid(rows):
         headers, *data = rows
         # Wide source tables become labelled records instead of tiny columns.
         rendered: list[list[Paragraph | str]] = []
@@ -594,7 +619,7 @@ def build_table(lines: list[str], available_width: float) -> Table:
             rendered.append(cells)
             row_heights.append(10 * mm if not any(cells[1:]) else None)
         widths = column_widths(rows, available_width)
-        if blank_grid:
+        if col_count > 3 and is_blank_grid(rows):
             first = available_width * 0.24
             other = (available_width - first) / (col_count - 1)
             widths = [first] + [other] * (col_count - 1)
@@ -650,7 +675,7 @@ def build_form(fields: list[tuple[str, str]], width: float,
 
 def build_box(title: str, content: list[Flowable], width: float) -> Table:
     caption = ParagraphStyle(
-        "BoxTitle", fontName="Communalis-SansBold", fontSize=9.8, leading=13,
+        "BoxTitle", fontName="Book-SansBold", fontSize=9.8, leading=13,
         textColor=TEAL, spaceAfter=4,
     )
     table = Table([[[Paragraph(paragraph_markup(title), caption), *content]]],
@@ -679,7 +704,7 @@ def build_diagram(lines: list[str], width: float) -> list[Flowable]:
             "\n".join(diagram),
             ParagraphStyle(
                 "Diagram",
-                fontName="Communalis-Mono",
+                fontName="Book-Mono",
                 fontSize=font_size,
                 leading=leading,
                 leftIndent=8,
@@ -708,7 +733,7 @@ def caption_paragraph(match: re.Match[str], style: dict[str, ParagraphStyle]) ->
 def strip_preamble(lines: list[str]) -> list[str]:
     """Drop the repeated manuscript title block at the start of a source file."""
     first = next((line.strip() for line in lines if line.strip()), "")
-    if first != "COMMUNALIS":
+    if first != BOOK_TITLE:
         return lines
     for index, line in enumerate(lines):
         if HEADING.match(line.strip()):
@@ -853,7 +878,7 @@ def parse_lines(lines: list[str], style: dict[str, ParagraphStyle],
             continue
         underlined = bool(re.fullmatch(r"[-=]{3,}", next_line(index).strip()))
         if not paragraph and (is_heading(stripped) or underlined):
-            text = re.sub(r"^COMMUNALIS\s+[—–-]\s+", "", stripped)
+            text = re.sub(r"^PENSER L'ESPACE, DÉPLOYER LE RÉEL\s+[—–-]\s+", "", stripped)
             subtitle, consumed = "", index + 1
             if PART_HEADING.match(text):
                 subtitle, consumed = part_subtitle(lines, consumed)
@@ -963,7 +988,7 @@ def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
         radius = (30 + step * 14) * mm
         canvas.circle(PAGE_WIDTH + 5 * mm, PAGE_HEIGHT - 10 * mm, radius, stroke=1, fill=0)
     canvas.setFillColor(ACCENT_SOFT)
-    canvas.setFont("Communalis-SansBold", 10)
+    canvas.setFont("Book-SansBold", 10)
     canvas.drawString(24 * mm, PAGE_HEIGHT - 34 * mm, cover["label"])
     y = PAGE_HEIGHT - 70 * mm
     for key in ("title", "subtitle"):
@@ -972,7 +997,7 @@ def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
         paragraph.drawOn(canvas, 24 * mm, y - height)
         y -= height + 8 * mm
     canvas.setFillColor(TEAL)
-    canvas.setFont("Communalis-SansBold", 13)
+    canvas.setFont("Book-SansBold", 13)
     canvas.drawString(24 * mm, PAGE_HEIGHT * 0.36 - 20 * mm, cover["place"])
     note = Paragraph(cover["note"], ParagraphStyle(
         "CoverNote", parent=style["small"], fontSize=10, leading=14.5,
@@ -983,8 +1008,8 @@ def draw_cover(canvas: Canvas, doc: BookDocTemplate) -> None:
     canvas.setLineWidth(0.5)
     canvas.line(24 * mm, 26 * mm, PAGE_WIDTH - 24 * mm, 26 * mm)
     canvas.setFillColor(MUTED)
-    canvas.setFont("Communalis-Sans", 9)
-    canvas.drawString(24 * mm, 19 * mm, "Projet Communalis")
+    canvas.setFont("Book-Sans", 9)
+    canvas.drawString(24 * mm, 19 * mm, BOOK_AUTHOR)
     canvas.drawRightString(PAGE_WIDTH - 24 * mm, 19 * mm, cover["edition"])
     canvas.restoreState()
 
@@ -1010,7 +1035,7 @@ def finish_page(canvas: Canvas, doc: BookDocTemplate) -> None:
     canvas.saveState()
     odd = doc.page % 2 == 1
     if not doc._opening_page and (doc.current_part or doc.current_chapter):
-        font, size = "Communalis-Sans", 7.6
+        font, size = "Book-Sans", 7.6
         canvas.setFont(font, size)
         canvas.setFillColor(MUTED)
         header_y = PAGE_HEIGHT - 14 * mm
@@ -1027,9 +1052,9 @@ def finish_page(canvas: Canvas, doc: BookDocTemplate) -> None:
         canvas.line(MARGIN_X, header_y - 2.6 * mm, PAGE_WIDTH - MARGIN_X,
                     header_y - 2.6 * mm)
     footer_y = 11 * mm
-    canvas.setFont("Communalis-SansBold", 9)
+    canvas.setFont("Book-SansBold", 9)
     canvas.setFillColor(TEAL)
-    title_font = "Communalis-Sans"
+    title_font = "Book-Sans"
     if odd:
         canvas.drawRightString(PAGE_WIDTH - MARGIN_X, footer_y, str(doc.page))
         canvas.setFont(title_font, 7.6)
@@ -1049,7 +1074,7 @@ def finish_page(canvas: Canvas, doc: BookDocTemplate) -> None:
 
 def front_matter(style: dict[str, ParagraphStyle]) -> list[Flowable]:
     legend = [
-        ("[RÉSULTATS TOGO À INSÉRER]",
+        ("[RÉSULTATS TERRAIN À INSÉRER]",
          "Observations, mesures, dates, lieux autorisés, protocole, effectifs, "
          "limites et preuve de publication à fournir par l'équipe du projet."),
         ("[À ACTUALISER]",
@@ -1085,8 +1110,8 @@ def front_matter(style: dict[str, ParagraphStyle]) -> list[Flowable]:
          "[à compléter — réalisé, en cours, prévu, suspendu ou non engagé, avec preuve]"),
         ("Partenaires, rôles confirmés et autorisation de les nommer",
          "[à compléter — validation des personnes concernées]"),
-        ("Langues, variantes et personnes habilitées à relire",
-         "[à compléter — noms seulement avec accord]"),
+        ("Maillons de la boucle terrain réellement déployés",
+         "[à compléter — énergie, capteur, transmission, modèle, trigger, action]"),
         ("Sources de terrain, protocoles et droits de publication",
          "[à compléter — référence, date, consentements et restrictions]"),
         ("Matériel effectivement utilisé et versions",
@@ -1103,7 +1128,7 @@ def front_matter(style: dict[str, ParagraphStyle]) -> list[Flowable]:
         BookHeading("LIRE LES ANNOTATIONS", style["chapter"], "chapter",
                     label="MODE D'EMPLOI", title="LIRE LES ANNOTATIONS"),
         Paragraph(
-            "Ce cahier signale clairement ce qui reste à établir sur le terrain. "
+            "Ce livre signale clairement ce qui reste à établir sur le terrain. "
             "Les repères suivants apparaissent surlignés dans le texte ; ils "
             "invitent à agir, pas à deviner.", style["body"]),
         Spacer(1, 4),
@@ -1175,38 +1200,39 @@ def build(
     style = styles()
     cover = {
         "label": (
-            "DOSSIERS TECHNIQUES — RESSOURCE COMPLÉMENTAIRE"
+            "EXTRAIT TECHNIQUE — BRIQUES, MATRICES SECTORIELLES, DÉPLOIEMENT"
             if technical else
-            "CAHIER DE TERRAIN — INSTITUTIONS ET ACTEURS LOCAUX"
+            "ÉDITION COMPLÈTE — MÉTHODE, BRIQUES ET MATRICES"
         ),
-        "title": "COMMUNALIS",
+        "title": BOOK_TITLE,
         "subtitle": (
-            "Dossiers techniques<br/>Énergie, langues, capteurs, données et sécurité"
+            "Les briques de la boucle terrain<br/>Matrices sectorielles, "
+            "déploiement et maintenance"
             if technical else
-            "Cahier produit et terrain<br/>Des services territoriaux utiles, "
-            "adoptés et maintenables"
+            "La méthode Spatial Intelligence<br/>De l'atelier collaboratif "
+            "au déploiement terrain"
         ),
-        "place": "Pilote proposé à Baguida, Togo",
+        "place": BOOK_AUTHOR,
         "note": (
-            "Chapitres de conception à consulter selon le cas d'usage. Ils "
-            "complètent le parcours produit et ne remplacent pas les validations "
-            "locales ou professionnelles."
+            "Chapitres de conception à consulter maillon par maillon et secteur "
+            "par secteur. Ils complètent la méthode d'atelier et ne remplacent "
+            "pas les validations locales ou professionnelles."
             if technical else
-            "Parcours produit, adoption par le public, bootcamp et outils de "
-            "déploiement. Les résultats et décisions de terrain restent à valider "
-            "par les personnes et institutions concernées."
+            "Fondements, méthode d'atelier, briques de la boucle terrain, "
+            "matrices sectorielles, déploiement et annexes. Les résultats de "
+            "terrain restent à valider par les personnes concernées."
         ),
         "edition": "Édition de référence",
         "running": (
-            "Communalis — Dossiers techniques"
+            "Penser l'Espace, Déployer le Réel — Extrait technique"
             if technical else
-            "Communalis — Cahier produit et terrain"
+            "Penser l'Espace, Déployer le Réel"
         ),
     }
     title = (
-        "Communalis — Dossiers techniques"
+        "Penser l'Espace, Déployer le Réel — Extrait technique"
         if technical else
-        "Communalis — Cahier produit et terrain pour le Togo"
+        "Penser l'Espace, Déployer le Réel — La méthode Spatial Intelligence"
     )
     tight: set[int] = set()
     for _attempt in range(3):
@@ -1230,11 +1256,11 @@ def make_doc(output: Path, cover: dict[str, str], title: str,
         cover,
         pagesize=A4,
         title=title,
-        author="Projet Communalis",
+        author=BOOK_AUTHOR,
         subject=(
-            "Dossiers de conception technique"
+            "Briques techniques, matrices sectorielles et déploiement"
             if technical else
-            "Guide institutionnel et support de bootcamp — pilote proposé à Baguida"
+            "Méthode d'atelier pour les systèmes intelligents situés"
         ),
         leftMargin=MARGIN_X,
         rightMargin=MARGIN_X,
@@ -1255,10 +1281,10 @@ def assemble_story(style: dict[str, ParagraphStyle], sources: tuple[str, ...],
         story.append(PageBreak())
     toc = TableOfContents(dotsMinLevel=1)
     toc.levelStyles = [
-        ParagraphStyle("ContentsPart", fontName="Communalis-SansBold", fontSize=10.5,
+        ParagraphStyle("ContentsPart", fontName="Book-SansBold", fontSize=10.5,
                        leading=14, spaceBefore=9, textColor=TEAL,
                        leftIndent=0, firstLineIndent=0, rightIndent=24),
-        ParagraphStyle("ContentsChapter", fontName="Communalis", fontSize=10.2,
+        ParagraphStyle("ContentsChapter", fontName="Book", fontSize=10.2,
                        leading=14.5, leftIndent=14, firstLineIndent=0,
                        rightIndent=24, textColor=INK),
     ]
@@ -1283,12 +1309,12 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "Communalis_Cahier_Terrain.pdf",
+        default=ROOT / "Penser_l_Espace_Deployer_le_Reel.pdf",
     )
     parser.add_argument(
         "--technical-output",
         type=Path,
-        default=ROOT / "Communalis_Dossiers_Techniques.pdf",
+        default=ROOT / "Penser_l_Espace_Deployer_le_Reel_Extrait_Technique.pdf",
     )
     args = parser.parse_args()
     page_count = build(args.output)

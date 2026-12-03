@@ -1,842 +1,541 @@
-COMMUNALIS
-Construire une intelligence territoriale, distribuée et frugale
+PENSER L'ESPACE, DÉPLOYER LE RÉEL
+La méthode Spatial Intelligence : de l'atelier collaboratif au déploiement terrain
 
-PARTIE B — ÉNERGIE ET INFRASTRUCTURE PHYSIQUE
+PARTIE B — LA MÉTHODE D'ATELIER
 
-Cette partie développe les chapitres 5 et 6 du plan de Communalis. Les
-tableaux et schémas sont des outils de travail à adapter au contexte.
+De l'idéation terrain au plan de déploiement, en trois séquences
 
-Les chiffres explicitement présentés comme hypothèses servent uniquement à
-illustrer un calcul. Ils ne décrivent ni une installation existante, ni un
-prix, ni une performance observée. Les champs [RÉSULTATS TOGO À INSÉRER]
-réservent les observations qui restent inconnues. Les mentions
-[À ACTUALISER — ...] signalent les informations dépendant du temps, du lieu,
-d'une version ou d'une décision extérieure. Les dates, sources et personnes
-responsables de leur vérification seront consignées au moment de les renseigner.
+Cette partie est le cœur méthodologique du livre. Elle décrit comment
+concevoir, animer et conclure un atelier qui conduit des personnes aux
+métiers différents, en un à trois jours, d'une situation vécue sur un lieu
+à un prototype de boucle terrain et à un plan de déploiement frugal. La
+méthode est universelle : les mêmes règles s'appliquent à un quartier, une
+exploitation agricole, un service hospitalier, un entrepôt ou un site
+industriel. Seules les matrices sectorielles de la partie D changent.
 
-L'énergie et le calcul ne sont pas deux achats indépendants. Une machine rapide
-qui ne fonctionne que lorsque le réseau électrique est stable ne rend pas le
-même service qu'une machine modeste disponible pendant les heures convenues.
-À l'inverse, une alimentation surdimensionnée pour un usage mal défini
-immobilise des ressources qui pourraient financer la formation, la maintenance
-ou l'accès à des documents. La première infrastructure à construire est donc
-un accord sur le service : à qui sert-il, à quel moment, et que fait-on quand
-il s'arrête ?
+  Chapitre 5 — Concevoir : Quoi, Pourquoi, Comment, Où, Quand
+        │
+        ▼
+  Chapitre 6 — Animer : séquences, cartes, matrices, règles de parole
+        │
+        ▼
+  Chapitre 7 — Sortir : prototype de boucle, fiches de maillon, plan de déploiement
 
-La partie A fournit le diagnostic, les rôles, le budget et les règles de
-gouvernance. Ici, ces décisions deviennent des contraintes vérifiables. Un
-service documentaire hors ligne, par exemple, peut être important sans être
-vital : ses responsables peuvent convenir qu'il s'arrête pendant une coupure
-prolongée. Si une activité concerne la sécurité ou la santé, elle exige une
-analyse et des dispositifs spécialisés ; rien dans ce livre ne permet de
-présumer qu'un ordinateur de lab ou une alimentation autonome conviennent à
-un usage vital.
+Un atelier n'est pas une réunion d'idées. C'est un dispositif de production
+dont les livrables sont connus à l'avance : une chaîne complète dessinée,
+une matrice des métiers remplie, deux temporalités séparées, des fiches de
+maillon ouvertes, et une décision de passage au prototype. Si ces
+livrables ne sortent pas, l'atelier a échoué, quelle que soit l'ambiance.
 
 
-CHAPITRE 5 — S'ALIMENTER EN ÉNERGIE DE FAÇON AUTONOME
-Maturité : accessible pour le bilan ; installation et maturité globale à
-confirmer selon les conditions locales.
+CHAPITRE 5 — CONCEVOIR L'ATELIER : QUOI, POURQUOI, COMMENT, OÙ, QUAND
 
 OBJECTIF
 
-Établir un besoin énergétique réaliste, choisir collectivement le service à
-maintenir pendant une interruption, puis faire étudier une alimentation
-adaptée par des professionnels qualifiés. L'autonomie n'est pas une promesse
-d'indépendance absolue : elle désigne ici la capacité, mesurée dans des
-conditions précisées, à assurer des fonctions définies sans une source
-extérieure donnée et pendant une durée donnée.
-
-La décision peut être de ne pas installer de production propre. Réduire les
-heures de fonctionnement, utiliser une machine moins gourmande, conserver une
-copie papier ou organiser un arrêt sûr peut répondre au besoin avec moins de
-complexité. Une alimentation de secours n'a d'intérêt que si elle est sûre,
-entretenue et suffisamment fiable pour le service attendu.
-
-MATÉRIEL ET COMPÉTENCES
-
-Pour l'enquête : inventaire des appareils et de leurs alimentations, cahier
-de relevés, calendrier d'utilisation, documentation disponible, outil de
-mesure de consommation adapté à l'usage et à l'installation, ainsi qu'une
-personne capable de relever les heures et d'interpréter les unités. Un
-wattmètre enfichable approprié peut mesurer certains appareils accessibles ;
-il ne convient pas nécessairement aux charges fixes, aux pointes rapides ou à
-toutes les formes de courant. Son domaine d'emploi et son incertitude doivent
-être vérifiés. Ne pas ouvrir de tableau ni manipuler de conducteur pour
-compléter un inventaire.
-
-Pour la décision : personnes utilisant le service, responsable du lieu,
-personne chargée du budget, mainteneur et professionnel de l'électricité
-qualifié pour le contexte. Selon le projet, associer installateur solaire,
-assureur, fournisseur et autorités compétentes. La personne qui utilise les
-mesures et celle qui garantit la conformité électrique ne sont pas forcément
-les mêmes.
-
-ENCADRÉ — FRONTIÈRE DE SÉCURITÉ
-
-Une installation électrique, même dite basse tension, peut provoquer choc,
-brûlure ou incendie. Les panneaux peuvent produire dès qu'ils sont éclairés ;
-une batterie peut fournir un courant dangereux même lorsque le réseau est
-absent. Ne pas improviser de raccordement, de protection, de mise à la terre,
-de modification d'onduleur, ni ouvrir ou assembler des batteries. Ne pas
-réutiliser des cellules de provenance ou d'état inconnus. La conception,
-l'installation, les essais électriques, la consignation, les réparations et
-les interventions sur les éléments sous tension relèvent de professionnels
-qualifiés, conformément aux prescriptions applicables et aux notices.
-
-En présence de fumée, odeur anormale, gonflement, chaleur inhabituelle ou
-bruit suspect, éloigner les personnes, ne pas toucher l'équipement, faire
-appliquer le plan d'urgence du site et prévenir les services compétents.
-Ne pas tenter une remise en marche. Les moyens d'extinction et d'évacuation
-doivent être déterminés localement avec les professionnels concernés.
-
-1. DÉFINIR LE SERVICE AVANT LA SOURCE
-
-Commencer par une conversation avec les usagers et les personnes qui portent
-les conséquences d'une interruption. Quelles tâches doivent rester possibles ?
-Qui décide qu'elles sont prioritaires ? Un assistant documentaire utilisé deux
-heures par jour n'a pas le même profil qu'un enregistrement continu. Un routeur
-indispensable au réseau local n'est pas nécessairement indispensable à une
-recherche sur une machine isolée. Les charges de ventilation, d'éclairage et
-de communication comptent aussi : une unité centrale alimentée dans une
-pièce inaccessible ou surchauffée ne constitue pas un service disponible.
-
-Décrire trois situations au minimum : fonctionnement ordinaire, coupure courte
-et coupure prolongée. Pour chacune, préciser les heures de service, les
-appareils simultanés, les utilisateurs attendus et les fonctions suspendues.
-Il est souvent plus prudent de garantir un arrêt ordonné et l'accès à une
-copie des documents essentiels que de prétendre maintenir toutes les fonctions.
-Les priorités sont une décision sociale, à revoir avec les personnes concernées.
-
-TABLEAU 5.1 — Contrat de service à compléter
-
-Situation | Fonction maintenue | Durée visée | Fonction suspendue | Décideur
-Ordinaire | [à définir] | [à définir] | [à définir] | [à définir]
-Coupure courte | [à définir] | [à définir] | [à définir] | [à définir]
-Coupure prolongée | [à définir] | [à définir] | [à définir] | [à définir]
-Arrêt sûr | sauvegarde et fermeture selon procédure | [à définir] |
-  calcul non prioritaire | [à définir]
-
-Ne pas confondre objectif et preuve. Une autonomie visée de plusieurs heures
-ne devient une autonomie observée qu'après un essai documenté, dans les
-conditions pertinentes et sans dépasser les limites autorisées du matériel.
-
-2. COMPRENDRE PUISSANCE ET ÉNERGIE
-
-La puissance, en watts (W), indique la vitesse instantanée à laquelle l'énergie
-est utilisée ou fournie. L'énergie, en wattheures (Wh), correspond à la
-puissance intégrée sur une durée. Une puissance constante de 50 W pendant
-quatre heures représente 200 Wh : 50 W × 4 h = 200 Wh. C'est une illustration
-arithmétique, non une mesure du projet. Mille wattheures font un kilowattheure
-(kWh). Quand la puissance varie, il faut la mesurer ou découper le temps en
-états suffisamment représentatifs ; une valeur lue une seconde ne décrit pas
-une journée.
-
-La somme des énergies quotidiennes donne un besoin en Wh par jour. Pour
-choisir une alimentation capable de supporter le fonctionnement simultané,
-il faut aussi examiner les puissances au même instant, notamment le démarrage,
-les pointes et les charges susceptibles de se chevaucher. Additionner les
-puissances maximales inscrites sur toutes les étiquettes peut beaucoup
-surestimer l'usage habituel ; additionner seulement les moyennes peut masquer
-une pointe qui provoquera l'arrêt. Les deux vues sont utiles et ne répondent
-pas à la même question.
-
-Les alimentations, convertisseurs et dispositifs de secours consomment eux
-aussi de l'énergie. Une mesure à la prise peut déjà inclure les pertes du
-bloc d'alimentation d'un ordinateur ; les ajouter une seconde fois fausserait
-le bilan. À l'inverse, mesurer uniquement la consommation interne de la
-machine peut laisser de côté les pertes en amont. Pour chaque chiffre, noter
-où il a été mesuré : prise de l'appareil, sortie d'un équipement, entrée
-réseau ou autre point accessible au professionnel.
-
-3. CONSTITUER L'INVENTAIRE ET MESURER LES USAGES
-
-Étape 1 — Lister chaque charge. Inclure ordinateur, écran, réseau, stockage,
-ventilation, éclairage nécessaire au service, chargeurs et équipements
-annexes. Mentionner les appareils partagés et éviter de compter deux fois
-une même alimentation. Relever le modèle et la plaque signalétique sans la
-traiter automatiquement comme une consommation moyenne.
-
-Étape 2 — Décrire les états. Pour une machine de calcul : éteinte mais
-branchée si pertinent, repos, recherche documentaire, génération, mise à jour
-et sauvegarde. Pour chaque état, estimer sa durée puis la confronter à un
-relevé. Des usages intermittents ou une tâche de sauvegarde nocturne peuvent
-inverser les conclusions d'un bilan fondé sur la seule journée de travail.
-
-Étape 3 — Mesurer sans créer de danger. Utiliser uniquement des points de
-branchement accessibles et un instrument adapté ; suivre sa notice. Faire
-mesurer les charges fixes ou les pointes que l'instrument ne sait pas saisir
-par une personne qualifiée. Noter date, durée, instrument, lieu de mesure,
-incertitude connue, activité et conditions. Si l'instrument donne directement
-des Wh sur la période, conserver cette valeur et la durée ; elle intègre mieux
-les variations qu'une lecture instantanée isolée.
-
-Étape 4 — Répéter sur des journées représentatives : journée calme, journée
-chargée et, si elle existe, journée de mise à jour ou de maintenance. En
-l'absence de mesure, inscrire une estimation comme telle et prévoir sa
-vérification. Une moyenne hebdomadaire ne suffit pas à garantir une journée
-exceptionnelle ; conserver aussi le profil de pointe et les périodes sans
-production.
-
-TABLEAU 5.2 — Registre de charges
-
-Appareil | État | W moyen ou Wh relevés | Durée | Wh de l'état |
-  mesure/estimation | point et date | priorité
-[à compléter] | repos | [à compléter] | [à compléter] | [à calculer] |
-  [à préciser] | [à préciser] | [à décider]
-[à compléter] | travail | [à compléter] | [à compléter] | [à calculer] |
-  [à préciser] | [à préciser] | [à décider]
-[à compléter] | sauvegarde | [à compléter] | [à compléter] | [à calculer] |
-  [à préciser] | [à préciser] | [à décider]
-
-Exemple fictif, exclusivement pour comprendre la méthode : une machine est
-supposée consommer 50 W pendant 4 h et 10 W pendant 2 h. L'énergie de ces
-deux états est de 50 × 4 + 10 × 2 = 220 Wh. Si un écran supposé à 20 W
-fonctionne pendant les mêmes 4 h de travail, il ajoute 80 Wh ; le total
-illustratif est 300 Wh, avant les autres charges et les pertes non déjà
-comptées. La puissance simultanée pendant le travail est ici supposée égale
-à 70 W, sans préjuger des pointes. Les chiffres ne sont ni des recommandations
-de matériel ni des observations au Togo.
-
-Étape 5 — Dresser une courbe simple par tranche horaire. La courbe révèle les
-chevauchements que le total journalier cache. Elle permet de discuter le
-déplacement volontaire des tâches non urgentes vers les heures où une source
-est disponible. Ne jamais programmer une opération risquée uniquement parce
-que l'énergie semble abondante : les autorisations et la supervision restent
-nécessaires.
-
-SCHÉMA 5.1 — Exemple de lecture d'une journée, sans échelle de puissance
-
-Heures       matin          milieu de journée       soir / nuit
-Service      consultation   consultation + travaux  arrêt ou veille
-Charges      essentielles   essentielles + différ.  [à mesurer]
-Questions    démarrage ?    simultanéité ?          veille nécessaire ?
-
-Le relevé des interruptions du réseau complète ce tableau : heure de début,
-durée, conséquence sur les usages, méthode de constat et éventuelle
-incertitude. Une série courte ne représente pas nécessairement toute une
-saison. Les événements rares mais importants doivent être signalés séparément
-plutôt que noyés dans une moyenne.
-
-4. TRADUIRE LE BESOIN EN CAHIER DES CHARGES
-
-Le cahier des charges distingue l'énergie nécessaire, la puissance simultanée
-et la qualité de service. Il décrit aussi les tolérances : interruption
-acceptable ou non, temps de reprise, pertes de données acceptables, niveau de
-bruit et espace disponible. Le professionnel étudiera les caractéristiques
-électriques, la compatibilité des équipements et les protections appropriées.
-
-Pour un premier ordre de grandeur, on peut multiplier l'énergie quotidienne
-des seules charges prioritaires par le nombre de jours d'autonomie souhaité.
-Ce produit est une demande d'énergie au niveau considéré, pas une capacité
-nominale de batterie prête à acheter. Le calcul professionnel doit ensuite
-tenir compte des pertes entre stockage et charges, de la fraction utilisable
-autorisée par le fabricant, du vieillissement, de la température, de la
-puissance et des conditions de recharge. Il ne faut pas appliquer deux fois
-une correction déjà incluse. La capacité utilisable réelle varie avec le
-système et son état ; elle ne se déduit pas de l'étiquette seule.
-
-La durée d'autonomie dépend également du point de départ. Un stockage
-partiellement chargé au moment de la coupure ne garantit pas la même durée
-qu'un stockage pleinement disponible. En présence de production pendant la
-coupure, le résultat dépend de son calendrier : une énergie journalière
-totale suffisante ne garantit pas que la puissance sera disponible au bon
-moment. Demander une simulation ou un bilan horaire pour les scénarios
-défavorables, puis conserver les hypothèses pour pouvoir les contester.
-
-ENCADRÉ — MARGES ET INCERTITUDES
-
-Une marge n'est pas une formule magique. Si le besoin augmente, si la saison
-défavorable est sous-représentée ou si la batterie vieillit, le service peut
-échouer malgré une marge arbitraire. Inscrire séparément les incertitudes de
-mesure, de comportement des usagers, de météo et de vieillissement. Demander
-au professionnel une analyse de sensibilité et les conditions qui feraient
-changer sa recommandation. Comparer les solutions à périmètre et exigences de
-service identiques.
-
-5. COMPARER LES SOURCES ET LE STOCKAGE
-
-Le raccordement existant, lorsqu'il est disponible et approprié, peut rester
-la source principale avec un dispositif de secours. Une production solaire
-peut réduire certaines interruptions ou certains achats d'énergie, mais
-elle n'est pas garantie par la seule présence de panneaux. Le choix dépend
-de l'usage, de la saison, de la maintenance et du cadre réglementaire.
-
-Pour examiner le solaire, demander des données de rayonnement pertinentes
-pour le site et leur période de référence. L'ensoleillement d'une ville
-voisine, une moyenne annuelle ou la puissance nominale d'un panneau ne
-décrivent pas directement la production utilisable sur un toit précis. Ombres
-à différentes heures et saisons, orientation, inclinaison, température,
-salissures, vieillissement, conversion et disponibilité interviennent. Un
-professionnel doit vérifier les hypothèses, la structure porteuse, l'accès
-sécurisé et la production attendue pour les périodes difficiles.
-[À ACTUALISER — sources de rayonnement local, périodes couvertes et méthode
-de calcul retenue ; date et incertitude.]
-
-Le petit éolien ne doit pas être acheté sur la base d'une impression de vent.
-Il nécessite des mesures adaptées au site et à la hauteur envisagée, une étude
-des obstacles, des contraintes mécaniques, des nuisances et de la sécurité.
-Un micro-réseau ou tout partage d'énergie entre bâtiments ajoute des questions
-de propriété, de protection, de responsabilité et d'autorisation. Le
-raccordement ou l'interaction avec le réseau public requiert une étude par
-des professionnels et l'accord des organismes compétents.
-[À ACTUALISER — règles locales de raccordement, autorisations, normes,
-assurance et interlocuteurs applicables au site.]
-
-Le stockage peut faciliter un arrêt ordonné ou prolonger le service ; il
-introduit aussi des risques et des charges de maintenance. Comparer les
-solutions comme des systèmes complets, non comme des cellules isolées :
-documentation, certification applicable, compatibilité, garantie, état
-initial, conditions d'utilisation, lieu d'installation, assistance et
-filière de fin de vie. Une solution commerciale complète avec protections
-intégrées peut simplifier l'exploitation, sans supprimer le besoin d'une
-installation qualifiée. Les technologies, dont le lithium-fer-phosphate,
-présentent des caractéristiques différentes : aucune n'est dispensée d'une
-analyse de risques.
-
-Un système de gestion de batterie, ou BMS, surveille et gère certaines
-limites selon sa conception ; il ne remplace ni l'ensemble des protections,
-ni un confinement approprié, ni les essais et l'installation professionnels.
-La comparaison avec un assemblage spécialisé ne constitue pas une invitation
-à fabriquer un pack. Sans fournisseur compétent, documentation vérifiable et
-prise en charge des risques, renoncer à cette option.
-
-TABLEAU 5.3 — Comparaison à documenter, non classement universel
-
-Option | Question de service | Dépendances et risques | Preuves à demander
-Réseau existant | Disponibilité aux heures utiles ? | Coupures, qualité,
-  raccordement | relevés et conditions locales
-Secours commercial adapté | Arrêt sûr ou continuité ? | Entretien, autonomie
-  réelle, remplacement | notice, essai encadré, garantie
-Solaire avec stockage | Production au moment utile ? | Saison, ombre,
-  installation, batterie | étude de site, hypothèses, maintenance
-Petit éolien | Ressource effectivement suffisante ? | Site, structure,
-  nuisances et sécurité | mesures et étude indépendante
-Organisation sans secours | Interruption acceptable ? | Service suspendu,
-  accès aux documents | procédure et accord des usagers
-
-[À ACTUALISER — disponibilité, conditions de garantie, coûts complets,
-délais, assurance et filières de reprise des options effectivement proposées.]
-Les prix doivent provenir de devis datés, comparables et obtenus localement ;
-aucun prix n'est avancé ici. Inclure étude, installation, exploitation,
-remplacement, transport, formation et retrait, en précisant qui paie.
-
-6. ORGANISER L'INSTALLATION ET SA RÉCEPTION
-
-Transmettre au professionnel le contrat de service, les profils de charge,
-les relevés de coupures et les contraintes du lieu. Demander un dossier qui
-identifie les équipements, leurs limites et leurs protections, les conditions
-d'implantation et d'aération, les responsabilités et les documents de
-conformité applicables. Le site doit permettre un accès sûr aux personnes
-autorisées, protéger le matériel contre l'eau et les accès non maîtrisés, et
-respecter les instructions des fabricants. Ces critères ne remplacent pas une
-visite ni une conception qualifiée.
-
-Avant la mise en service, convenir de la réception : conformité vérifiée par
-la personne compétente, identification des circuits et charges dans la
-documentation remise, démonstration des commandes destinées aux utilisateurs,
-coordonnées d'urgence, garantie et calendrier d'entretien. Les schémas
-techniques d'exécution appartiennent au dossier établi par les professionnels ;
-la figure ci-dessous décrit seulement des fonctions.
-
-SCHÉMA 5.2 — Bilan fonctionnel, PAS un schéma de câblage
-
-Source(s) autorisée(s) → conversion et protections professionnelles
-                              ↕
-                      stockage protégé, si retenu
-                              ↓
-                  service prioritaire défini ensemble
-                  service différable ou interrompu
-                              ↓
-             relevés, maintenance et décision humaine
-
-L'équipe reçoit une explication compréhensible de ce qu'elle peut faire
-elle-même : par exemple lire un indicateur prévu par le fabricant ou arrêter
-normalement un logiciel. Elle reçoit aussi une liste explicite de ce qu'elle
-ne doit pas faire. Un dossier rangé près du matériel ne suffit pas : une
-copie accessible, protégée et connue de plusieurs responsables évite qu'un
-départ de personnel paralyse le service.
-
-7. PRÉPARER ET ÉVALUER UNE COUPURE
-
-L'essai de coupure doit être autorisé, planifié et encadré par les personnes
-compétentes. Il ne consiste pas à provoquer une panne de manière improvisée.
-Vérifier préalablement qu'aucune charge critique ou personne ne sera mise en
-danger, qu'une sauvegarde utilisable existe, qu'un retour à l'état normal est
-prévu et que le fabricant autorise l'essai. Le professionnel définit la
-méthode et les limites ; arrêter l'essai en cas d'anomalie.
-
-Avant l'essai, noter les fonctions retenues, l'état initial indiqué par les
-équipements, les charges réellement actives et les conditions ambiantes.
-Pendant l'essai, relever les heures, les interruptions, les alertes et les
-fonctions effectivement accessibles. Ne pas extrapoler une autonomie totale
-à partir d'un indicateur instantané ou prolonger l'essai au-delà des limites
-convenues. Après l'essai, contrôler la reprise du service, l'intégrité des
-fichiers et l'état des sauvegardes. Une autonomie de secours réussie inclut
-la capacité de recharger avant la coupure suivante.
-
-Mesurer séparément la disponibilité du service et la présence de courant.
-Une machine sous tension peut être inutilisable si son stockage est corrompu
-ou si le réseau local ne répond plus. La disponibilité observée pendant un
-intervalle se calcule comme la durée où la fonction définie a été vérifiée
-accessible, divisée par la durée où elle devait l'être. Indiquer l'intervalle,
-la fréquence des vérifications et les interruptions non observées possibles ;
-un pourcentage calculé sur une courte période ne prédit pas l'année suivante.
-
-8. EXPLOITER, ENTRETENIR ET RENOUVELER
-
-Désigner un responsable et un suppléant ; inscrire au calendrier les contrôles
-autorisés, les visites professionnelles et les échéances de garantie. Suivre
-les alertes, l'évolution de l'autonomie observée, les interruptions et les
-interventions, sans demander aux utilisateurs d'ouvrir des équipements.
-Le nettoyage de panneaux ou d'équipements en hauteur n'est pas une tâche
-anodine : sa méthode et les moyens de protection doivent être définis par des
-personnes compétentes. Suivre les consignes du fabricant pour tout nettoyage
-accessible et ne pas obstruer les aérations.
-
-Prévoir qui déclenche une intervention, qui autorise la dépense et quelle
-solution temporaire permet de poursuivre ou de suspendre l'activité. Le budget
-de remplacement et la reprise en fin de vie font partie de la décision
-initiale, pas d'une note ajoutée après l'achat. Conserver les documents
-nécessaires à la garantie et aux interventions ; ne pas stocker de données
-personnelles dans un journal technique sans raison définie.
-
-RÉSULTATS MESURÉS — GABARIT À REMPLIR
-
-[RÉSULTATS TOGO À INSÉRER] Site et période ; responsables des relevés ;
-méthode et instrument ; journées ou saisons représentées et non représentées.
-
-[RÉSULTATS TOGO À INSÉRER] Par charge et par état : puissance, durée,
-énergie et point de mesure ; puissance simultanée et pointes capturées ou
-non capturées ; pertes incluses et exclusions ; incertitude connue.
-
-[RÉSULTATS TOGO À INSÉRER] Coupures observées, conditions météo, état initial
-du stockage, service demandé et service effectivement rendu, durée d'essai,
-arrêt éventuel et résultats de reprise. Joindre les données brutes autorisées,
-leur date et les limites ; distinguer essai encadré et événement réel.
-
-[RÉSULTATS TOGO À INSÉRER] Écarts entre cahier des charges et observations,
-incidents, décisions prises avec les utilisateurs et date de réévaluation.
-Une absence de relevés ou un essai interrompu doivent être publiés comme tels,
-pas convertis en réussite.
-
-LIMITES ET ÉCHECS POSSIBLES
-
-Un appareil de mesure inadapté peut manquer une pointe ; une mesure correcte
-mais prise un jour atypique peut conduire au même mauvais choix. La poussière,
-la chaleur, l'ombre et le vieillissement peuvent réduire la production ou
-modifier la capacité disponible. Les utilisateurs peuvent aussi adopter un
-nouveau service plus consommateur que celui initialement prévu. Comparer les
-relevés au cahier des charges chaque fois que les usages changent.
-
-Une batterie indisponible, un convertisseur en panne ou une pièce introuvable
-peut interrompre toute la chaîne. L'autonomie affichée ne protège pas contre
-une mauvaise maintenance ni contre une erreur humaine. Si le service ne tient
-pas les conditions convenues, suspendre les fonctions non essentielles,
-examiner les mesures avec le professionnel et les usagers, puis revoir le
-périmètre ; ne pas compenser en contournant une protection. Si les risques ou
-le financement ne sont pas maîtrisés, revenir à une solution plus simple,
-voire renoncer à l'installation.
-
-CHECK-LIST DU CHAPITRE 5
-
-□ Service prioritaire, heures et durée d'interruption acceptable décidés.
-□ Charges, états, simultanéité et pointes recensés sans double comptage.
-□ Wh et W distingués ; dates, instruments et incertitudes conservés.
-□ Scénarios de coupure et période défavorable examinés.
-□ Production et stockage étudiés avec hypothèses locales documentées.
-□ Conformité, protections, implantation et interventions confiées à des
-  professionnels qualifiés ; aucune batterie assemblée sur la foi du livre.
-□ Devis datés, maintenance, remplacement et fin de vie prévus.
-□ Essai encadré, sauvegarde et reprise vérifiés, ou essai non réalisé signalé.
-□ Responsables, suppléants, limites d'intervention et urgence connus.
-□ Observations et échecs conservés ; révision prévue si le service change.
-
-
-CHAPITRE 6 — MATÉRIEL DE CALCUL EN PÉRIPHÉRIE
-Maturité : expérimentale pour les usages et performances à vérifier.
+Préparer un atelier qui produira une boucle terrain complète et un plan de
+déploiement, en répondant à cinq questions avant d'inviter qui que ce
+soit. La préparation représente la moitié du travail : un atelier mal cadré
+produit des idées sans suite ; un atelier bien cadré produit des décisions.
+
+5.1 — La règle des cinq questions
+
+Toute séquence d'atelier, et l'atelier dans son ensemble, se décrit par
+cinq questions. Elles sont posées à la préparation, affichées pendant la
+session, et vérifiées à la clôture.
+
+Tableau 5.1 — Les cinq questions appliquées à l'atelier entier
+
+Question | Ce qu'elle fixe | Réponse à écrire avant d'inviter
+Quoi | Le livrable concret | Une boucle terrain dessinée, une matrice des métiers remplie, une décision de passage
+Pourquoi | La situation vécue qui justifie l'atelier | Un problème observé sur un lieu, formulé du point de vue des personnes concernées
+Comment | Les séquences, les cartes, les règles de parole | Trois séquences (ancrage, chaîne, exécution), cartes de maillon, matrice, portes de décision
+Où | Le lieu de l'atelier et le lieu du système | Un espace de travail avec murs, et un passage sur le terrain concerné
+Quand | Durée, moment, rythme | Un à trois jours ; au moment où une décision est possible ; avec une date de revue fixée
+
+Un atelier dont la réponse au « Pourquoi » est « explorer les possibilités
+de l'IoT » n'a pas de pourquoi. Un atelier dont la réponse au « Quoi » est
+« des idées » n'a pas de quoi. La préparation consiste à transformer ces
+réponses vagues en réponses situées.
+
+5.2 — Quoi : les livrables de l'atelier
+
+Les livrables sont au nombre de six et tiennent sur les murs de la salle
+à la fin de la session.
+
+Tableau 5.2 — Livrables attendus
+
+Livrable | Forme | Validé par
+Fiche de situation | Une page : lieu, personnes, situation vécue, ce que l'on sait, ce que l'on ignore | Les usagers et le décideur présents
+Boucle terrain dessinée | Les six maillons, avec pour chacun une option retenue et une option écartée | Les trois métiers
+Matrice transversale remplie | Six lignes, trois colonnes, cases contestées marquées | Les trois métiers et le décideur
+Séparation chaud / froid | Deux colonnes : ce qui déclenche sur place, ce qui nourrit l'analyse et la décision lente | Le décideur et le responsable des données
+Fiches de maillon ouvertes | Une par maillon, avec responsable, grandeur, mode de défaillance, test prévu | Le responsable de chaque maillon
+Décision de passage | Prototype oui / non / sous conditions, calendrier, budget d'essai, date de revue | Le décideur, en présence de tous
+
+5.3 — Pourquoi : partir d'une situation, pas d'une technologie
+
+La situation vécue est l'entrée de la méthode. Elle se formule en une
+phrase qui contient un lieu, des personnes, un moment et une gêne ou un
+risque : « les personnes qui attendent le bus de 13 h sur l'avenue sont en
+plein soleil et respirent les gaz des véhicules à l'arrêt » ; « les
+plateaux-repas de la cuisine centrale restent parfois deux heures sur un
+quai non réfrigéré » ; « la salle d'attente du centre de soins devient
+irrespirable les matins d'hiver ».
+
+La situation est documentée avant l'atelier par une visite, des photos,
+quelques entretiens courts et, si possible, une mesure exploratoire. Cette
+préparation n'est pas une étude ; elle donne à l'atelier une réalité
+partagée à laquelle revenir quand la discussion s'égare vers les
+composants.
+
+Encadré — Trois signaux d'un mauvais « pourquoi »
+
+La situation est formulée comme une solution (« il faut des capteurs de
+CO₂ »). La situation ne nomme aucune personne concernée. La situation ne
+peut être observée par personne dans la salle. Dans les trois cas,
+reporter l'atelier et retourner sur le lieu.
+
+5.4 — Comment : les trois séquences et les portes
+
+L'atelier reprend les trois mouvements du chapitre 1 et les traduit en
+séquences de travail, chacune close par une porte de décision.
+
+Schéma 5.1 — Déroulé type d'un atelier
+
+  SÉQUENCE 1 — ANCRAGE (¼ du temps)
+    Situation vécue ► personnes et lieu ► ce que l'on sait / ignore ► question de service
+    Porte 1 : la question est-elle située, partagée, observable ?
+                                   │
+                                   ▼
+  SÉQUENCE 2 — CHAÎNE (½ du temps)
+    Cartes de maillon ► boucle terrain ► matrice des métiers ► chaud / froid
+    ► matrice morphologique ► choix d'un chemin frugal
+    Porte 2 : chaque maillon a-t-il un responsable, une grandeur, un mode de panne ?
+                                   │
+                                   ▼
+  SÉQUENCE 3 — EXÉCUTION (¼ du temps)
+    Fiches de maillon ► plan de prototype ► plan de déploiement ► critères d'arrêt
+    Porte 3 : décision de passage, budget d'essai, date de revue
+
+Le chapitre 6 détaille l'animation de chaque séquence. À la conception, il
+suffit de fixer la durée de chacune, les cartes nécessaires et la personne
+qui tiendra chaque porte.
+
+5.5 — Où : deux lieux, pas un
+
+Un atelier Spatial Intelligence se tient dans deux lieux. Le premier est la
+salle : des murs pour afficher la boucle et la matrice, une table par
+métier et une table commune, des cartes imprimées, des feutres, et si
+possible quelques composants réels à manipuler (une carte, un capteur, un
+module radio, un panneau solaire portatif, un voyant). Manipuler un objet
+change la qualité des discussions : les contraintes deviennent concrètes.
+
+Le second lieu est le terrain. Une séquence d'ancrage qui ne passe pas par
+le lieu concerné produit des situations imaginées. Prévoir une visite, même
+courte, au début de l'atelier ou la veille ; emporter de quoi mesurer
+sommairement (température, bruit, luminosité, un compteur manuel) et de
+quoi noter ce que les personnes présentes disent sans les enregistrer.
+
+Tableau 5.3 — Matériel de l'atelier
+
+Catégorie | Contenu | Pourquoi
+Affichage | Boucle terrain au format mural, matrice des métiers vierge, matrice morphologique vierge, grille chaud / froid | Rendre visible l'état de la conception à tout moment
+Cartes | Jeux de cartes Énergie, Capteur, Transmission, Modèle, Trigger, Action ; cartes Contrainte ; cartes Personne | Donner à chacun des options manipulables
+Objets | Une carte de calcul, deux ou trois capteurs, un module radio, un panneau portatif, une batterie, un voyant, un relais | Ancrer les discussions dans la physique
+Gabarits | Fiche de situation, fiches de maillon, fiche de décision de passage | Produire les livrables au fil de l'eau
+Terrain | Thermomètre, sonomètre d'application, luxmètre d'application, compteur manuel, carnet | Observer sommairement sans instrument de référence
+
+5.6 — Quand : durée, moment, rythme
+
+La durée dépend du nombre de maillons déjà connus. Un atelier d'une
+journée convient à une équipe qui a déjà une situation documentée et des
+métiers présents ; deux à trois jours sont nécessaires si l'ancrage reste
+à faire ou si plusieurs sites sont concernés.
+
+Le moment compte autant que la durée. L'atelier se tient lorsqu'une
+décision est possible : un budget d'essai existe, un responsable de lieu
+peut autoriser une installation, une date de revue peut être fixée. Un
+atelier tenu sans possibilité de décision produit de la frustration et des
+livrables orphelins.
+
+Le rythme alterne travail par métier et travail en plénière. Les séquences
+par métier produisent les propositions ; les plénières produisent les
+arbitrages. Une règle simple : jamais plus de quarante-cinq minutes sans
+revenir au mur commun.
+
+Tableau 5.4 — Trois formats d'atelier
+
+Format | Durée | Préalables | Livrables réalistes
+Atelier d'ancrage | ½ journée | Aucun | Fiche de situation, question de service, première boucle grossière
+Atelier complet | 1 à 2 jours | Situation documentée, métiers présents | Les six livrables, décision de passage
+Atelier de site | 3 jours dont ½ sur le terrain | Plusieurs lieux, décideur disponible | Les six livrables par site, plan de déploiement multi-nœuds
+
+5.7 — Qui : composer la salle
+
+La règle de composition est simple : chaque colonne de la matrice et
+chaque ligne implicite doivent être représentées. Au minimum : une
+personne qui vit la situation, une personne qui décide ou finance, une
+personne d'électronique, une personne de logiciel, une personne de design
+ou de médiation, et une personne qui connaît les obligations (sécurité,
+données, droit du lieu). Une même personne peut tenir deux rôles ; aucun
+rôle ne peut être absent.
+
+L'animateur n'appartient à aucune colonne. Il tient les portes, protège
+les cinq questions et refuse les raccourcis. Un second animateur, ou un
+secrétaire, tient les gabarits à jour sur les murs.
+
+Fiche de préparation d'atelier
+
+Situation vécue (une phrase, un lieu, des personnes) : [à compléter]
+Personnes concernées présentes : [à compléter]
+Décideur présent et périmètre de décision : [à compléter]
+Métiers présents (électronique, software, design, obligations) : [à compléter]
+Lieu de l'atelier et visite de terrain prévue : [à compléter]
+Durée et format retenus : [à compléter]
+Budget d'essai disponible : [À CONFIRMER]
+Date de revue de la décision : [à définir]
+Animateur et secrétaire : [à désigner]
+
+Check-list — L'atelier est-il prêt ?
+
+□ Les cinq questions ont une réponse écrite et affichable.
+□ La situation vécue est documentée par une visite et quelques entretiens.
+□ Les six livrables sont imprimés en gabarits vierges.
+□ Les cartes de maillon et quelques objets réels sont disponibles.
+□ Une décision est possible à la sortie : budget, autorisation, date de revue.
+□ Chaque colonne de la matrice et chaque ligne implicite sont représentées.
+
+
+CHAPITRE 6 — ANIMER L'ATELIER : SÉQUENCES, CARTES ET MATRICES
 
 OBJECTIF
 
-Choisir, installer et évaluer une capacité de calcul proche des usages lorsque
-cette proximité apporte un bénéfice démontrable. Le choix doit servir une tâche
-précise et rester compatible avec l'énergie, les compétences, les droits sur
-les données et les moyens de maintenance. « En périphérie » ou « edge »
-décrit le lieu et l'organisation du traitement, pas une garantie automatique
-de confidentialité, de souveraineté, de faible consommation ou de qualité.
-
-Le résultat recherché peut être un service documentaire local utilisable sans
-connexion extérieure, un poste de consultation ou un traitement limité de
-mesures. Il peut aussi être la décision de conserver une recherche classique
-sans modèle génératif. On ne suppose ni qu'un ordinateur compact exécutera
-tous les modèles, ni que la génération de texte améliorera toute recherche.
-
-MATÉRIEL ET COMPÉTENCES
-
-Il faut une description du besoin, les machines candidates effectivement
-accessibles, leurs notices, un instrument adapté à la mesure d'énergie, des
-documents autorisés, un jeu de tâches de référence et les moyens existants
-pour relever les temps et incidents. Une personne compétente en systèmes
-installe et maintient les logiciels ; une autre, ou la même si elle possède
-les compétences, vérifie les sauvegardes et les accès. Les utilisateurs
-participent à l'évaluation de l'utilité et de la qualité des réponses.
-
-Les choix électriques et les interventions sur une installation fixe restent
-du ressort d'un professionnel qualifié, comme au chapitre 5. Les notices et
-les limites de température et d'humidité des fabricants prévalent sur une
-habitude locale ou une règle générale imaginée.
-
-1. DESSINER LES FRONTIÈRES DU SERVICE
-
-Le calcul local rapproche certaines opérations des personnes et des données.
-Il peut permettre un fonctionnement sans réseau extérieur, réduire des
-transferts ou rendre possible un contrôle direct du matériel. Il transfère
-aussi au lab la responsabilité des mises à jour, accès, sauvegardes, pannes
-et remplacements. Si l'authentification, les modèles ou les licences exigent
-une connexion, le service n'est pas entièrement autonome même si l'interface
-se trouve sur place.
-
-Décrire séparément les opérations qui restent locales et celles qui sortent :
-téléchargement de logiciel, récupération d'une mise à jour, requête à un
-service externe, diagnostic, synchronisation ou sauvegarde distante. Une
-architecture hybride peut être pertinente si ces flux sont explicitement
-choisis et autorisés. Préciser ce qui se passe quand chacun d'eux est absent.
-La sauvegarde locale est commode mais insuffisante si elle partage le même
-risque physique que la machine principale.
-
-SCHÉMA 6.1 — Frontières à examiner
-
-Personne → interface → recherche dans documents autorisés → réponse + sources
-                         |                         |
-                    stockage local            calcul local, si retenu
-                         |
-            sauvegarde séparée et restauration vérifiée
-
-   Connexion extérieure éventuelle ↔ mises à jour / synchronisation autorisées
-   Coupure extérieure → mode local défini OU suspension annoncée du service
-
-La séparation des données ne découle pas de ce schéma : il faut encore
-configurer les droits, contrôler les accès physiques et logiciels et décider
-des durées de conservation. Une machine locale compromise ou volée expose
-les données qu'elle contient ; une journalisation excessive peut exposer les
-questions des usagers. Les règles du chapitre 4 restent applicables.
-
-2. FORMULER DES TÂCHES COMPARABLES
-
-Un banc d'essai commence avec un usage : qui pose quelle question, dans
-quelle langue, sur quels documents, avec quelle exigence de source et de
-temps ? Décrire les conditions de réussite avant de mesurer. Pour une
-recherche documentaire, les critères peuvent inclure la présence de la bonne
-source, la fidélité de la réponse, la possibilité de dire « je ne sais pas »
-et la facilité de consultation. Pour un traitement de capteurs, ils peuvent
-inclure la perte de données et la date de la dernière mesure valide.
-
-Constituer un jeu de tâches autorisées et représentatives avec les futurs
-utilisateurs. Inclure des questions dont la réponse se trouve dans les
-documents, des formulations variées, des questions ambiguës et des questions
-sans réponse dans le corpus. Documenter les langues, la taille et la version
-du corpus, les réponses de référence et la manière de traiter les désaccords.
-Éviter de placer des informations sensibles dans un jeu partagé ; si leur
-emploi est nécessaire et autorisé, limiter les accès et la conservation.
-Ne pas choisir le matériel en évaluant seulement les exemples qu'il réussit.
-
-Comparer au moins une solution de référence adaptée : recherche documentaire
-sans génération, procédure manuelle ou système déjà utilisé. Si les tâches
-ou les niveaux de qualité diffèrent, le résultat ne permet pas de classer
-directement les équipements. Une réponse rapide mais sans source ou erronée
-ne vaut pas une réponse correcte simplement parce qu'elle arrive plus tôt.
-
-TABLEAU 6.1 — Fiche de tâche
-
-Champ | À préciser avant l'essai
-Usage et public | [à définir avec les utilisateurs]
-Question ou opération | [à consigner, sans donnée sensible inutile]
-Corpus et autorisation | [version, date et périmètre]
-Résultat attendu | [source ou critères de réussite, y compris absence de réponse]
-Conditions | [langue, contexte, nombre d'utilisateurs simultanés]
-Critères | [qualité, délai acceptable, énergie et disponibilité]
-Référence | [recherche manuelle ou autre méthode, même tâche]
-
-3. CHOISIR UNE FAMILLE DE MATÉRIEL, PAS UNE PROMESSE
-
-Une carte embarquée peut être compacte et adaptée à certaines tâches simples ;
-ses limites de mémoire, de stockage, de connectique et de support doivent être
-vérifiées. Un mini-PC peut offrir davantage de souplesse dans un faible
-encombrement, mais son refroidissement et ses possibilités de réparation
-varient. Un ordinateur de bureau réemployé peut être accessible et réparable,
-mais son état, sa consommation et les pièces de rechange demandent examen.
-Un serveur peut accueillir davantage de charges ou d'utilisateurs, au prix
-éventuel d'une alimentation, d'un refroidissement et d'une administration
-plus exigeants. Ces descriptions ne sont pas un classement des performances.
-
-Pour chaque candidat, relever le modèle exact, l'état neuf ou réemployé,
-le processeur, la mémoire utilisable, le stockage, les interfaces, le support
-logiciel et les limites environnementales. Si un accélérateur est envisagé,
-vérifier le support réel de la pile logicielle et la mémoire accessible à la
-tâche ; une capacité annoncée sur une fiche ne signifie pas que tout le
-modèle ou son contexte y tiendra. Vérifier également l'alimentation livrée,
-les mises à jour, la disponibilité des pièces et la possibilité d'une
-réparation locale compétente.
-
-TABLEAU 6.2 — Comparaison de candidats
-
-Critère | Candidat A | Candidat B | Référence / preuve
-Tâche et qualité obtenue | [à mesurer] | [à mesurer] | jeu commun
-Mémoire réellement disponible | [à relever] | [à relever] | outil et date
-Stockage et sauvegarde | [à relever] | [à relever] | configuration
-Wh par tâche et repos | [à mesurer] | [à mesurer] | point de mesure
-Temps de réponse et échecs | [à mesurer] | [à mesurer] | protocole commun
-Température et bruit | [à mesurer] | [à mesurer] | conditions ambiantes
-Support et pièces | [à vérifier] | [à vérifier] | fournisseur et date
-Coût complet | [devis] | [devis] | périmètre et validité
-
-[À ACTUALISER — modèles disponibles, versions compatibles, garanties,
-licences, prix, support et conditions de réparation ; citer les sources et
-leurs dates.] Un matériel offert n'est pas nécessairement gratuit à exploiter :
-transport, alimentation, maintenance, formation et remplacement comptent.
-Le réemploi impose de vérifier l'état, l'effacement autorisé des données
-précédentes, la provenance, la sécurité et le support restant ; refuser un
-équipement dangereux ou impossible à maintenir.
-
-4. ESTIMER LA MÉMOIRE SANS CONFONDRE FICHIER ET EXÉCUTION
-
-La taille d'un fichier de modèle n'est qu'une partie du besoin. Pendant
-l'exécution s'ajoutent notamment le système d'exploitation, le programme,
-les bibliothèques, les documents et index, les données temporaires, le
-contexte de la requête et les opérations simultanées. Selon l'architecture,
-une partie peut résider dans une mémoire d'accélérateur et une autre en
-mémoire principale ; le partage et les copies dépendent des logiciels et du
-matériel. Une machine qui charge un modèle au démarrage peut manquer de
-mémoire dès qu'une requête plus longue ou un second utilisateur arrive.
-
-La quantification représente certains paramètres avec une précision réduite
-et peut diminuer les besoins de stockage ou de mémoire. Elle peut aussi
-modifier la qualité, la vitesse et la compatibilité. Son effet ne se déduit
-pas du seul nombre de bits : comparer les versions avec les mêmes tâches et
-examiner les réponses, en particulier dans les langues concernées. Le contexte
-maximal annoncé n'est pas nécessairement utilisable avec la mémoire disponible
-ou à un délai acceptable.
-
-Faire un inventaire au repos, après chargement et pendant les tâches les plus
-exigeantes prévues. Relever mémoire utilisée, mémoire réellement disponible,
-utilisation éventuelle du stockage comme mémoire de secours, erreurs et
-fermetures. Inclure le corpus et les autres services nécessaires. Une forte
-utilisation du stockage comme mémoire peut permettre le démarrage tout en
-rendant le service impraticable ; mesurer la latence et l'énergie plutôt que
-conclure que « ça tient ». Conserver une marge adaptée à l'incertitude et aux
-évolutions, justifiée par des essais ; aucune valeur universelle n'est imposée.
-
-ENCADRÉ — LA MACHINE QUI DÉMARRE N'EST PAS ENCORE UN SERVICE
-
-Le chargement initial ne prouve ni la qualité d'une réponse, ni la capacité
-à servir plusieurs personnes, ni la stabilité au chaud, ni la possibilité
-de récupérer après une coupure. Ne valider un candidat qu'après des essais
-correspondant au service convenu et après vérification des sauvegardes.
-
-5. PRÉPARER LE LIEU ET L'EXPLOITATION
-
-L'implantation doit concilier sécurité physique, aération, accès pour la
-maintenance et protection contre poussière, humidité et projections.
-Consulter les notices : un boîtier trop fermé, un filtre non entretenu ou
-une machine placée au soleil peuvent faire monter la température. À l'inverse,
-laisser une machine sans protection dans un passage fréquenté l'expose aux
-chocs et aux accès non autorisés. Une solution adaptée au site doit être
-validée par une personne compétente, sans obstruer les entrées et sorties
-d'air ni modifier les protections électriques.
-
-Relever l'environnement pendant les essais, avec l'emplacement et l'instrument
-utilisés. La température indiquée par un capteur interne n'est pas la
-température ambiante : consigner les deux séparément quand elles sont
-disponibles. Un ventilateur plus bruyant ou une baisse de fréquence peuvent
-signaler une contrainte thermique ; ces signes ne suffisent pas à diagnostiquer
-seuls une panne. Prévoir un nettoyage hors tension uniquement dans les limites
-autorisées par la notice et les compétences de la personne ; toute intervention
-électrique ou ouverture non autorisée revient au professionnel.
-
-Attribuer un responsable de l'exploitation et un suppléant. Inventorier
-machine, numéro d'identification approprié, versions, supports, configuration
-et contacts de maintenance ; protéger ce registre s'il facilite un accès
-non autorisé. Établir des comptes individuels lorsque possible, limiter les
-privilèges et retirer les accès devenus inutiles. Ne jamais inscrire de mot
-de passe dans un cahier accessible à tous. Le chiffrement, lorsqu'il est
-pertinent, exige une gestion des clés et une procédure de récupération :
-une clé perdue peut rendre une sauvegarde inutilisable.
-
-6. MESURER LA QUALITÉ, LE TEMPS ET L'ÉNERGIE
-
-Étape 1 — Geler le scénario d'essai. Noter matériel, alimentation, système,
-versions des logiciels et du modèle, quantification, paramètres de génération,
-longueur de contexte, corpus, index, connectivité et nombre d'utilisateurs.
-Utiliser le même jeu de tâches, les mêmes règles et, autant que possible, le
-même ordre ou un ordre documenté. Si une différence est inévitable, la noter
-et ne pas attribuer automatiquement l'écart au matériel.
-
-Étape 2 — Définir les temps. Pour une requête, mesurer le délai entre la
-soumission et l'apparition de la première réponse, puis jusqu'à la réponse
-complète si l'interface le permet. Préciser si la recherche documentaire,
-le chargement du modèle et l'attente dans une file sont inclus. Un démarrage
-à froid et une requête après chargement sont deux situations différentes.
-Conserver aussi les délais des échecs et des interruptions ; les exclure
-sans le signaler rendrait artificiellement le système plus rapide.
-
-Étape 3 — Mesurer l'énergie au même périmètre. Relever les Wh à la prise
-appropriée pour une série de tâches, si l'instrument est adapté, et préciser
-si écran, réseau ou stockage externe sont inclus. Diviser l'énergie totale
-de la série par le nombre de tâches effectivement accomplies donne des Wh
-par tâche réussie ; rapporter aussi le nombre de tentatives et d'échecs.
-Ne pas comparer ce chiffre avec celui d'un autre système dont la qualité
-ou le périmètre diffère. Pour isoler approximativement le supplément dû à
-la tâche, on peut comparer à un repos mesuré sur une durée équivalente, en
-indiquant la méthode et l'incertitude ; ne pas présenter cette différence
-comme une mesure exacte.
-
-Étape 4 — Évaluer les réponses. Faire examiner les résultats avec une grille
-préétablie et les sources accessibles. Définir ce qui constitue une réponse
-correcte, une source pertinente, une abstention justifiée et une erreur.
-Noter le nombre évalué et les désaccords, puis calculer les proportions avec
-leurs dénominateurs. Une petite série peut montrer un problème mais ne prouve
-pas une fiabilité générale ; ne pas extrapoler à d'autres langues ou corpus.
-
-Étape 5 — Répéter et documenter. Inclure des périodes de repos, de charge
-soutenue et les conditions de chaleur réellement rencontrées, dans les
-limites du fabricant. Rapporter le nombre d'essais, la médiane des délais
-et leur dispersion ou les valeurs individuelles si l'échantillon est petit.
-Un percentile élevé calculé sur très peu d'essais serait trompeur ; signaler
-plutôt le maximum observé et la taille de l'échantillon. Consigner également
-erreurs, redémarrages et baisse éventuelle des performances au fil du temps.
-
-TABLEAU 6.3 — Journal d'essai
-
-Essai/date | Tâche et version | Conditions et charge | Début/fin |
-  délai première/complète | Wh et périmètre | résultat et source |
-  erreur ou interruption
-[à remplir] | [à remplir] | [à remplir] | [à remplir] | [à calculer] |
-  [à mesurer] | [à évaluer] | [à décrire]
-
-La consommation d'une tâche ne se résume pas à la puissance maximale.
-À titre purement arithmétique, une puissance moyenne supposée de 60 W pendant
-une demi-heure représente 30 Wh. Ce chiffre inventé pour le calcul ne mesure
-aucune machine. En usage réel, le temps de repos, le refroidissement, les
-équipements associés et les tentatives ratées peuvent modifier le bilan.
-Transmettre au chapitre 5 les profils réellement mesurés, pas une seule
-valeur publicitaire.
-
-7. TESTER L'ABSENCE DE CONNEXION ET LA REPRISE
-
-Préparer l'essai avec l'équipe et les usagers, sans interrompre une activité
-critique. Vérifier que les fichiers et modèles nécessaires sont présents,
-que leurs droits d'utilisation permettent le scénario et que les mises à
-jour ou l'authentification ne sont pas supposées disponibles. Utiliser une
-méthode de déconnexion autorisée par le responsable du réseau, sans toucher
-à l'installation électrique. Exécuter le jeu de tâches local ; observer
-quelles fonctions échouent, quels messages sont affichés et si les données
-restent accessibles aux seules personnes autorisées.
-
-Pour la reprise après interruption de courant, coordonner l'essai encadré
-avec le professionnel du chapitre 5. Avant l'essai, vérifier une sauvegarde
-séparée et une procédure de restauration. Après le redémarrage, contrôler
-le système de fichiers par les moyens prévus, l'accès aux documents, la
-cohérence de l'index, la date des données et la fonctionnalité du service.
-Comparer les fichiers restaurés ou leurs contrôles d'intégrité à un état de
-référence connu, selon la procédure retenue. Un démarrage de l'écran ne prouve
-pas la restauration des données.
-
-Une sauvegarde n'est démontrée que si une restauration testée retrouve les
-données nécessaires dans un délai acceptable et avec les autorisations
-correctes. Indiquer ce qui est sauvegardé, la fréquence, le lieu séparé,
-la personne responsable, le délai de restauration visé et la perte maximale
-de données acceptée. Protéger les copies et leurs clés ; respecter les droits
-de retrait et les règles de conservation. Tester la restauration sur un
-environnement approprié sans écraser les données de production.
-
-8. PRENDRE UNE DÉCISION ET SUIVRE LE MATÉRIEL
-
-Une fois les mesures recueillies, réunir utilisateurs, maintenance et
-responsables du budget. Écarter d'abord les options qui ne respectent pas
-les exigences de sécurité, de droits ou de service ; comparer ensuite les
-compromis des options restantes. Une machine moins rapide peut suffire si
-le délai reste acceptable et si elle facilite maintenance et autonomie.
-Une machine plus rapide peut être préférable pour une tâche nécessaire,
-mais seulement si l'alimentation, la chaleur et le support suivent.
-
-Consigner la décision et ses conditions : usage accepté, volume de requêtes,
-mode hors ligne, limite de simultanéité constatée, responsable, pièces et
-prochaine évaluation. Prévoir une voie de retour vers la procédure de
-référence. Une modification du corpus, du modèle, du nombre d'utilisateurs
-ou du logiciel justifie de refaire au moins les essais concernés :
-[À ACTUALISER — versions, correctifs de sécurité, compatibilités et conditions
-de support des composants effectivement retenus.]
-
-La maintenance n'est pas seulement une liste de mises à jour. Il faut
-surveiller les supports de stockage, contrôler l'espace libre, vérifier les
-sauvegardes, appliquer les correctifs selon une procédure testée, suivre les
-incidents et former une seconde personne. Une mise à jour peut casser une
-compatibilité ; prévoir une sauvegarde et un retour arrière appropriés avant
-de la déployer. Si le service est isolé d'Internet, organiser un transfert
-des mises à jour vérifiées qui respecte les règles de sécurité du lab.
-
-RÉSULTATS MESURÉS — GABARIT À REMPLIR
-
-[RÉSULTATS TOGO À INSÉRER] Site, dates, matériel exact et état, configuration,
-versions, corpus, autorisations, langues, conditions ambiantes et instruments.
-
-[RÉSULTATS TOGO À INSÉRER] Tâches prévues et réellement exécutées ; nombre
-de tentatives, réussites, erreurs et abandons ; méthode d'évaluation, qualité,
-sources et désaccords. Conserver le dénominateur de chaque proportion.
-
-[RÉSULTATS TOGO À INSÉRER] Mémoire, stockage, puissance et énergie au repos
-et pendant les tâches ; périmètre de mesure, délais, dispersion, température,
-durée de charge et incertitudes. Mentionner les mesures impossibles ou absentes.
-
-[RÉSULTATS TOGO À INSÉRER] Fonctionnement sans connexion, interruptions,
-reprise, restauration et incidents ; décisions prises avec les utilisateurs,
-limites et comparaison avec la solution de référence.
-
-LIMITES ET ÉCHECS POSSIBLES
-
-Un résultat sur un modèle, une langue et un corpus ne s'applique pas
-automatiquement à un autre. Un changement de version peut modifier la
-mémoire, la qualité ou les délais. Une mesure courte peut manquer une
-surchauffe, une panne intermittente ou une saturation à plusieurs utilisateurs.
-La moyenne d'un ensemble de requêtes ne décrit pas l'attente de la personne
-qui a subi un échec. Conserver les données de contexte et les cas difficiles
-pour éviter qu'un seul chiffre masque les problèmes.
-
-Le calcul local ne garantit pas que les données soient bien protégées ni que
-le service soit maintenable : une dépendance logicielle non documentée, une
-licence restrictive, un disque défaillant ou une personne seule détentrice
-des accès peut le rendre indisponible. Un modèle peut produire une réponse
-plausible mais fausse, y compris lorsqu'il cite une source. Si les critères
-de qualité ne sont pas atteints, utiliser la recherche classique, corriger
-le corpus ou suspendre la génération ; ne pas confier au système une décision
-ou une action physique pour compenser son manque de fiabilité.
-
-La chaleur, la poussière, l'humidité et les coupures peuvent se combiner.
-Lorsqu'une machine dépasse les limites du fabricant ou présente une anomalie,
-arrêter son utilisation selon la procédure sûre et faire intervenir la
-personne compétente. Si les pièces, l'énergie ou les compétences manquent,
-réduire le périmètre ou choisir une autre organisation plutôt que de promettre
-un service que personne ne peut maintenir.
-
-CHECK-LIST DU CHAPITRE 6
-
-□ Usage, utilisateurs, critères de qualité et méthode de référence définis.
-□ Flux locaux et extérieurs identifiés ; mode sans connexion explicité.
-□ Données et jeu d'essai autorisés ; questions difficiles et sans réponse incluses.
-□ Machines comparées avec la même tâche et des configurations documentées.
-□ Mémoire, contexte, corpus, simultanéité et stockage réellement testés.
-□ Temps, énergie, qualité, échecs et conditions ambiantes relevés ensemble.
-□ Implantation et limites thermiques conformes aux notices ; sécurité électrique
-  confiée à des professionnels qualifiés.
-□ Sauvegarde séparée et restauration testée ; reprise après coupure vérifiée.
-□ Support, pièces, coûts complets, accès et responsabilités examinés.
-□ Décision, limites, solution de repli et conditions de réévaluation consignées.
-
-
-PASSAGE À LA PARTIE C
-
-L'infrastructure n'est prête pour un assistant linguistique que si ses limites
-sont connues : documents et usages autorisés, capacité de calcul mesurée,
-énergie disponible, sauvegarde vérifiée et personnes responsables. La partie C
-pourra alors examiner la recherche documentaire, la constitution d'un corpus
-et les modèles linguistiques. Les mesures de la partie B devront être reprises
-si ces nouveaux usages modifient sensiblement la charge ou les risques.
+Conduire les trois séquences de l'atelier avec des outils simples et des
+règles de parole explicites, de façon que des profils hétérogènes
+produisent ensemble une boucle terrain complète. Ce chapitre est écrit
+pour l'animateur ; il peut être lu la veille et gardé à portée de main.
+
+6.1 — Règles de parole et d'arbitrage
+
+Cinq règles sont affichées et rappelées à l'ouverture.
+
+Tableau 6.1 — Règles d'animation
+
+Règle | Formulation | Pourquoi
+Le lieu d'abord | Toute proposition commence par « sur ce lieu, pour ces personnes » | Empêcher les solutions sans situation
+Jamais un maillon seul | Qui propose un capteur dit qui l'alimente, comment la mesure voyage, ce qu'elle déclenche | Forcer la chaîne complète
+Chaque métier parle de sa colonne | On ne contredit pas une contrainte d'un autre métier, on pose une question | Respecter les expertises, éviter les faux débats
+Chaud ou froid, pas les deux sans le dire | Toute donnée et toute action sont classées | Séparer réflexe et gouvernance dès la conception
+Une case vide est une décision à prendre | On ne passe pas la porte avec une case vide non assumée | Produire des livrables complets
+
+L'animateur arbitre par la question, pas par l'opinion : « quelle grandeur
+permettrait de trancher ? », « qui serait responsable de ce maillon ? »,
+« que se passe-t-il si ce maillon tombe ? ».
+
+6.2 — Séquence 1 : l'ancrage
+
+La séquence d'ancrage dure un quart du temps. Elle part de la visite du
+lieu ou de son récit par les personnes qui le vivent.
+
+Étape 1 — Raconter la situation. Les personnes concernées décrivent ce qui
+se passe, quand, pour qui. Les métiers écoutent et notent sur des cartes
+Personne (qui est concerné) et des cartes Contrainte (ce qui s'impose :
+pluie, vandalisme, absence de réseau, règlement, budget).
+
+Étape 2 — Trier ce que l'on sait et ce que l'on ignore. Deux colonnes au
+mur. Ce que l'on ignore devient la première liste de grandeurs à mesurer ;
+ce que l'on sait devient la première liste de contraintes.
+
+Étape 3 — Formuler la question de service. Une phrase qui dit ce que le
+système doit permettre, pour qui, et ce qui changera si cela fonctionne.
+Pas de composant dans cette phrase.
+
+Tableau 6.2 — Fiche de situation produite en séquence 1
+
+Champ | Exemple (abri bus)
+Lieu | Arrêt de bus de l'avenue, côté pair, trottoir exposé sud
+Personnes | Usagers du bus de midi, personnes âgées du quartier, écoliers à 16 h
+Situation vécue | Attente en plein soleil, air chargé par les véhicules à l'arrêt, bruit continu
+Ce que l'on sait | Pas d'ombre entre 11 h et 16 h, trafic dense, éclairage public à proximité
+Ce que l'on ignore | Niveaux réels de particules et de température au niveau des visages, fréquentation par créneau
+Question de service | Permettre d'attendre à l'ombre, dans un air moins chargé, et savoir quand l'air se dégrade
+Porte 1 | Question située, partagée par les usagers présents, observable : franchie
+
+6.3 — Séquence 2 : la chaîne
+
+La séquence de la chaîne occupe la moitié du temps. Elle se joue avec des
+cartes et se conclut sur la matrice.
+
+Étape 4 — Distribuer les cartes de maillon. Chaque jeu correspond à un
+maillon : cartes Énergie (réseau, solaire, batterie remplaçable, mixte,
+récupération), cartes Capteur (par grandeur), cartes Transmission (par
+étage), cartes Modèle (filtrage, détection, prévision, corrélation),
+cartes Trigger (seuil, hystérésis, persistance, fenêtre, combinaison),
+cartes Action (voyant, notification, enregistrement, actuation douce,
+actuation à risque, décision lente). Chaque carte porte au verso ses
+questions de vérification. La filiation avec les boîtes à outils IoT
+ouvertes, qui associent déjà cartes Capteur, Trigger et Action, est
+assumée ; la méthode ajoute Énergie, Transmission et Modèle pour obtenir la
+chaîne complète.
+
+Étape 5 — Composer des chaînes. Par petits groupes mixtes, poser six cartes
+en ligne, une par maillon, qui répondent à la question de service. Chaque
+groupe produit deux ou trois chaînes. La règle « jamais un maillon seul »
+s'applique : une chaîne incomplète est retournée face cachée.
+
+Étape 6 — Remplir la matrice morphologique. Les chaînes des groupes sont
+reportées dans la matrice morphologique au mur : une ligne par maillon,
+une colonne par option proposée. Les incompatibilités sont marquées
+(actionneur gourmand et batterie remplaçable ; radio longue portée et
+image). Deux ou trois chemins survivants sont choisis : au moins un chemin
+frugal et un chemin de gouvernance.
+
+Étape 7 — Séparer chaud et froid. Pour chaque chemin, chaque donnée et
+chaque action sont classées : réflexe sur place, ou alimentation de la
+base et de la décision lente. Le seuil de chaque trigger reçoit un
+propriétaire.
+
+Étape 8 — Remplir la matrice transversale. Chaque métier passe en revue
+les six maillons du chemin retenu et inscrit sa case : ce qu'il livre, ce
+qu'il exige, ce qu'il ne peut pas garantir. Les cases contestées sont
+marquées pour la plénière.
+
+Étape 9 — Plénière d'arbitrage et porte 2. Les cases contestées sont
+discutées une par une, avec la règle de la question. Un maillon sans
+responsable, sans grandeur ou sans mode de panne bloque la porte.
+
+Schéma 6.1 — Exemple de chaîne frugale composée en séquence 2
+
+  Énergie      Capteur        Transmission   Modèle          Trigger            Action
+  ─────────    ───────────    ────────────   ─────────────   ────────────────   ─────────────
+  Batterie     Particules     LoRa vers      Filtrage        PM > seuil 15 min  Voyant orange
+  remplaçable  optique +      passerelle     médian +        + hystérésis       + pictogramme
+  6 mois       température    (1 msg / 10')  seuil adaptatif + fenêtre 7h–21h   + journal
+       ↑                                                                               │
+       └────────────────── chaud : voyant sur place ; froid : séries vers la base ◄────┘
+
+Tableau 6.3 — Carte de maillon : recto et verso
+
+Face | Contenu | Exemple (carte « Radio longue portée bas débit »)
+Recto | Nom, pictogramme, famille, une phrase | Transmission — quelques octets, quelques fois par heure, sur des centaines de mètres à des kilomètres
+Verso | Questions de vérification | Y a-t-il une passerelle alimentée à portée ? Le message tient-il en quelques octets ? Que se passe-t-il si trois messages successifs sont perdus ? Qui exploite la passerelle ?
+Verso | Incompatibilités fréquentes | Images, audio brut, cadence inférieure à la minute, acquittement garanti
+
+6.4 — Séquence 3 : l'exécution
+
+La dernière séquence transforme la chaîne retenue en engagements.
+
+Étape 10 — Ouvrir les fiches de maillon. Pour chaque maillon du chemin
+retenu, le responsable désigné remplit la fiche : spécification, grandeur
+de référence, mode de défaillance, test prévu. Les résultats restent vides.
+
+Étape 11 — Planifier le prototype. Un prototype de boucle complète, même
+grossier, est préféré à un prototype parfait d'un seul maillon. On fixe ce
+qui sera réel (capteur, radio, voyant) et ce qui sera simulé (le modèle
+peut d'abord être un seuil, l'énergie peut d'abord être une prise), et la
+date à laquelle chaque simulation est remplacée.
+
+Étape 12 — Esquisser le plan de déploiement. Premier nœud, premier lieu,
+première période d'observation, premiers critères d'arrêt. Le chapitre 7
+détaille le contenu.
+
+Étape 13 — Porte 3 : décision de passage. Le décideur se prononce devant
+tous : prototype oui, non, ou sous conditions, avec budget d'essai et
+date de revue. La décision est écrite sur la fiche de décision et signée.
+
+6.5 — Animer des profils hétérogènes
+
+Les difficultés d'animation sont prévisibles et se traitent par les
+outils, pas par la persuasion.
+
+Tableau 6.4 — Situations d'animation et réponses
+
+Situation | Réponse de l'animateur
+Un métier monopolise la parole avec son vocabulaire | Revenir à la carte : « montre-moi sur la chaîne où cela se place »
+Le décideur veut une solution avant la fin de l'ancrage | Afficher la porte 1 : « quelle question de service cette solution sert-elle ? »
+Les usagers se taisent devant les techniciens | Travail en petits groupes mixtes où l'usager tient les cartes Personne et Contrainte
+Un désaccord technique bloque | Demander la grandeur qui tranche et la reporter dans la fiche de maillon comme test prévu
+La discussion dérive vers le cloud et la plateforme | Rappeler la règle : la fonction de base tient sans réseau distant ; le reste est option
+Une case reste vide | La nommer explicitement comme décision à prendre, avec un responsable et une date
+
+6.6 — Variantes de l'atelier
+
+La méthode se décline selon l'objet. Un atelier d'audit prend un système
+existant et redessine sa chaîne pour trouver les maillons manquants. Un
+atelier de réplication part d'une chaîne validée sur un site et l'adapte à
+un autre, maillon par maillon. Un atelier sectoriel utilise les matrices de
+la partie D comme cartes de départ. Dans tous les cas, les trois
+séquences, les cinq questions et les trois portes restent les mêmes.
+
+Check-list — L'animation a-t-elle tenu la méthode ?
+
+□ Les cinq règles ont été affichées et appliquées.
+□ La porte 1 a été franchie avant toute carte de maillon.
+□ Chaque chaîne posée comportait six cartes.
+□ Au moins un chemin frugal et un chemin de gouvernance ont été comparés.
+□ Chaud et froid ont été séparés pour chaque donnée et chaque action.
+□ Chaque seuil a reçu un propriétaire.
+□ La décision de passage a été écrite et signée.
+
+
+CHAPITRE 7 — DE L'ATELIER AU PROTOTYPE ET AU PLAN DE DÉPLOIEMENT
+
+OBJECTIF
+
+Transformer les livrables de l'atelier en un prototype de boucle complète,
+puis en un plan de déploiement frugal, exécutable sans dépendance cloud
+lourde, avec des critères d'arrêt explicites. Ce chapitre fait le lien avec
+les briques de la partie C et les conditions d'exploitation de la partie E.
+
+7.1 — Le prototype de boucle complète
+
+Le premier prototype n'a pas pour but de bien mesurer ; il a pour but de
+faire exister les six maillons ensemble, sur le lieu ou à proximité, et de
+découvrir les problèmes d'interface que l'atelier n'a pas vus. Un capteur
+sur une carte de développement, alimenté par une batterie USB, émettant en
+LoRa vers une passerelle posée sur une fenêtre, avec un seuil fixe et un
+voyant : c'est un prototype de boucle complète. Un capteur étalonné en
+laboratoire sans transmission ni action n'en est pas un.
+
+Tableau 7.1 — Ce qui est réel et ce qui est simulé au premier prototype
+
+Maillon | Réel dès le premier prototype | Simulation acceptable | Remplacé au plus tard
+Énergie | Mesure de la consommation réelle | Alimentation sur prise ou batterie USB | Avant le premier mois sur site
+Capteur | Le composant pressenti, en position réelle | Étalonnage sommaire | Avant toute publication de valeur
+Transmission | L'étage principal réel | Étages secondaires par câble | Avant le déploiement multi-nœuds
+Modèle | Filtrage réel | Seuil fixe à la place du modèle adaptatif | Après un mois de séries
+Trigger | Journal réel des déclenchements | Fenêtre et hystérésis simplifiées | Avant toute notification à des tiers
+Action | Le signal ou l'actionneur en vraie grandeur | Actuation remplacée par un voyant | Jamais pour une action à risque sans analyse
+
+7.2 — Les tests de boucle
+
+Le prototype est soumis à quatre tests qui correspondent aux quatre
+échecs les plus fréquents.
+
+Le test de nuit : le système fonctionne-t-il sans intervention et sans
+réseau distant pendant une nuit complète, et le journal le prouve-t-il ?
+
+Le test de coupure : que se passe-t-il quand on coupe tour à tour
+l'énergie, la transmission et la passerelle ? Le système reprend-il seul,
+et dans quel état ?
+
+Le test de l'usager : une personne qui n'a pas participé à l'atelier
+comprend-elle, devant l'objet, ce qui est mesuré et ce que signifie le
+signal ?
+
+Le test de l'effet : l'action a-t-elle un effet observable, et la chaîne ou
+une personne l'observe-t-elle ?
+
+Fiche de test de boucle
+
+Prototype et version : [à compléter]
+Lieu et période du test : [à compléter]
+Test de nuit — résultat et journal : [RÉSULTATS TERRAIN À INSÉRER]
+Test de coupure — énergie, transmission, passerelle : [RÉSULTATS TERRAIN À INSÉRER]
+Test de l'usager — personnes, compréhension, remarques : [RÉSULTATS TERRAIN À INSÉRER]
+Test de l'effet — effet attendu, effet observé : [RÉSULTATS TERRAIN À INSÉRER]
+Décision : poursuivre / corriger / arrêter : [à compléter]
+
+7.3 — Le déploiement frugal
+
+Le déploiement frugal repose sur quatre principes : le traitement au plus
+près, la synchronisation différée, les composants remplaçables et la
+responsabilité locale.
+
+Le traitement au plus près place le filtrage, le trigger et l'action
+chaude sur le nœud ou la passerelle. Le cloud n'est pas interdit ; il est
+optionnel et différé. Une passerelle locale, un mini-ordinateur ou un
+serveur de l'organisation suffisent à héberger la base froide d'un
+quartier ou d'une exploitation.
+
+La synchronisation différée accepte que les données remontent par
+paquets, quand le lien existe, et que l'analyse froide ait un retard de
+quelques heures ou de quelques jours. Ce retard est sans conséquence pour
+la gouvernance et libère la boucle chaude de toute dépendance.
+
+Les composants remplaçables privilégient les cartes, capteurs et radios
+disponibles localement et documentés, dont une personne du territoire
+peut assurer le remplacement. Un composant unique et introuvable est une
+dette.
+
+La responsabilité locale désigne, pour chaque nœud, une personne qui le
+voit, le nettoie, remplace la batterie et signale les anomalies. Sans cette
+personne, le nœud mourra en silence.
+
+Schéma 7.1 — Architecture de déploiement frugal
+
+  LIEU                          PROXIMITÉ                         ORGANISATION
+  ┌───────────┐  radio locale   ┌─────────────────┐  réseau, différé  ┌──────────────────┐
+  │ Nœud      │ ──────────────► │ Passerelle       │ ────────────────► │ Base froide       │
+  │ capteur   │                 │ filtrage, trigger│                   │ séries, cartes    │
+  │ énergie   │ ◄────────────── │ action chaude    │ ◄──────────────── │ revue des seuils  │
+  │ voyant    │  seuils révisés │ stockage tampon  │  nouveaux seuils  │ décision froide   │
+  └───────────┘                 └─────────────────┘                   └──────────────────┘
+  fonctionne seul                fonctionne sans réseau                 peut être hors ligne
+                                                                        plusieurs jours
+
+7.4 — Le plan de déploiement
+
+Le plan de déploiement tient en une double page. Il décrit le premier nœud,
+puis la montée en nombre, les responsables, le budget par maillon, la
+période d'observation et les critères d'arrêt.
+
+Tableau 7.2 — Structure du plan de déploiement
+
+Rubrique | Contenu | Source dans l'atelier
+Premier nœud | Lieu exact, chemin morphologique retenu, date d'installation, responsable local | Boucle dessinée, fiches de maillon
+Période d'observation | Durée, grandeurs suivies, revue intermédiaire | Séparation chaud / froid
+Montée en nombre | Conditions pour un deuxième puis un dixième nœud, écarts autorisés entre nœuds | Porte 3
+Budget par maillon | Matériel, installation, maintenance, remplacement, retrait | Fiches de maillon, chapitre 20
+Responsabilités | Propriétaire de chaque seuil, responsable de chaque nœud, instance de revue froide | Matrice transversale, chapitre 19
+Obligations | Données, sécurité, autorisation d'installation, information du public | Chapitre 21
+Critères d'arrêt | Conditions qui conduisent à suspendre ou retirer, et procédure de retrait | Décision de passage
+
+7.5 — Les critères d'arrêt
+
+Un plan sans critères d'arrêt est une promesse de persistance. La méthode
+exige que l'on décide, avant d'installer, ce qui conduirait à retirer :
+une fausse alerte par jour pendant un mois, une plainte non résolue, une
+batterie à remplacer plus d'une fois par trimestre, un responsable local
+parti sans remplaçant, un effet attendu non observé après la période
+convenue. Retirer un nœud dans ces conditions n'est pas un échec de la
+méthode ; c'est la méthode.
+
+7.6 — Le budget par maillon
+
+Le budget est construit en suivant la chaîne, pas en additionnant un
+devis. Pour chaque maillon : coût d'achat, coût d'installation, coût de
+maintenance annuel, coût de remplacement, coût de retrait. Les coûts
+humains (visites, revues, relectures, information du public) figurent en
+clair. Le chapitre 20 fournit la méthode détaillée ; le plan de
+déploiement en reprend la synthèse.
+
+Tableau 7.3 — Gabarit de budget par maillon
+
+Maillon | Achat | Installation | Maintenance / an | Remplacement | Retrait
+Énergie | [ ] | [ ] | [ ] | [ ] | [ ]
+Capteur | [ ] | [ ] | [ ] | [ ] | [ ]
+Transmission | [ ] | [ ] | [ ] | [ ] | [ ]
+Modèle | [ ] | [ ] | [ ] | [ ] | [ ]
+Trigger | [ ] | [ ] | [ ] | [ ] | [ ]
+Action | [ ] | [ ] | [ ] | [ ] | [ ]
+Humain (revues, information, relectures) | [ ] | [ ] | [ ] | [ ] | [ ]
+
+7.7 — Passer la main aux briques et aux secteurs
+
+À la sortie de ce chapitre, l'équipe dispose d'une chaîne, d'une matrice,
+de fiches, d'un prototype et d'un plan. La partie C approfondit chaque
+maillon pour celles et ceux qui doivent le construire : énergie autonome,
+calcul en périphérie, capteurs, flux et état du monde, chaîne de décision
+sécurisée, actionneurs. La partie D montre comment la même ossature se
+remplit dans cinq secteurs. La partie E traite de ce qui fait durer :
+équipe, budget, éthique, maintenance, apprentissage et réplication.
+
+Check-list — L'atelier a-t-il une suite ?
+
+□ Un prototype de boucle complète est planifié, avec ce qui est réel et ce qui est simulé.
+□ Les quatre tests de boucle sont prévus avec dates et personnes.
+□ Le plan de déploiement tient en une double page et couvre les sept rubriques.
+□ Les critères d'arrêt sont écrits avant l'installation.
+□ Le budget suit la chaîne et inclut le coût humain et le retrait.
+□ La date de revue froide est fixée et son instance désignée.

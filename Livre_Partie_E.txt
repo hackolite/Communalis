@@ -1,792 +1,1897 @@
-PARTIE E — AGIR EN SÉCURITÉ
+PENSER L'ESPACE, DÉPLOYER LE RÉEL
+La méthode Spatial Intelligence : de l'atelier collaboratif au déploiement terrain
 
-De l'observation à l'action, un changement de responsabilité
+PARTIE E — DÉPLOYER ET FAIRE DURER
 
-Les parties précédentes ont montré comment rechercher des documents, recueillir
-des observations et construire une représentation située et révisable du
-territoire. Cette partie traite d'un autre geste : modifier une situation
-physique. Ouvrir une vanne ou mettre un ventilateur en marche ne se réduit pas
-à afficher une réponse. Une erreur peut gaspiller une ressource, endommager
-une installation ou exposer quelqu'un à un danger. Elle peut aussi détériorer
-la confiance dans un projet qui se voulait utile.
+Équipe, budget, obligations, maintenance, apprentissage, réplication
 
-Il faut donc distinguer trois phrases : « une mesure indique que le sol est
-sec », « une personne propose d'arroser » et « l'arrosage a effectivement eu
-lieu ». La première dépend de la qualité d'une mesure située ; la deuxième est
-une hypothèse d'action ; la troisième exige une observation de l'effet, et non
-seulement une trace informatique de la commande. Aucune de ces phrases ne
-garantit les deux autres.
+Un système situé n'est durable que si les personnes qui en dépendent
+peuvent comprendre ses limites, le maintenir, le corriger et, au besoin, y
+renoncer. Cette partie traite de ce qui entoure la boucle terrain et la
+fait vivre : l'organisation des responsabilités, le budget par maillon, les
+règles de données et de droit, la maintenance, l'apprentissage prudent à
+partir des usages, puis la coopération entre sites. La réplication vient
+après la capacité locale, non avant elle.
 
-La démarche de Communalis ne fait jamais commander directement un équipement
-par un modèle de langage. Le modèle peut contribuer à présenter des éléments
-et à formuler une proposition, mais il ne détient ni la voie de commande ni le
-pouvoir de changer les règles de sécurité. Des règles indépendantes, une
-validation humaine avant chaque activation et des protections physiques
-appropriées constituent des conditions distinctes. Les installations et
-interventions sur les équipements sont confiées à du personnel qualifié.
-L'ensemble reste subordonné à une analyse des risques propre au site.
+  Chapitre 19 — Équipe, rôles et partenaires
+  Chapitre 20 — Budget et approvisionnement
+  Chapitre 21 — Éthique, droit et gouvernance des données
+        │
+        ▼  mise en service
+  Chapitre 22 — Maintenance et dépannage
+  Chapitre 23 — Apprentissage continu et mémoire d'expérience
+  Chapitre 24 — Réseau de nœuds et réplication
 
-Dans cette partie, les exemples sont fictifs et servent à raisonner ; ils ne
-décrivent pas des installations effectivement réalisées au Togo. Les champs
-de résultats sont volontairement vides. Les indications « à définir » ne sont
-pas des consignes universelles : elles désignent des décisions à prendre avec
-les responsables du procédé avant un essai. Les textes réglementaires, normes,
-caractéristiques de produits, prix et disponibilités changent : leurs références
-doivent être vérifiées au moment du projet.
+Ces mouvements ne se succèdent pas une fois pour toutes. Une panne peut
+révéler une lacune de formation ; une correction peut rendre nécessaire
+une nouvelle sauvegarde ; un échange entre sites peut conduire à revoir une
+procédure locale. Dans chaque cas, les personnes concernées doivent pouvoir
+contester la décision, et un modèle, quel qu'il soit, ne commande jamais
+directement un équipement.
+
+Les procédures ci-dessous sont des propositions à adapter, pas le récit
+d'un déploiement. Le repère [RÉSULTATS TERRAIN À INSÉRER] signale les
+observations qui devront être documentées avant publication. Le repère
+[À ACTUALISER — ...] indique une information dépendante du temps, du lieu,
+d'une source ou d'une décision qui doit être vérifiée et datée. Les modèles
+et seuils suggérés sont des outils de discussion, non des normes ni des
+garanties.
 
 
-CHAPITRE 14 — LA CHAÎNE DE DÉCISION SÉCURISÉE
-Maturité : 🔴 expérimental
+CHAPITRE 19 — ÉQUIPE, RÔLES ET PARTENAIRES
 
 Objectif
 
-Construire une chaîne dans laquelle une proposition d'action reste distincte
-de son autorisation et de son exécution. Le lecteur doit pouvoir identifier
-qui décide, quelles conditions sont vérifiées indépendamment du modèle, ce qui
-se produit lorsqu'une information manque et comment une décision est ensuite
-examinée. L'objectif n'est pas d'automatiser le jugement humain, mais de lui
-donner une place réelle, située entre des contrôles techniques et des
-responsabilités clairement attribuées.
-
-Une chaîne sûre n'est pas simplement une succession d'écrans de confirmation.
-Elle est une organisation de pouvoirs : le droit de proposer n'est pas celui
-de modifier une limite ; le droit d'approuver n'est pas celui de contourner
-une protection ; l'accès au journal ne donne pas le droit d'en effacer les
-traces. Une personne habilitée peut refuser une action même si toutes les
-règles indiquent qu'elle est admissible. À l'inverse, son accord ne rend pas
-admissible une action que les règles ou les protections interdisent.
+Constituer une équipe capable de prendre des décisions, d'exécuter le
+travail annoncé et de rendre des comptes aux personnes concernées.
+Construire des partenariats dont les apports, les limites, la sortie et
+la gestion des désaccords sont compréhensibles avant toute mise en commun.
 
 Matériel et compétences
 
-Il faut d'abord une description du procédé et de son environnement, un plan
-des personnes exposées, les documents disponibles sur les équipements et un
-lieu pour conserver les décisions. L'équipe réunit au minimum une personne
-responsable du site, une compétence sur le procédé concerné, du personnel
-qualifié pour les installations, une compétence d'analyse de risques, une
-personne capable de vérifier les règles et une personne chargée de la
-gouvernance des données. Les futurs opérateurs et les personnes susceptibles
-d'être affectées participent à la définition du besoin et aux essais
-d'interface. Leur connaissance des horaires, des passages et des pratiques
-locales peut révéler un danger absent d'un plan technique.
+Prévoir du temps de concertation, un espace accessible, des supports dans
+les langues appropriées, des moyens de restitution et un budget de
+participation. Il faut une animation attentive aux rapports de pouvoir,
+des compétences de coordination, de maintenance et de gestion des
+données, ainsi qu'un accès à un conseil juridique local lorsque les
+accords ou traitements le nécessitent. Les connaissances des habitants,
+des métiers et des locuteurs sont des compétences de projet, non une
+simple matière première.
 
-Un environnement de simulation séparé, des données de test identifiées comme
-telles et des moyens de consigner les essais permettent de commencer sans
-charge réelle. Pour une installation physique, il faut en outre des
-protections adaptées, conçues et vérifiées par des professionnels qualifiés,
-ainsi qu'un dispositif d'arrêt ou une autre mesure de réduction du risque
-selon l'analyse du procédé. Un ordinateur, un relais et un programme ne
-constituent pas à eux seuls un système de sécurité.
+19.1 — Une équipe est une organisation de responsabilités
 
-Encadré — Une limite de ce chapitre
+Nommer une personne ne suffit pas à créer une capacité. Une responsabilité
+effective suppose un mandat compréhensible, du temps, des moyens, l'accès
+aux informations nécessaires et le pouvoir de demander de l'aide ou
+d'interrompre une activité. Une personne bénévole peut apporter un savoir
+précieux ; le projet ne doit pas supposer que sa disponibilité est
+illimitée. La documentation et une relève permettent d'éviter qu'un départ
+transforme une compétence en point de défaillance unique.
 
-Ce texte aide à poser les bonnes questions et à organiser les preuves ; il ne
-certifie aucune architecture. Les exigences applicables, y compris les
-autorisations, la protection des personnes et la conformité des installations,
-doivent être identifiées localement par les personnes compétentes.
-[À ACTUALISER — textes, normes et procédures applicables au site, versions,
-autorités compétentes et date de vérification.]
+Dans une petite équipe, plusieurs fonctions peuvent être réunies. Cela doit
+être explicite : la même personne peut coordonner et tenir l'inventaire,
+mais une décision de sécurité ne devrait pas reposer uniquement sur le
+développeur qui souhaite déployer. Si personne d'indépendant ne peut
+examiner une fonction risquée, cette fonction attend. La possibilité de
+signaler une difficulté sans représailles importe autant que l'organigramme.
 
-14.1  Partir d'une décision, pas d'un modèle
+TABLEAU 19.1 — RÔLES ET QUESTIONS À TRANCHER
 
-Une commune ou un collectif peut vouloir préserver un jardin, assurer une
-ventilation ou simplement éviter des déplacements inutiles. Avant de choisir
-un actionneur, il faut décrire le service actuel : qui constate le besoin,
-comment l'intervention est décidée, quelles sont les interruptions
-acceptables et qui peut réparer. Une solution manuelle peut rester préférable
-si elle répond au besoin avec moins de dépendances. Une recommandation
-documentaire sans commande peut aussi suffire.
+Fonction | Mission principale | Pouvoir nécessaire | Relève à prévoir
+Coordination | planifier, arbitrer et rendre compte | convoquer et suspendre une étape | [à désigner]
+Données | tenir le registre, organiser accès et demandes | bloquer un traitement non autorisé | [à désigner]
+Maintenance | inventaire, sauvegardes, réparations | isoler un matériel défaillant | [à désigner]
+Langues | conseiller, traduire et relire dans le contexte | signaler une formulation impropre | [à désigner]
+Animation | organiser la participation et la restitution | remonter un désaccord sans filtrage | [à désigner]
+Sécurité | examiner les risques et conditions de reprise | exiger un arrêt et une vérification | [à désigner]
+Usagers concernés | exprimer besoins, limites et retours | accès aux décisions et recours convenus | [à définir]
 
-L'analyse commence par une question vérifiable : « Dans quelles conditions
-une personne peut-elle demander une courte intervention sur cet équipement ? »
-Elle ne commence pas par « Que pourrait contrôler le modèle ? ». Le périmètre
-comprend la source d'énergie, le matériel, les capteurs, l'interface, le
-réseau, les personnes présentes et l'environnement. Les effets indirects
-comptent : une vanne ouverte peut modifier une disponibilité d'eau ailleurs ;
-un ventilateur peut déplacer de la poussière ou gêner une activité voisine.
+Ces intitulés sont des fonctions de travail, non des qualifications
+juridiques automatiquement attribuées. Une mission peut nécessiter une
+compétence professionnelle externe. [À ACTUALISER — titulaires,
+suppléants, disponibilités et coordonnées utiles dans le registre interne.]
 
-Pour chaque conséquence redoutée, l'équipe décrit une situation de départ,
-une cause, les personnes ou biens exposés, puis les mesures de prévention et
-de protection. Elle cherche aussi les causes communes : une même alimentation,
-une horloge erronée ou un mauvais identifiant peuvent affecter simultanément
-plusieurs contrôles apparemment distincts. Deux vérifications qui utilisent
-la même donnée non fiable ne sont pas nécessairement deux protections.
+19.2 — Pas à pas : répartir le travail
 
-Tableau 14.1 — Exemple de registre de décision à compléter
+Étape 1. Partir des tâches, non des titres. Dresser la liste des opérations
+de la première phase : consultation, vérification des sources, rédaction
+des notices, achats, installation, sauvegarde, suivi des incidents,
+réponse aux demandes, communication et bilan. Ajouter les tâches
+invisibles : transport, préparation des réunions, traduction, relecture,
+accueil et transmission à une personne qui rejoint l'équipe. Chiffrer
+leur temps dans le budget du chapitre 20, qu'il soit payé ou apporté en
+nature.
 
-Élément                     | Question à documenter
-----------------------------|-----------------------------------------------
-Service attendu             | Quelle intervention, pour quel besoin ?
-Périmètre                   | Quel lieu, équipement, période et public ?
-Personnes exposées          | Qui utilise, entretient ou traverse le lieu ?
-Actions permises            | Quelles actions précisément identifiées ?
-Actions interdites          | Quelles actions ou circonstances exclure ?
-Sources et incertitudes     | Quelles mesures et quels documents, de quand ?
-État sûr                    | Quel comportement pour chaque panne envisagée ?
-Autorité                    | Qui peut refuser, approuver ou arrêter ?
-Preuve et révision          | Quels essais, quelle date, quel responsable ?
+Étape 2. Pour chaque tâche, identifier une personne qui réalise, une
+personne qui assume la décision, celles qu'il faut consulter et celles
+qu'il faut informer. Dans une petite équipe, une personne peut occuper
+plusieurs colonnes ; l'important est d'éviter une décision dont personne
+ne répond ou une consultation annoncée comme un partage de pouvoir.
 
-La ligne « état sûr » mérite une attention particulière. Pour certains
-procédés, couper une énergie peut réduire le danger ; pour d'autres, maintenir
-une fonction ou suivre une séquence de mise en sécurité peut être nécessaire.
-La perte d'alimentation peut produire un état différent de celui demandé par
-le logiciel. L'équipe doit donc décrire l'état physique recherché, les moyens
-effectifs de l'obtenir et ce qui se passe si ces moyens échouent. Si elle ne
-peut pas démontrer une réponse acceptable à une panne importante, elle ne
-passe pas à l'action réelle.
+TABLEAU 19.2 — MATRICE DE DÉCISION À COMPLÉTER
 
-14.2  Séparer les pouvoirs et les voies techniques
+Décision | Prépare | Décide | Consulte | Informe | En cas de désaccord
+Choix de l'usage | [ ] | [ ] | [ ] | [ ] | [ ]
+Admission d'une source | [ ] | [ ] | [ ] | [ ] | [ ]
+Commande de matériel | [ ] | [ ] | [ ] | [ ] | [ ]
+Suspension d'un traitement | [ ] | [ ] | [ ] | [ ] | [ ]
+Publication d'un bilan | [ ] | [ ] | [ ] | [ ] | [ ]
 
-Le modèle de langage travaille sur une copie des informations qu'il est
-autorisé à consulter. Il peut rédiger une proposition lisible : objet
-concerné, intervention suggérée, raisons, sources, incertitudes et points à
-vérifier. Il peut aussi conclure qu'il ne sait pas. Ce texte est une entrée
-non fiable pour la suite, même lorsqu'il paraît convaincant. Un document
-récupéré peut être faux, périmé ou contenir une instruction hostile ; une
-traduction peut être ambiguë ; une mesure peut appartenir à un autre lieu.
-La présence d'une citation ne transforme pas une recommandation en commande
-autorisée.
+La matrice doit correspondre aux engagements réels. Elle ne retire pas
+aux personnes concernées les possibilités de refus ou de recours prévues
+par le dispositif et les règles applicables.
 
-La proposition ne doit disposer d'aucun accès direct au contrôleur, à
-l'alimentation de l'actionneur, aux identifiants de commande ou à la
-configuration des règles. La séparation doit être effective dans les accès
-et les connexions, pas seulement promise dans une phrase adressée au modèle.
-Un composant distinct reçoit éventuellement une demande structurée limitée
-à une liste fermée d'actions et de cibles. Il vérifie cette demande sans
-demander au modèle de juger sa propre sécurité. Les champs inconnus, les
-identifiants ambigus et les valeurs hors du domaine explicitement admis
-entraînent un refus.
+Étape 3. Écrire une fiche de rôle. Indiquer mission, tâches exclues,
+compétences requises, temps disponible, moyens, décision autorisée,
+personne à alerter, conditions de rémunération ou de contribution en
+nature, durée du mandat et suppléance. Demander à la personne pressentie
+si elle accepte ce périmètre. Si elle doit cumuler plusieurs rôles,
+discuter la charge et les conflits d'intérêts ; réduire le périmètre plutôt
+que de prétendre qu'elle peut tout assurer.
 
-Schéma 14.1 — De la proposition à l'effet, sans voie directe
+Étape 4. Organiser la transmission. Conserver un inventaire et des
+procédures dans un emplacement connu et protégé ; ne pas y déposer de
+secrets en clair. Définir qui peut attribuer et retirer les accès, et
+comment une personne autorisée récupère les informations nécessaires en
+cas d'absence. Tester la relève sur une tâche ordinaire, puis documenter
+les obstacles. Un changement de fonction déclenche la révision des accès
+et la restitution des matériels et documents confiés.
 
-  Documents autorisés + observations qualifiées
-                       |
-                       v
-  LLM : texte, sources, incertitudes, proposition
-                       |
-                       v
-  Demande structurée à liste fermée
-                       |
-                       v
-  Règles indépendantes : admissible ? ---- non / inconnu ---> refus
-                       |
-                      oui
-                       v
-  Personne habilitée : approuve cette demande ? ---- non ---> refus
-                       |
-                      oui
-                       v
-  Recontrôle indépendant des conditions juste avant l'activation
-                       |
-                       v
-  Voie de commande autorisée + protections physiques indépendantes
-                       |
-                       v
-  Équipement ----> effet physique observé, ou effet inconnu
+Étape 5. Définir le circuit d'alerte. Toute personne participant au projet
+doit savoir comment signaler une erreur, une panne, une atteinte possible
+aux données ou une inquiétude de sécurité, y compris si son interlocuteur
+habituel est impliqué. L'alerte suit une voie courte ; le responsable
+désigné accuse réception, protège les personnes et décide si l'activité
+doit être suspendue. La reprise requiert une vérification indépendante
+adaptée au risque et une trace de la décision.
 
-  Arrêt, panne ou anomalie : appliquer l'état sûr défini pour le procédé ;
-  une nouvelle activation exige à nouveau toute la chaîne.
+  Difficulté ou inquiétude
+            ↓
+  Signalement accessible ──→ personne de remplacement si conflit
+            ↓
+  Protection / suspension si nécessaire
+            ↓
+  Examen, correction, décision de reprise ou arrêt
+            ↓
+  Retour à la personne ayant signalé, sans divulgation excessive
 
-Le schéma représente des fonctions, pas un câblage ni une certification.
-Les protections physiques sont conçues pour le danger réel et ne doivent pas
-dépendre du bon fonctionnement du modèle ou de son logiciel de recommandation.
-L'équipe vérifie également que le moteur de règles ne peut être modifié par
-le LLM ni par une simple proposition. Ses paramètres ont un propriétaire,
-un historique, une procédure de revue et des droits d'accès distincts de
-ceux de l'interface de proposition.
+19.3 — Participer n'est pas simplement approuver
 
-14.3  Des règles indépendantes et explicites
+Il existe plusieurs niveaux de participation : informer, consulter,
+co-concevoir, partager une décision ou confier une décision à un groupe.
+Ces niveaux n'ont pas la même portée. Avant chaque rencontre, dire ce qui
+est déjà décidé, ce qui peut encore changer et qui prendra la décision.
+Une réunion dont le résultat est fixé à l'avance ne doit pas être présentée
+comme une délibération.
 
-Une règle utile exprime une condition contrôlable et une réponse en cas de
-non-respect. Elle porte sur l'action et la cible, la plage et la durée
-autorisées, l'état de l'équipement, les protections requises, la qualité des
-mesures et leur âge maximal admissible. Ces paramètres dépendent du procédé :
-ils ne sont pas fournis par le modèle, ni déduits d'une valeur générique
-présente dans ce livre. Ils sont établis et approuvés par les personnes
-compétentes, à partir de l'étude de risques et des contraintes du fabricant.
+Choisir des horaires et lieux compatibles avec les personnes invitées,
+proposer un autre canal à celles qui ne veulent pas parler en public et
+prévoir l'accessibilité linguistique et matérielle. Une traduction est
+une médiation, pas une opération neutre : prévoir un temps de relecture
+et la possibilité de contester un terme. Ne pas supposer qu'un seul
+locuteur représente toutes les variantes d'une langue. Demander comment
+les participants souhaitent recevoir la restitution et corriger le
+compte rendu avant sa diffusion, dans les limites convenues.
 
-La fraîcheur d'une donnée ne se limite pas à l'heure affichée. Il faut
-connaître l'heure de mesure, celle de réception, le fuseau si nécessaire et
-la fiabilité de l'horloge. Une valeur récemment reçue peut être une ancienne
-mesure retransmise. Un capteur en défaut peut répéter une valeur plausible :
-le contrôle de plage ne suffit donc pas. Les divergences entre sources, les
-données manquantes, une unité inconnue, une calibration échue ou une horloge
-incertaine doivent être traitées selon des règles explicites ; par défaut,
-une condition nécessaire non vérifiable bloque une nouvelle activation.
+La rémunération doit être discutée avant la contribution. Préciser ce qui
+est rémunéré, les frais pris en charge, les conditions et le calendrier
+envisagé ; consigner séparément les contributions non monétaires.
+L'absence de paiement n'est pas une preuve de consentement. Une personne
+doit pouvoir refuser une activité sans subir de pression ; vérifier avec
+un conseil compétent les implications de la rémunération et du retrait
+dans le dispositif choisi.
 
-Tableau 14.2 — Questions minimales pour les règles
+ENCADRÉ — QUESTIONS À POSER À UN PARTENAIRE POTENTIEL
 
-Contrôle                  | Refus ou mise en attente si
---------------------------|-------------------------------------------------
-Cible et action           | inconnues, ambiguës ou non autorisées
-Paramètres                | absents, mal formés, hors limites ou sans unité
-État du procédé           | incompatible, indisponible ou non vérifiable
-Mesures nécessaires       | périmées, incohérentes, non qualifiées ou absentes
-Protection requise        | défaut signalé ou disponibilité non confirmée
-Approbation               | absente, expirée, révoquée ou liée à autre chose
-Contexte avant activation | modifié depuis l'examen ou impossible à vérifier
-Règles et configuration  | version non approuvée ou intégrité incertaine
+Quel problème souhaitez-vous résoudre ? Quel travail pouvez-vous réellement
+fournir, et pendant combien de temps ? Qu'attendez-vous en retour ? Qui,
+chez vous, peut autoriser cet engagement ? Qui manque à la discussion ?
+Quelles informations ne doivent pas circuler ? Comment interrompre la
+coopération sans perdre l'accès à vos propres éléments ? Comment régler
+un désaccord sans imposer le silence aux personnes concernées ?
 
-Le refus d'une nouvelle commande et la réaction à une panne pendant une
-action sont deux problèmes différents. Le premier empêche l'activation ; le
-second exige de mettre le procédé dans l'état sûr défini et de signaler la
-situation. On ne suppose pas que l'absence de commande suffira à obtenir cet
-état. En cas de doute sur l'état physique, le système indique « inconnu » et
-alerte les personnes compétentes plutôt que d'afficher « arrêté » sans preuve.
+19.4 — Pas à pas : établir un partenariat
 
-14.4  Une validation humaine qui a du sens
+Étape 1. Cartographier les contributions et les dépendances. Une
+association peut aider à organiser des rencontres ; un artisan peut
+conseiller la réparabilité ; une université peut apporter une expertise ;
+une collectivité peut être responsable d'un service ou d'un document.
+Ces exemples ne présument l'accord d'aucune organisation particulière.
+Noter ce que chacun apporte effectivement, les conditions attachées et
+ce qui arriverait si cet apport cessait.
 
-La personne habilitée ne devrait pas voir un simple bouton « confirmer ».
-L'interface doit lui présenter la cible et le lieu en termes compréhensibles,
-l'action et ses paramètres, les raisons proposées, les sources et leurs dates,
-les données absentes ou contradictoires, les contrôles réussis et les risques
-résiduels pertinents. Elle doit pouvoir refuser, demander une vérification
-sur place ou abandonner la demande. Les informations sont présentées dans
-une langue et sous une forme accessibles aux opérateurs concernés ; une
-traduction incertaine doit être signalée et vérifiée.
+Étape 2. Vérifier les mandats. La personne qui discute peut-elle engager
+son organisation ? Quelles validations internes restent nécessaires ?
+Un accord oral de principe n'est pas une convention signée ni une
+autorisation d'utiliser des données. Consigner les points encore ouverts
+et la date prévue pour y répondre.
 
-L'approbation est attachée à une demande précise : identité de l'équipement,
-action, paramètres, contexte pertinent, version des règles et durée de
-validité déterminée pour le cas. Elle est attribuable à une personne habilitée.
-Si l'un de ces éléments change, si l'approbation expire ou si la personne la
-retire avant l'activation, il faut une nouvelle évaluation et une nouvelle
-approbation. Il ne faut pas transformer un accord ponctuel en autorisation
-permanente ou en approbation implicite d'une série d'actions.
+Étape 3. Rédiger ensemble une convention adaptée, puis la faire examiner
+par les personnes compétentes. Elle décrit les parties, l'objet, la durée,
+les activités et les livrables ; elle attribue les tâches, ressources,
+financements et responsabilités ; elle fixe les règles de décision, de
+suivi et de communication. Elle distingue droits sur les supports,
+autorisations d'utilisation des contenus et traitement des données
+personnelles. Elle précise aussi sécurité, accès, coûts de maintenance,
+propriété ou droits d'usage des productions, résolution des différends,
+sortie, restitution et traitement des copies. Les droits et obligations
+applicables doivent être vérifiés ; ce canevas n'est pas un contrat prêt
+à signer.
 
-Le recontrôle juste avant l'activation réduit le risque qu'une condition ait
-changé entre la lecture et l'exécution : une zone peut être devenue
-inaccessible, un capteur peut être tombé en panne ou une protection peut
-signaler un défaut. Il ne supprime pas tous les changements possibles après
-ce contrôle. C'est pourquoi la surveillance de l'action et les protections
-physiques restent nécessaires pendant son déroulement.
+Étape 4. Prévoir la sortie avant l'entrée. Décrire qui reçoit quoi, dans
+quel format utilisable, quelles copies sont supprimées ou conservées pour
+un motif documenté, comment les accès sont retirés et comment les personnes
+affectées sont informées. Identifier les dépendances à un compte ou à une
+machine d'un partenaire ; organiser un transfert autorisé. Une sortie peut
+ne pas permettre de récupérer un contenu déjà diffusé ou l'influence
+d'une donnée sur un modèle entraîné : ces limites sont discutées avant
+le partage, et non découvertes après.
 
-Tableau 14.3 — Répartition indicative des responsabilités
+Étape 5. Faire vivre l'accord. Tenir un registre des décisions et des
+engagements, avec responsable et date de revue ; distinguer un compte rendu
+interne d'un document publiable. Réexaminer la coopération si le service,
+les données, les ressources ou les personnes changent. Une nouvelle
+finalité peut nécessiter de nouvelles autorisations et une nouvelle
+validation, même lorsque les mêmes partenaires restent présents.
 
-Rôle                      | Décision ou contribution
---------------------------|-------------------------------------------------
-Responsable du site       | autorise le périmètre, les moyens et l'arrêt
-Expert du procédé         | définit les conditions et l'état sûr spécifiques
-Personnel qualifié        | installe, inspecte et intervient sur le matériel
-Référent des règles       | prépare et fait vérifier les changements de règles
-Personne habilitée        | examine chaque demande, approuve ou refuse
-Responsable des données   | encadre accès, conservation et traitement des traces
-Personnes concernées      | signalent usages, risques et effets non anticipés
+TABLEAU 19.3 — SUIVI DES ENGAGEMENTS
 
-Ces rôles peuvent être regroupés dans une petite équipe, mais les conflits
-doivent être reconnus et compensés. Par exemple, la personne qui modifie une
-règle ne devrait pas être la seule à approuver cette modification. Si aucune
-personne habilitée n'est disponible, la demande attend ou est refusée : un
-service dégradé ne donne pas au modèle le droit de prendre sa place. Une
-absence prolongée de personnel ou de budget peut conduire à retirer la
-fonction d'actionnement.
+Engagement | Responsable | Moyens | Échéance | Preuve | État / risque
+[à compléter] | [à compléter] | [à compléter] | [à compléter] | [à compléter] | [à compléter]
 
-14.5  Pas à pas : construire et éprouver la chaîne
+[À ACTUALISER — engagements, mandats, échéances et modalités de contact
+avant chaque revue de partenariat.]
 
-1. Décrire le besoin et comparer les options. Écrire ce que fait déjà l'équipe
-   sans automatisation, ce que l'outil apporterait et les conséquences d'une
-   indisponibilité. Consulter les personnes qui utilisent ou entretiennent le
-   lieu. Choisir au besoin une simple alerte ou une procédure manuelle.
+19.5 — Résultats mesurés
 
-2. Délimiter les actions. Pour chaque équipement, rédiger une liste fermée
-   d'actions admissibles, leurs paramètres, les interdictions et les
-   conditions nécessaires. Définir les limites à partir de l'étude du
-   procédé, pas d'une suggestion du LLM. Toute action extérieure à la liste
-   est refusée, même si sa formulation paraît proche d'une action permise.
+[RÉSULTATS TERRAIN À INSÉRER] Nombre de fonctions pourvues et pourvues avec
+relève ; temps effectivement consacré et rémunéré, par catégorie de
+travail ; nombre de réunions et de restitutions accessibles ; engagements
+tenus, modifiés ou abandonnés ; accords effectivement validés ; demandes
+ou désaccords traités et délais observés. Rapporter séparément les
+contributions bénévoles et les tâches non couvertes. Ne publier aucun
+nom ni compte rendu identifiable sans autorisation appropriée.
 
-3. Analyser les dangers et les défaillances. Examiner les scénarios normaux,
-   les erreurs humaines, les défaillances de capteur et d'actionneur, les
-   pannes communes et les interventions de maintenance. Pour chacun, préciser
-   les personnes exposées, l'état sûr recherché, les protections et la
-   personne qui doit être alertée. Faire revoir cette analyse par les
-   compétences nécessaires ; consigner les points non résolus.
+Pour suivre la couverture, diviser le nombre de tâches essentielles ayant
+un responsable confirmé et des moyens disponibles par le nombre total de
+tâches essentielles recensées ; fournir les deux nombres et la liste des
+manques. Un taux élevé ne compense pas l'absence du rôle qui peut arrêter
+une activité dangereuse. Les comptages de présence ne prouvent pas non plus
+que les personnes ont pu influencer la décision : vérifier dans le registre
+quelles propositions ont été retenues, modifiées ou refusées, et pourquoi.
 
-4. Dessiner les frontières. Identifier les processus, comptes, équipements
-   et connexions qui constituent le chemin de commande. Retirer au modèle
-   tout accès direct à ce chemin et à la modification des règles. Distinguer
-   les comptes de consultation, d'exploitation et d'administration ; limiter
-   leurs droits et prévoir leur retrait. Un modèle arrêté ou compromis ne doit
-   pas pouvoir fabriquer une autorisation.
+Limites et échecs
 
-5. Formaliser la demande et les règles. Prévoir des champs typés, des unités,
-   une identité de cible sans ambiguïté et des valeurs explicitement
-   admissibles. Vérifier la provenance et la fraîcheur des observations.
-   Documenter les conditions de refus et le comportement pendant l'action.
-   Protéger les versions approuvées, leurs changements et leur restauration.
+Une organisation partenaire ne parle pas automatiquement pour tous ses
+membres. Un comité trop occupé peut se limiter à entériner les décisions
+déjà prises. Une convention ne compense ni l'absence de moyens ni un
+rapport de dépendance économique. Lorsqu'une personne concentre les accès
+et les décisions, un départ ou un conflit peut bloquer le service. Si une
+consultation révèle un désaccord sérieux, ne pas le réduire à une
+statistique : documenter les positions avec prudence, suspendre la décision
+concernée si nécessaire, rechercher une médiation et accepter qu'aucun
+accord ne soit possible.
 
-6. Préparer l'examen humain. Former les personnes habilitées sur le procédé,
-   l'interface et les limites du système. Leur permettre de voir les
-   incertitudes et de refuser sans pression. Tester l'interface avec elles :
-   une personne doit pouvoir expliquer ce qu'elle approuve et distinguer une
-   observation d'une recommandation.
+Check-list du chapitre 19
 
-7. Tester à blanc. Dans un environnement séparé de toute charge réelle,
-   injecter des demandes valides et invalides, des mesures périmées ou
-   contradictoires et des changements de contexte. Vérifier l'absence de
-   voie directe depuis le modèle, le refus par défaut et l'invalidation
-   d'une approbation devenue inappropriée. Conserver les entrées, les
-   résultats attendus et les résultats effectivement observés.
-
-8. Faire examiner les preuves. Une personne compétente indépendante de la
-   seule rédaction du modèle examine les écarts. Une panne, un refus manqué
-   ou un comportement impossible à expliquer suspend la progression.
-   Corriger, reprendre les essais concernés et obtenir les autorisations du
-   site avant tout essai physique tel que décrit au chapitre 15.
-
-9. Organiser l'exploitation et la sortie. Fixer la périodicité de révision
-   selon le risque, le matériel et les responsabilités disponibles ; prévoir
-   l'arrêt après incident, changement important ou absence de maintenance.
-   Le retrait de la fonction d'actionnement doit rester possible sans
-   supprimer l'accès aux informations utiles aux personnes concernées.
-
-14.6  Journaliser pour comprendre, sans surveiller inutilement
-
-Un journal doit permettre de reconstruire une décision : demande identifiée,
-date et heure avec indication de leur fiabilité, source et âge des données
-nécessaires, version des règles, contrôles et motifs de refus, identité ou
-identifiant de la personne habilitée, approbation, tentative de commande,
-retour de l'équipement, anomalie et intervention. La trace d'une commande
-émise doit être distinguée d'un accusé de réception, d'un changement d'état
-et d'une observation de l'effet. Chaque étape peut manquer ou contredire la
-précédente.
-
-Il n'est pas nécessaire de conserver tous les échanges avec un assistant pour
-comprendre une action. Réduire les données personnelles, limiter les accès,
-protéger les journaux contre l'altération et documenter leur durée de
-conservation. Prévoir une procédure de consultation, de correction d'une
-erreur de contexte et de signalement d'un incident. Ne pas effacer
-silencieusement la trace initiale : une correction peut être reliée à elle
-selon les règles de conservation applicables.
-[À ACTUALISER — obligations locales de protection des données, durées
-applicables et modalités de recours, avec source et date.]
-
-Encadré — Cas fictif : une recommandation qui doit être refusée
-
-Un assistant résume une observation d'humidité et suggère d'arroser un
-massif. La mesure provient d'un capteur dont la dernière observation est trop
-ancienne au regard de la limite approuvée pour ce site. Le texte peut être
-clair et citer une source, mais le contrôle indépendant refuse l'activation.
-La personne responsable peut organiser une vérification sur place ; elle ne
-peut pas rendre la mesure fraîche par sa seule approbation. Après une nouvelle
-mesure qualifiée, une nouvelle demande et toute la chaîne d'autorisation sont
-nécessaires. Cet exemple ne donne aucun seuil d'humidité ni délai réel.
-
-14.7  Résultats mesurés : protocole et emplacement
-
-Les résultats ne sont pas les intentions de l'équipe. Avant les essais,
-préparer un tableau de scénarios avec un identifiant, les conditions
-initiales, la version de configuration, le résultat attendu, la méthode
-d'observation et le critère de réussite approuvé. Un observateur note ensuite
-ce qui s'est réellement produit, y compris les hésitations humaines et les
-résultats non concluants. Répéter les scénarios après correction, sans
-remplacer les anciens résultats par les nouveaux.
-
-On peut suivre le nombre de demandes interdites effectivement refusées sur
-le nombre de demandes interdites testées, en donnant les deux nombres et la
-liste des scénarios ; ce rapport ne démontre pas à lui seul l'absence de
-danger. Mesurer aussi les refus injustifiés, les demandes dont l'effet reste
-inconnu, le temps entre signalement et décision, et le temps de mise en
-sécurité lorsque la méthode de mesure est adaptée. Les temps doivent avoir
-un point de départ, un point d'arrivée, un instrument et une incertitude
-documentés. Un essai en simulation ne prouve pas la performance d'un matériel
-réel, et une série finie d'essais ne prouve pas l'absence de panne.
-
-Tableau 14.4 — Registre de résultats, à remplir après les essais
-
-Scénario | Attendu | Observé | Données et méthode | Écart | Suite
----------|---------|---------|--------------------|-------|----------------
-Demande hors liste | refus | [à mesurer] | [à renseigner] | [à noter] | [à décider]
-Donnée périmée | refus | [à mesurer] | [à renseigner] | [à noter] | [à décider]
-Contexte changé | réévaluation | [à mesurer] | [à renseigner] | [à noter] | [à décider]
-Panne pendant action | état sûr défini | [à mesurer] | [à renseigner] | [à noter] | [à décider]
-
-[RÉSULTATS TOGO À INSÉRER] : site et dates, autorisations, protocole,
-versions, nombre et description des essais, résultats bruts et écarts,
-temps mesurés avec méthode et incertitude, incidents, corrections, avis des
-opérateurs et décision motivée de poursuite ou d'arrêt.
-
-14.8  Limites et échecs
-
-Une liste de règles peut omettre une situation ; un capteur peut être
-plausible mais faux ; une personne peut approuver trop vite ; une protection
-physique peut être absente, défaillante ou mal entretenue. Un même défaut
-peut toucher la mesure et le contrôle censé la vérifier. Le fait que
-plusieurs couches existent ne permet pas de multiplier arbitrairement leurs
-fiabilités ni de déclarer l'ensemble sûr.
-
-Un échec de conception typique consiste à laisser une interface transformer
-une phrase du modèle directement en appel de commande, puis à demander au
-même modèle de vérifier cet appel. Un autre consiste à conserver une
-approbation après modification de la cible. Dans les deux cas, la correction
-porte sur les frontières et les responsabilités, non sur une formulation plus
-persuasive du prompt. Si les moyens de corriger et de vérifier manquent, le
-mode sans actionneur est la décision prudente.
-
-Check-list du chapitre 14
-
-□ Besoin comparé à une solution manuelle ou sans action physique.
-□ Procédé, personnes exposées, dangers et état sûr documentés.
-□ Liste fermée des actions, cibles et limites approuvées.
-□ LLM privé de voie directe vers la commande et la modification des règles.
-□ Règles indépendantes vérifiant qualité, fraîcheur et cohérence des données.
-□ Refus si condition nécessaire inconnue, invalide ou non vérifiable.
-□ Personne habilitée informée, libre de refuser, avant chaque activation.
-□ Approbation liée à la demande précise et invalidée si le contexte change.
-□ Conditions recontrôlées avant activation ; protections physiques adaptées.
-□ Essais de panne et de refus documentés, écarts traités avant progression.
-□ Journal limité, protégé et distinguant commande, retour et effet observé.
-□ Autorités, maintenance, arrêt et retrait attribués à des responsables.
+□ Les tâches visibles et invisibles ont été recensées et budgétées.
+□ Chaque rôle essentiel dispose d'un mandat, de moyens et d'une relève.
+□ Les cumuls et conflits d'intérêts ont été examinés.
+□ Les personnes savent qui décide, qui est consulté et qui peut arrêter.
+□ La participation et la restitution sont accessibles et rémunération discutée.
+□ Les mandats des partenaires et leurs contributions sont vérifiés.
+□ La convention traite des données, des coûts, des différends et de la sortie.
+□ Le circuit d'alerte fonctionne aussi lorsqu'un responsable est concerné.
 
 
-CHAPITRE 15 — PILOTER LES ACTIONNEURS
-Maturité : 🔴 expérimental
+CHAPITRE 20 — BUDGET ET APPROVISIONNEMENT
 
 Objectif
 
-Étudier le pilotage éventuel d'une électrovanne ou d'une ventilation en
-partant de la sécurité du procédé et non de la facilité de programmation.
-Le chapitre conduit du choix d'un usage à l'essai sur charge simulée, puis,
-uniquement si les conditions sont réunies, à un essai physique autorisé et
-encadré. Il apprend à distinguer la commande envoyée, la position réelle du
-dispositif et l'effet obtenu. Il fournit un cadre de décision et de mesure,
-non un plan d'installation.
+Construire un budget vérifiable pour la durée choisie, comparer des
+solutions selon leur coût complet et leur capacité à être maintenues, puis
+organiser des achats et réceptions traçables. Un devis n'est pas un budget
+de fonctionnement ; un don n'est pas nécessairement gratuit à exploiter.
 
 Matériel et compétences
 
-Une description du site et du procédé, l'analyse de risques du chapitre 14,
-les notices des équipements envisagés, un environnement de simulation
-séparé et des instruments de mesure adaptés sont nécessaires. Le responsable
-du site, l'expert du procédé, les opérateurs et le personnel qualifié pour
-l'installation et la maintenance doivent être associés dès la conception.
-Selon les risques, d'autres compétences peuvent être nécessaires : hydraulique,
-électricité, mécanique, ventilation, protection incendie ou sécurité des
-personnes. Il faut aussi les moyens de signaler une anomalie et de suspendre
-les essais.
+Réunir l'inventaire du chapitre 5, les fiches de rôle et engagements du
+chapitre 19, des spécifications liées à l'usage, des devis datés et les
+données de consommation disponibles. Il faut savoir comparer des offres,
+estimer du temps de travail, examiner la réparabilité et tenir un suivi
+comptable adapté à l'organisation. Faire intervenir une personne qualifiée
+pour les choix et installations électriques. Le budget doit mentionner
+la monnaie, la période et les sources ; aucune valeur locale n'est
+présumée dans ce chapitre.
 
-La sélection des composants, le dimensionnement, l'isolation, les
-protections, les raccordements et leur vérification relèvent des professionnels
-compétents. Ils appliquent les exigences et prescriptions pertinentes au
-site et au matériel. Le texte qui suit ne doit pas servir à câbler une
-charge, à contourner une protection ou à intervenir sous tension.
-[À ACTUALISER — normes, autorisations, références de matériel, notices et
-exigences de contrôle applicables, avec versions et dates.]
+20.1 — Ce que coûte réellement un service
 
-15.1  Ce que fait réellement un actionneur
+Le coût total de possession suit le service depuis sa préparation jusqu'à
+son retrait : achat ou remise en état, transport, installation, usage,
+administration, formation, maintenance, réparations, remplacement,
+traitement de fin de vie et fermeture éventuelle. Il comprend également
+la collecte autorisée, la mise à jour et la correction des documents.
+Un ordinateur donné peut nécessiter un stockage, une alimentation protégée,
+du temps d'installation et des pièces indisponibles. À l'inverse, un
+matériel neuf n'est pas nécessairement facile à réparer. Ces possibilités
+doivent être vérifiées dans les offres et auprès des personnes chargées
+de l'entretien.
 
-Un actionneur transforme une commande en effet physique. Une électrovanne
-modifie un passage de fluide ; une commande de ventilation agit sur un
-équipement qui déplace de l'air. Entre l'ordre et l'effet se trouvent
-l'alimentation, l'organe de commutation, les mécanismes, le fluide ou l'air
-et le milieu. Chacun peut empêcher l'effet attendu ou produire un effet
-différent. Une indication logicielle « ouvert » n'atteste ni l'ouverture
-mécanique d'une vanne ni la présence du débit attendu.
+La frugalité se mesure par rapport à un service rendu. Faire fonctionner
+une machine en permanence pour une consultation rare peut être moins
+pertinent qu'une organisation manuelle ; un équipement sous-dimensionné
+qui impose des reprises incessantes gaspille aussi du travail. Le coût
+monétaire, le temps humain et les impacts matériels doivent être présentés
+distinctement lorsque leur conversion en une seule valeur masquerait des
+choix importants.
 
-Il faut donc définir trois niveaux d'observation :
+20.2 — Pas à pas : établir le budget
 
-• Commande : la demande autorisée a-t-elle été transmise au bon équipement ?
-• État : un retour fiable indique-t-il la position ou la marche réelle ?
-• Effet : une observation appropriée montre-t-elle le débit ou le mouvement
-  d'air recherché, dans les limites du protocole ?
+Étape 1. Choisir une période et une unité. Le budget couvre une période
+explicite, avec date de début et fin ; inscrire la monnaie de chaque
+montant. Faire apparaître les financements confirmés séparément des
+financements envisagés. Identifier les engagements déjà pris, les dépenses
+que l'on peut différer et celles qui sont nécessaires pour fermer
+proprement le service.
 
-Un retour d'état peut lui-même être défectueux. Une mesure de débit n'explique
-pas automatiquement où l'eau est allée ; la rotation d'un ventilateur ne
-garantit pas la qualité de l'air. Lorsque la mesure de l'effet n'est pas
-disponible ou fiable, on écrit « effet non vérifié ». On ne remplace pas
-cette incertitude par une conclusion tirée du seul journal de commande.
+Étape 2. Décomposer le service en postes. Pour un parcours minimal,
+examiner au moins machine, stockage, sauvegarde, alimentation protégée,
+installation, documentation, formation, coordination et entretien.
+Ajouter au parcours intermédiaire les dispositifs de mesure en lecture,
+les communications et leur maintenance, si l'usage le justifie. Un
+parcours complet peut nécessiter des essais, de l'expertise de sécurité,
+des protections et une validation indépendante : aucun de ces postes
+n'est une preuve qu'un dispositif peut être mis en service.
 
-Schéma 15.1 — Deux chemins à ne pas confondre
+Inclure les frais de participation, interprétation, transport, accès aux
+documents, vérification des droits, conseil et gestion des demandes. Prévoir
+les remplacements dont la nécessité est connue ou plausible, mais ne pas
+annoncer une durée de vie sans source. Le travail de contrôle des réponses
+et la correction du corpus continuent après l'installation.
 
-  Demande approuvée → commande → interface de puissance → actionneur → milieu
-                               |                         |             |
-  Journal de commande <--------+      retour d'état <----+             |
-  Observation indépendante de l'effet <--------------------------------+
+Étape 3. Construire une ligne par hypothèse utile. Inscrire quantité,
+unité, prix unitaire ou contribution en nature, fréquence, nombre
+d'occurrences dans la période, source et date, incertitude et personne
+responsable. Séparer coût initial et coût récurrent pour éviter de les
+compter deux fois. Une ressource existante figure dans l'inventaire même
+si sa dépense d'acquisition n'entre pas dans le budget de la période ;
+ses coûts futurs d'utilisation et de remplacement restent à estimer.
 
-  Une absence, une contradiction ou une panne appelle la réponse prévue
-  dans l'analyse de risques, pas une affirmation de fonctionnement normal.
+TABLEAU 20.1 — GABARIT DE COÛT
 
-15.2  Choisir l'usage et définir les conditions d'arrêt
+Poste | Quantité/unité | Coût unitaire et monnaie | Occurrences | Source/date | Initial | Récurrent | Incertitude
+Machine | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Sauvegarde | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Électricité | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Connexion | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Travail et formation | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Participation et langues | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Réparation / remplacement | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
+Fermeture et restitution | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ]
 
-Pour un jardin, la question est d'abord horticole et organisationnelle :
-qui décide de l'arrosage, de quelle eau dispose-t-on, qui constate une fuite
-et qui entretient les plantations ? Pour une ventilation, il faut comprendre
-le local, sa fréquentation, les sources de chaleur ou de contaminants et la
-fonction exacte de l'équipement. Une simple ventilation de confort ne doit
-pas être assimilée à un dispositif de sécurité des personnes. Les usages
-critiques ou dont la fonction n'est pas suffisamment comprise sortent du
-cadre d'un prototype expérimental.
+[À ACTUALISER — prix, taxes, tarifs, devis, disponibilité, monnaie et
+dates de validité de chaque ligne avant engagement.]
 
-Le responsable du procédé définit les conditions de fonctionnement, la durée
-admissible, la disponibilité des ressources, les zones accessibles et les
-signes qui imposent l'arrêt ou une autre mise en sécurité. Il précise ce que
-signifie « état sûr » pour une coupure d'énergie, une perte de commande, une
-mesure absente et un défaut mécanique. Ces états peuvent différer ; ils
-doivent être compatibles avec le fonctionnement réel des composants.
+Étape 4. Calculer et contrôler. Pour chaque ligne monétaire : quantité ×
+coût unitaire × nombre d'occurrences sur la période, en ajustant l'unité
+pour ne pas multiplier deux fois une fréquence déjà comprise dans le prix.
+La somme des lignes initiales et récurrentes donne le coût prévu avant
+réserve. Ajouter séparément une réserve justifiée pour les événements
+incertains et non déjà inclus ; ne pas y cacher une dépense connue.
+Indiquer ce que la réserve ne couvre pas. Faire vérifier les additions et
+les hypothèses par une seconde personne.
 
-L'arrêt d'urgence, lorsqu'il est requis par l'analyse et les exigences
-applicables, doit être accessible et approprié au danger. Sa présence ne
-dispense pas de protections contre l'accès aux parties dangereuses, les
-défaillances électriques, les surpressions ou autres risques identifiés.
-Son réarmement n'autorise pas à lui seul une reprise : les causes sont
-examinées et chaque nouvelle activation passe à nouveau par les règles
-indépendantes et la validation humaine.
+Pour l'énergie, lorsque la puissance moyenne mesurée ou estimée est
+disponible, énergie en kWh = puissance moyenne en kW × durée en heures.
+Le coût variable estimé est cette énergie multipliée par le tarif applicable
+sur la période. Ajouter séparément abonnement, taxes et autres charges
+pertinentes si elles s'appliquent au périmètre ; éviter de les attribuer
+entièrement au projet si le compteur dessert d'autres usages. Une puissance
+nominale n'est pas nécessairement une puissance moyenne mesurée. Indiquer
+la méthode, les appareils inclus, les conditions et l'incertitude.
+[À ACTUALISER — tarifs applicables et règles de facturation vérifiés à la
+date du calcul.]
 
-Tableau 15.1 — Questions à résoudre avant le choix du matériel
+Étape 5. Comparer plusieurs scénarios avec des hypothèses explicites.
+Préparer au moins un scénario fondé sur les ressources confirmées, un
+scénario prudent pour les postes incertains et un scénario de rupture :
+fin d'un financement, absence d'une pièce ou départ d'un partenaire.
+Faire varier les postes qui comptent réellement, un à un si nécessaire,
+pour identifier ceux qui changent la décision. Les bornes proviennent de
+devis, mesures ou hypothèses justifiées ; aucune marge fixe n'est
+universelle. Si les données manquent, inscrire « inconnu » plutôt que
+d'inventer une fourchette.
 
-Sujet                  | À documenter avec les personnes compétentes
------------------------|----------------------------------------------------
-Fonction               | Service attendu, alternatives et limites d'usage
-Charge et milieu       | Caractéristiques, environnement, interactions
-Alimentation           | Disponibilité, coupures, remise sous tension
-Danger                 | Personnes exposées, accès, panne et conséquence
-État sûr               | Comportement physique pour chaque scénario pertinent
-Retour                 | Ce qui peut être observé et ce qui reste inconnu
-Protection             | Dispositifs indépendants, inspection et essai
-Maintenance            | Compétence, accès sécurisé, pièces et responsable
+Étape 6. Relier budget et service minimal. Déterminer ce qui continue en
+cas de manque de fonds : accès aux documents, sauvegarde, réponse aux
+demandes et fermeture sûre, par exemple. Une ligne de maintenance annulée
+peut rendre tout le dispositif inutilisable ; elle n'est pas forcément
+une économie. Si les ressources confirmées ne couvrent pas les obligations
+essentielles, réduire le périmètre ou différer le démarrage.
 
-Les caractéristiques nominales d'un composant ne suffisent pas à établir
-son adéquation. Le personnel qualifié vérifie leur compatibilité avec la
-charge réelle, les conditions ambiantes, l'humidité, la poussière, les
-efforts mécaniques et les instructions du fabricant. Les composants de
-réemploi exigent une identification et une évaluation de leur état ; leur
-présence dans un stock ne prouve ni leur conformité ni leur durée de service.
-[À ACTUALISER — caractéristiques documentées, disponibilité et conditions
-de maintenance des équipements effectivement retenus.]
+ENCADRÉ — TEMPS HUMAIN ET ARGENT
 
-15.3  Cas fictif : une électrovanne pour un massif
+Une feuille de calcul peut afficher séparément les heures payées, les
+heures promises en nature et les dépenses monétaires. Ne pas additionner
+des heures à une somme d'argent. Si l'équipe choisit de valoriser le temps
+en monnaie pour comparer des options, indiquer le taux retenu, son origine,
+la période et les limites ; conserver aussi le nombre d'heures. Un apport
+bénévole n'est pas une ressource garantie pour les années suivantes.
 
-Supposons qu'une équipe envisage de distribuer de l'eau à un massif commun.
-Le but n'est pas d'ouvrir la vanne dès qu'un modèle lit le mot « sec ».
-L'équipe décrit la ressource, les autres usages de l'eau, le réseau existant,
-les conditions d'accès et les conséquences d'une ouverture prolongée, d'une
-fuite ou d'une absence d'arrosage. Elle consulte la personne qui entretient
-le massif et conserve une solution manuelle appropriée si elle est possible.
+20.3 — Acheter en fonction d'un usage, pas d'une fiche séduisante
 
-L'expert du procédé détermine quelles observations sont nécessaires et quelles
-limites d'utilisation sont acceptables. Un capteur d'humidité a besoin d'une
-méthode de vérification adaptée au sol et à son emplacement ; une seule
-mesure ne décrit pas nécessairement tout le massif. Le responsable de l'eau
-peut interdire l'usage à certaines périodes ou lorsque la ressource n'est
-pas disponible. Les conditions sont inscrites dans les règles indépendantes,
-puis vérifiées avant qu'une personne habilitée approuve une demande précise.
+Avant de demander des devis, rédiger une spécification fonctionnelle :
+tâche à accomplir, conditions d'usage hors ligne ou connecté, exigences
+d'accessibilité, capacité minimale à vérifier par un essai, sauvegarde,
+maintenance et compatibilité avec les équipements existants. Séparer
+exigences indispensables et préférences. Ne pas confondre la capacité
+annoncée d'une machine avec la performance de l'application choisie ;
+prévoir un essai sur les documents autorisés et dans les conditions
+effectives, sans données personnelles inutiles.
 
-La conception examine notamment une vanne bloquée ouverte ou fermée, une
-commande répétée, un retour d'état faux, une fuite en aval et une coupure
-d'alimentation. La position obtenue à la perte d'énergie dépend du matériel ;
-elle doit être vérifiée pour le procédé et ne doit pas être supposée d'après
-son nom. Une commande de fermeture ne démontre pas que l'eau a cessé de
-circuler. Les moyens indépendants de limitation, d'isolement et de
-constatation de l'effet sont choisis et vérifiés par les professionnels selon
-les risques. Aucun seuil d'humidité, débit ou durée n'est fixé ici.
+Demander des offres comparables : produit ou service, quantité, état neuf
+ou reconditionné, monnaie, taxes, transport, délai, garantie, conditions
+de retour, formation, documentation et pièces. Faire préciser ce qui est
+exclu. Pour du matériel réemployé, documenter son état, son origine, les
+tests réalisables, l'effacement préalable autorisé des données anciennes
+et la possibilité de l'entretenir. Vérifier les licences des logiciels
+nécessaires et les conditions de mise à jour, sans supposer qu'un logiciel
+gratuit à l'achat ne coûte rien à maintenir.
 
-Encadré — Si l'eau continue de couler
+TABLEAU 20.2 — COMPARER DES OFFRES
 
-Si l'effet observé contredit l'arrêt demandé, l'opérateur applique la
-procédure du site, éloigne les personnes si nécessaire et alerte le personnel
-qualifié. Il ne démonte pas l'équipement et ne contourne pas une protection
-pour « essayer encore ». L'installation reste hors service jusqu'au diagnostic,
-à la correction et à la validation de la remise en service. Les moyens
-pratiques d'isolement et les responsabilités doivent avoir été définis avant
-l'essai, pas pendant l'incident.
+Critère | Offre A | Offre B | Matériel déjà disponible
+Répond à l'usage démontré ? | [à vérifier] | [à vérifier] | [à vérifier]
+Coût complet sur la période | [à calculer] | [à calculer] | [à calculer]
+Garantie et recours | [à vérifier] | [à vérifier] | [à vérifier]
+Pièces et réparateur accessibles | [à vérifier] | [à vérifier] | [à vérifier]
+Délai, transport, taxes | [à vérifier] | [à vérifier] | [sans objet ou à vérifier]
+Documentation et licences | [à vérifier] | [à vérifier] | [à vérifier]
+Risques, exclusions et solution de repli | [à noter] | [à noter] | [à noter]
 
-15.4  Cas fictif : une ventilation non critique
+[À ACTUALISER — offres et conditions de marché ; conserver les sources et
+les dates de validité avec la décision.]
 
-Supposons maintenant un espace pour lequel une équipe étudie une ventilation
-de confort. Avant tout pilotage, une personne compétente examine l'équipement
-existant, les accès, la présence de personnes, le bruit, les poussières et
-les effets sur les espaces voisins. Les besoins et les risques peuvent varier
-selon l'occupation ou l'activité. Une mesure ponctuelle de température ne
-décrit pas toute l'ambiance et ne suffit pas à conclure qu'une mise en marche
-est appropriée.
+Le choix peut être multicritère sans prétendre qu'une note globale efface
+les compromis. Écarter d'abord les offres qui ne satisfont pas une
+condition indispensable ; discuter ensuite coût, délai, entretien et
+risques des offres restantes. Documenter les éventuels liens d'intérêt
+des personnes qui décident et appliquer les règles d'achat de l'organisation
+après vérification. La disponibilité d'un fournisseur aujourd'hui ne
+garantit pas celle d'une pièce plus tard.
 
-L'équipe distingue l'autorisation de marche, le retour de fonctionnement et
-l'effet réellement observable. Un ventilateur peut ne pas démarrer malgré la
-commande, continuer à tourner malgré une demande d'arrêt ou déplacer de l'air
-dans une direction non souhaitée. Un protecteur mécanique, une protection
-électrique et les autres mesures nécessaires sont définis selon le matériel
-et le risque ; la simple désactivation logicielle ne les remplace pas.
+20.4 — Réception, stockage et suivi
 
-Si une ventilation contribue à une fonction de sécurité ou à la maîtrise
-d'une atmosphère dangereuse, son étude relève de spécialistes et d'exigences
-adaptées ; un exemple de confort ne constitue pas un plan applicable à cet
-usage. L'équipe ne doit pas expérimenter sur une fonction critique en
-comptant sur une approbation humaine pour compenser une conception
-insuffisante.
+À la réception, comparer livraison et commande, relever les références et
+numéros utiles dans un inventaire interne, vérifier l'état et les éléments
+manquants, puis conserver les justificatifs et garanties. Tester les
+fonctions convenues avant acceptation définitive selon les conditions
+applicables. Signaler une anomalie dans les délais prévus par l'accord
+vérifié. Ne pas publier des identifiants de matériel ou des coordonnées de
+personnes sans nécessité.
 
-15.5  Pas à pas : de la simulation à un essai encadré
+Attribuer un responsable à chaque équipement, enregistrer emplacement,
+état, maintenance prévue et dépendances. Pour les consommables et pièces,
+noter quantité disponible, compatibilité, condition de stockage et point
+de réapprovisionnement choisi par l'équipe. Éviter les stocks dont la
+dégradation rendrait l'achat inutile. Pour une batterie ou une installation
+électrique, les conditions de sécurité, de transport et de fin de vie
+doivent être établies avec des professionnels compétents et les règles
+locales vérifiées ; une liste générique ne constitue pas un plan technique.
 
-1. Constituer un dossier de procédé. Rassembler la description du service,
-   les plans disponibles, les responsabilités, les dangers et les modes de
-   fonctionnement. Faire préciser par l'expert ce qui rend l'action
-   admissible, ce qui la rend interdite et comment reconnaître un effet
-   inattendu. Noter les inconnues qui empêchent l'essai.
+  Besoin et spécification → devis comparables → vérification des moyens
+             → décision motivée → commande → réception et essai
+             → inventaire → entretien / remplacement → fin de vie
 
-2. Faire étudier l'installation. Le personnel qualifié vérifie l'adéquation
-   des composants, les interfaces, l'environnement, les protections et
-   l'état obtenu lors des pannes. Il définit les opérations de contrôle et
-   les conditions de mise hors service. Aucun raccordement de puissance ou
-   modification d'une installation existante ne doit être improvisé à
-   partir de ce texte.
+Chaque transition laisse une trace : qui a décidé, sur quels éléments,
+quels écarts ont été acceptés et où se trouvent les justificatifs. Si une
+livraison diffère de l'offre, ne pas modifier silencieusement le besoin
+pour faire entrer le produit dans le budget.
 
-3. Mettre en place une charge simulée séparée. Elle doit permettre
-   d'observer les demandes et les réponses du logiciel sans provoquer
-   d'action sur l'équipement réel. Vérifier physiquement et
-   organisationnellement cette séparation avant l'essai. Utiliser des
-   étiquettes et des données qui empêchent de confondre simulation et
-   exploitation.
+20.5 — Résultats mesurés
 
-4. Tester la chaîne complète en simulation. Pour chaque demande, vérifier
-   l'identification de la cible, les règles indépendantes, la présentation à
-   la personne habilitée, son accord ou son refus et le recontrôle avant
-   activation. Confirmer que le modèle ne peut ni commander directement ni
-   modifier les règles. Tester aussi la perte de disponibilité du modèle :
-   elle ne doit pas ouvrir une voie de commande de remplacement non autorisée.
+[RÉSULTATS TERRAIN À INSÉRER] Période et monnaie ; devis reçus et dates ;
+budget approuvé par poste ; dépenses engagées et payées ; heures prévues
+et observées, rémunérées ou non ; énergie et méthode de mesure si disponibles ;
+délais annoncés et constatés ; réparations et indisponibilités ; écarts et
+motifs ; décision de poursuite ou de réduction du service.
 
-5. Tester les modes dégradés prévus. Introduire séparément, puis lorsque
-   pertinent en combinaison, une donnée absente ou ancienne, un retour
-   incohérent, une interruption réseau, une perte d'alimentation simulée,
-   une demande répétée et une reprise. Vérifier les attentes propres à chaque
-   scénario. Une demande reçue plusieurs fois ne doit pas créer plusieurs
-   activations ; une demande conservée pendant une panne ne doit pas être
-   exécutée au retour du réseau sans nouvelle chaîne complète d'autorisation.
+Pour chaque poste, écart monétaire = dépense réelle − budget prévu, dans
+la même monnaie et sur la même période. Un écart négatif ne démontre pas
+à lui seul une économie : il peut correspondre à une formation non
+réalisée ou à une facture encore attendue. Distinguer dépenses engagées,
+payées et prévues. Lorsque plusieurs monnaies sont utilisées, présenter
+d'abord les montants d'origine ; toute conversion précise le taux, la
+date, la source et les frais éventuels.
+[À ACTUALISER — taux de change et frais effectivement applicables.]
 
-6. Examiner les résultats et les écarts. Faire vérifier le dossier par les
-   responsables du site et les compétences concernées. Une simulation
-   réussie ne valide pas le câblage, les protections ni le comportement
-   mécanique réels. Tout résultat inattendu est analysé, corrigé et retesté ;
-   un risque non maîtrisé met fin à la progression.
+Limites et échecs
 
-7. Préparer, si justifié, un essai physique limité. Le responsable du site
-   autorise le périmètre et les personnes présentes. Le personnel qualifié
-   contrôle l'installation et les protections selon le protocole approuvé.
-   Définir avant l'essai les conditions initiales, la durée et les limites
-   d'essai, les points d'observation, les moyens de communication, les
-   critères d'interruption et la personne qui peut arrêter. Ne pas exposer
-   le public à un essai non maîtrisé.
+Un devis périmé, une pièce impossible à obtenir ou une réparation plus
+longue que prévu peuvent invalider le budget. Les estimations d'énergie
+varient avec la charge et le temps d'utilisation. Les contributions en
+nature peuvent cesser, et des frais imprévus peuvent toucher les personnes
+plutôt que le projet. Si l'écart compromet la maintenance ou les
+obligations envers les participants, suspendre les nouveaux engagements,
+préserver les fonctions essentielles, informer les partenaires et
+réviser la décision. Le scénario de rupture doit prévoir l'arrêt, pas
+uniquement une recherche optimiste de financement.
 
-8. Réaliser l'essai sous contrôle. Chaque activation suit la chaîne du
-   chapitre 14. Observer et consigner séparément la commande, le retour
-   d'état et l'effet physique. En cas d'incertitude ou d'écart, appliquer la
-   procédure prévue et suspendre l'essai. Ne pas répéter une activation
-   simplement pour faire disparaître une alerte.
+Check-list du chapitre 20
 
-9. Décider de la suite. Comparer les observations aux critères approuvés,
-   consigner les incidents et demander les avis des opérateurs. L'autorisation
-   d'un essai ne vaut pas autorisation d'exploitation. Une éventuelle mise
-   en service exige une décision distincte, des contrôles réglementaires
-   applicables, une formation et des moyens de maintenance.
+□ Période, monnaie et financements confirmés sont explicités.
+□ Investissement, fonctionnement, travail humain et fin de vie sont séparés.
+□ Quantités, fréquences, sources et incertitudes sont indiquées.
+□ Tarifs, taxes, transport, garantie et délais ont été vérifiés et datés.
+□ Les scénarios prudent et de rupture sont comparés au scénario retenu.
+□ La maintenance, les pièces, la sauvegarde et la fermeture sont financées.
+□ La commande repose sur une spécification et une décision motivée.
+□ Réception, inventaire et suivi des écarts ont un responsable.
 
-15.6  Pannes, reprises et intervention
 
-La perte de réseau ne signifie pas nécessairement perte d'alimentation ni
-arrêt de l'actionneur. L'analyse doit décrire ce que fait le contrôleur local
-pendant la coupure et comment les protections continuent de remplir leur
-fonction. Une mesure invalide avant activation interdit la demande ; une
-mesure qui devient invalide pendant l'action déclenche la réponse prévue
-pour ce procédé. Si le retour de l'actionneur est absent, l'état réel reste
-inconnu jusqu'à vérification appropriée.
+CHAPITRE 21 — ÉTHIQUE, DROIT ET GOUVERNANCE DES DONNÉES
 
-Après une coupure électrique ou un redémarrage, la dernière intention
-informatique ne constitue pas une autorisation actuelle. Le système doit
-retrouver un état connu ou signaler qu'il ne le connaît pas, appliquer la
-mise en sécurité prévue et empêcher toute reprise non autorisée. Une
-activation nouvelle nécessite des données valides, le passage des règles,
-une nouvelle approbation humaine et le recontrôle juste avant la commande.
-La même exigence s'applique après une modification de configuration ou une
-intervention de maintenance.
+Objectif
 
-Tableau 15.2 — Plan d'essais de panne à adapter
+Définir et contrôler les conditions d'utilisation des données et des
+documents, depuis la décision de collecter jusqu'à la suppression,
+l'archivage ou la fermeture du service. Les personnes concernées doivent
+comprendre les usages envisagés, pouvoir exprimer un désaccord et disposer
+de voies de recours. L'hébergement local ne suffit pas, à lui seul, à
+garantir la souveraineté ou la sécurité.
 
-Scénario             | Observation attendue à spécifier avant l'essai
----------------------|------------------------------------------------------
-Capteur absent       | refus d'activer ; réaction définie si action en cours
-Retour contradictoire| état signalé inconnu ; mise en sécurité prévue
-Perte réseau         | comportement local et alerte définis pour le procédé
-Coupure / retour     | état sûr prévu ; aucune reprise non autorisée
-Demande répétée      | absence d'activations supplémentaires non approuvées
-Arrêt actionné       | réponse physique vérifiée selon la procédure du site
-Organe bloqué        | détection et intervention prévues ; pas de faux succès
-Protection en défaut | refus ou mise en sécurité selon le scénario approuvé
+Matériel et compétences
 
-Ces lignes sont des familles de tests, non des résultats. Certains défauts
-physiques ne peuvent pas être provoqués sans danger sur l'installation
-réelle : les professionnels choisissent une simulation, un banc adapté ou
-une autre méthode d'évaluation. Il faut documenter ce que la méthode ne
-permet pas de démontrer.
+Prévoir une responsabilité des données, une participation effective des
+communautés concernées, une aide juridique locale compétente, des
+compétences de sécurité et de documentation, ainsi que l'interprétation
+et la traduction nécessaires. L'équipe tient un registre des traitements,
+des sources, des autorisations, des accès et des incidents dans un endroit
+protégé. Les notices et voies de contact existent aussi hors de l'outil
+numérique lorsque celui-ci n'est pas accessible à tous.
 
-La maintenance commence par une préparation : signaler l'indisponibilité,
-empêcher les nouvelles demandes, identifier les sources d'énergie et les
-dangers résiduels, puis appliquer les procédures de mise hors énergie et de
-vérification appropriées par du personnel qualifié. Une interface affichant
-« arrêt » n'est pas une preuve d'isolement. Après intervention, les
-protections, les retours et la configuration sont vérifiés avant une
-autorisation distincte de remise en service.
+Ce chapitre propose une méthode de travail ; il ne formule pas d'avis
+juridique ni ne déclare une pratique conforme. [À ACTUALISER — textes,
+autorités compétentes, règles de protection des données, propriété
+intellectuelle, transferts, conservation et obligations applicables au
+territoire et à chaque partenaire, avec sources officielles, date de consultation
+et validation par un conseil compétent.]
 
-15.7  Résultats mesurés : distinguer preuve et intention
+21.1 — Distinguer les questions avant de demander une signature
 
-Le protocole d'essai précise l'instrument, son état de vérification, la
-grandeur, l'unité, le lieu et l'instant de mesure. Pour un temps d'arrêt,
-définir par exemple le signal de départ et le constat physique d'arrivée,
-ainsi que la méthode et l'incertitude. Pour un volume d'eau, préciser le
-point de mesure et la période ; pour une ventilation, indiquer ce que
-l'instrument mesure effectivement. Un indicateur n'est pas interchangeable
-avec un autre : un temps de réponse logiciel n'est pas un temps d'arrêt
-physique, et un fonctionnement observé ne démontre pas un bénéfice sanitaire.
+Un document peut appartenir matériellement à une organisation tout en
+contenant des textes, images ou données concernant d'autres personnes.
+Il faut distinguer le droit d'accéder au support, celui de reproduire ou
+modifier son contenu, les règles relatives aux données personnelles et
+les conditions convenues avec les personnes ou groupes concernés. Une
+licence de diffusion ne remplace pas nécessairement une autorisation
+relative à une personne ; inversement, l'accord d'une personne ne règle
+pas tous les droits sur une œuvre. La présence d'un texte en ligne ou
+d'une scène dans un espace public ne suffit pas à établir une liberté
+générale de réutilisation.
 
-Conserver pour chaque essai les conditions initiales, la configuration, les
-limites approuvées, les entrées, les événements horodatés, les observations,
-les écarts et les éventuelles interruptions. Un essai interrompu compte
-comme résultat à examiner, pas comme donnée à éliminer. Présenter les
-valeurs individuelles utiles et les incertitudes avant de calculer une
-synthèse ; indiquer combien d'essais étaient prévus, réalisés et exploitables.
-Une mesure manquante reste manquante.
+Les usages doivent eux aussi être séparés. Consulter un document dans un
+service local, le publier, le transmettre à un partenaire, l'utiliser pour
+adapter un modèle et le conserver à des fins d'archivage sont des opérations
+différentes. Elles peuvent avoir des risques, destinataires et conditions
+différents. Une autorisation obtenue pour l'une ne doit pas être étendue
+silencieusement aux autres. Une décision collective concernant un savoir
+partagé ne remplace pas les droits ou choix individuels applicables ; les
+deux dimensions doivent être examinées.
 
-Tableau 15.3 — Fiche d'essai à compléter
+21.2 — Pas à pas : décider si une collecte est nécessaire
 
-Champ                         | À renseigner
-------------------------------|----------------------------------------------
-Identifiant et date           | [à renseigner]
-Site et autorisation          | [à renseigner]
-Équipement et configuration  | [à renseigner]
-Scénario et conditions       | [à renseigner]
-Critère décidé avant essai   | [à renseigner]
-Commande / retour / effet    | [à observer séparément]
-Instrument et incertitude    | [à renseigner]
-Écart, incident, interruption| [à consigner même si aucun résultat exploitable]
-Décision et responsable      | [à renseigner]
+Étape 1. Décrire la finalité concrète. « Améliorer l'intelligence
+artificielle » est trop vague pour permettre une discussion utile.
+Préciser le service, les personnes concernées, la tâche, les catégories
+de données, les utilisateurs et les opérations envisagées. Documenter les
+usages exclus. Revenir au chapitre 5 : le service peut-il fonctionner avec
+des documents déjà autorisés, des données moins détaillées ou sans
+collecte nouvelle ?
 
-[RÉSULTATS TOGO À INSÉRER] : description et dates des éventuels essais,
-autorisations, qualifications mobilisées, scénarios, méthode, mesures brutes
-et incertitudes, refus observés, incidents, corrections, conditions de
-maintenance et décision de poursuite ou d'arrêt. Ne rien inférer d'un champ
-non renseigné.
+Étape 2. Cartographier le trajet de chaque catégorie de données. Identifier
+la collecte, les copies de travail, les sauvegardes, les éventuels services
+distants, les personnes qui consultent, les exports et la fin de vie.
+Inclure les journaux techniques et les fichiers temporaires produits par
+les applications s'ils contiennent des informations sur les personnes.
+Un schéma permet de repérer une copie oubliée avant de promettre son
+retrait.
 
-15.8  Limites et échecs
+  Source → admission et contrôle → stockage restreint → usage autorisé
+                ↓                         ↓                  ↓
+           registre des droits       sauvegarde         partage éventuel
+                └──────────────→ révision / retrait / fin de conservation
 
-Une vanne bloquée, un organe de commutation défaillant ou un ventilateur qui
-continue à tourner peut rendre inefficace une instruction logicielle.
-Inversement, un retour peut indiquer une anomalie alors que l'équipement
-semble fonctionner : il faut comprendre la contradiction, non l'ignorer.
-La corrosion, la poussière, l'humidité, les variations d'alimentation et
-l'usure peuvent modifier le comportement au cours du temps. Un essai initial
-ne remplace pas les inspections et la maintenance.
+Étape 3. Vérifier la base et les responsabilités applicables avec un
+conseil compétent avant traitement. Inscrire l'identité et les contacts
+des responsables selon le cadre applicable, les destinataires, les
+conditions de transfert et la durée ou les critères de conservation.
+La base retenue dépend du contexte : ne pas présenter le consentement
+comme la seule possibilité ni comme une solution automatique. Pour toute
+utilisation d'un service externe, vérifier quels contenus sont transmis,
+où et sous quelles conditions, y compris les journaux et la sous-traitance.
+[À ACTUALISER — qualification des acteurs, base retenue, règles de transfert
+et obligations vérifiées pour le traitement précis.]
 
-Les défaillances organisationnelles sont tout aussi importantes : départ de
-la seule personne habilitée, absence d'une pièce, procédure inaccessible,
-budget interrompu ou usages du lieu modifiés. Le projet doit pouvoir
-revenir à une procédure manuelle appropriée ou rester hors service sans
-mettre les personnes en danger. Si l'état sûr ne peut être maintenu, si les
-protections ne sont pas vérifiables ou si l'entretien n'est pas assuré,
-la fonction d'actionnement ne doit pas être exploitée.
+Étape 4. Évaluer les risques avec les personnes concernées. Qui pourrait
+être identifié, exposé, exclu ou mal représenté ? Que se passe-t-il si un
+document est faux, si un accès est abusif ou si une source est retirée ?
+Examiner les effets individuels et collectifs, les rapports de pouvoir,
+la sensibilité du contexte et les possibilités de recours. Pour chaque
+risque, indiquer une mesure, un responsable, un risque restant et une
+décision : accepter dans les limites autorisées, modifier, différer ou
+renoncer. Une donnée apparemment banale peut devenir identifiante par
+recoupement ; retirer les noms ne suffit donc pas à garantir l'anonymat.
 
-Check-list du chapitre 15
+Étape 5. Minimiser avant de sécuriser. Ne collecter que ce qui est
+nécessaire à la finalité retenue ; réduire précision, durée et accès quand
+c'est possible sans dénaturer le service. Utiliser des exemples fictifs
+ou des documents publics dont les droits ont été vérifiés pour les essais
+initiaux. Ne pas recueillir des données sensibles simplement parce qu'elles
+pourraient devenir utiles. Pour les mineurs ou les personnes en situation
+de vulnérabilité, obtenir un conseil spécialisé et concevoir des garanties
+adaptées ; en cas de doute non résolu, ne pas collecter.
 
-□ Usage défini et solution sans actionneur comparée.
-□ Procédé, dangers, accès et états sûrs étudiés pour le site.
-□ Matériel choisi, installé et contrôlé par du personnel qualifié.
-□ Protections physiques indépendantes adaptées et vérifiables.
-□ Arrêt approprié et accessible lorsque l'analyse l'exige.
-□ Modèle sans commande directe ; règles et validation humaine à chaque activation.
-□ Charge simulée séparée ; essais de refus et de pannes documentés.
-□ Reprise après panne sans activation non autorisée ni demande en attente rejouée.
-□ Commande, retour d'état et effet physique observés séparément.
-□ Essai réel limité et autorisé seulement après examen des preuves.
-□ Critères d'interruption, alerte et intervention préparés avant l'essai.
-□ Maintenance, mise hors service, remise en service et financement attribués.
+TABLEAU 21.1 — REGISTRE D'UN TRAITEMENT
+
+Champ | À documenter
+Finalité et usages exclus | [à compléter]
+Catégories, personnes concernées, volume prévu | [à compléter]
+Source et conditions de collecte | [à compléter]
+Responsables et contacts | [à compléter]
+Base et vérification juridique | [à compléter]
+Destinataires, transferts et sous-traitants | [à compléter]
+Accès, stockage, sauvegardes et mesures de sécurité | [à compléter]
+Durée ou critères de conservation et sort final | [à compléter]
+Risques, mesures, décision et date de révision | [à compléter]
+Demandes, incidents et contact de recours | [à compléter]
+
+[À ACTUALISER — contenu du registre à chaque changement de finalité,
+partenaire, lieu de stockage, destinataire ou règle applicable.]
+
+21.3 — Informer, recueillir un accord lorsqu'il convient
+
+Une notice utile décrit, dans une langue et un format compris par la
+personne, qui fait quoi, pourquoi, avec quelles données, pendant combien
+de temps, qui y aura accès et à qui s'adresser. Elle explique les
+conséquences prévisibles, les alternatives et les limites réelles de
+retrait. Il faut laisser le temps de poser des questions et vérifier la
+compréhension sans transformer la vérification en examen intimidant.
+Une traduction orale peut être nécessaire ; documenter le mode utilisé et
+la version de la notice, sans enregistrer la conversation par défaut.
+
+Lorsque le consentement est la base appropriée après vérification, organiser
+un choix libre, spécifique et informé pour chaque finalité pertinente.
+Séparer par exemple l'accès local, la publication, le partage et
+l'entraînement. Une case précochée ou une pression d'un supérieur ne
+permet pas de comprendre le choix réel. Expliquer comment refuser et
+retirer son accord, à qui s'adresser et ce qui peut ou ne peut pas être
+retiré. La preuve du choix doit être conservée avec un accès limité et
+seulement aussi longtemps que nécessaire selon le cadre applicable.
+
+ENCADRÉ — QUESTIONS DE COMPRÉHENSION
+
+« Pouvez-vous me dire avec vos mots ce que nous souhaitons faire ? »
+« Qui pourra accéder à votre contribution ? » « Que souhaitez-vous
+autoriser ou refuser parmi les usages proposés ? » « Comment nous
+contacter si vous changez d'avis ? » Si la réponse révèle un malentendu,
+reformuler et laisser du temps ; ne jamais déduire un accord du silence.
+
+Annoncer les conditions de rémunération avant la contribution et éviter
+qu'elles deviennent un moyen de pression. Le refus d'un usage ne doit
+pas être confondu avec le refus de tous les autres. Les effets d'un retrait
+sur une rémunération ou une conservation doivent être examinés selon le
+dispositif et les règles applicables, puis expliqués honnêtement ; ne
+promettre ni une sanction ni une absence de conséquence sans vérification.
+
+21.4 — Tenir le registre des sources et des choix
+
+Avant d'intégrer une source, relever son titre, son auteur ou titulaire
+connu, son origine, sa version, sa date, son responsable de mise à jour,
+les autorisations obtenues, les restrictions et la preuve correspondante.
+Vérifier séparément traduction, modification, redistribution, utilisation
+commerciale éventuelle et entraînement. Noter les dates d'expiration ou de
+révision lorsqu'elles existent. Si le titulaire ou les conditions restent
+incertains, placer la source en attente ; la présence d'un fichier dans
+un dossier partagé n'est pas une autorisation.
+
+TABLEAU 21.2 — FICHE DE SOURCE
+
+Identifiant interne et version : [à compléter]
+Origine, titulaire et contact autorisé : [à compléter]
+Date et personne chargée de la mise à jour : [à compléter]
+Consultation locale : [autorisation / restriction / inconnue]
+Traduction ou modification : [autorisation / restriction / inconnue]
+Publication et partage : [autorisation / restriction / inconnue]
+Entraînement ou adaptation : [autorisation / restriction / inconnue]
+Données personnelles et base vérifiée : [à compléter]
+Preuve, date de vérification, retrait et responsable : [à compléter]
+
+Le registre permet de retirer une source du service de recherche, de
+retrouver ses copies autorisées et de vérifier les réponses qui la citent.
+Il ne permet pas, à lui seul, d'effacer toute trace d'une information déjà
+publiée ou incorporée à un modèle. Avant un entraînement, documenter la
+possibilité technique et organisationnelle de retrait, les limites et
+les solutions envisagées : exclusion des futurs jeux, reconstruction à
+partir de données autorisées ou retrait de la version concernée, selon
+faisabilité. Ne pas promettre un « désapprentissage » parfait sans preuve.
+
+21.5 — Accès, sécurité, conservation et incidents
+
+Attribuer les accès selon les tâches : une personne chargée de relire une
+traduction n'a pas nécessairement besoin d'accéder à tous les justificatifs
+d'identité ou à tous les journaux. Nommer la personne qui autorise et
+révoque chaque accès ; revoir les droits lors des changements de rôle.
+Séparer les données identifiantes des contenus de travail lorsque cela
+réduit le risque, protéger les supports et les communications de manière
+adaptée, et conserver les clés ou moyens de récupération sous contrôle
+organisé. Chiffrer ne suffit pas si toute l'équipe partage le même compte
+ou si les copies et clés ne sont pas maîtrisées.
+
+Sauvegarder ce qui doit l'être, avec des accès distincts et une procédure
+de restauration testée. Documenter les copies, leur durée et la manière
+dont une demande de retrait y est traitée. Il peut être nécessaire de
+conserver provisoirement une sauvegarde intacte pour la reprise, selon les
+obligations et risques applicables : documenter la décision et empêcher
+qu'une restauration réintroduise silencieusement une source retirée.
+Une suppression du fichier actif n'est pas une suppression de toutes les
+copies ; un effacement ne doit être annoncé comme achevé qu'après les
+vérifications prévues et avec ses limites.
+
+Fixer dès l'origine une durée ou des critères de conservation justifiés,
+ainsi que la personne chargée de les réexaminer. À l'échéance, décider
+entre suppression, archivage justifié ou conservation fondée sur une
+obligation vérifiée ; documenter qui décide et pourquoi. Les journaux
+peuvent aider à enquêter sur un incident, mais ils peuvent aussi exposer
+des habitudes ou des questions privées : limiter leur contenu, leurs
+accès et leur durée.
+
+En cas d'incident, protéger d'abord les personnes et limiter l'exposition :
+isoler le système ou suspendre le partage si cela peut être fait sans
+aggraver la situation. Préserver les éléments nécessaires à l'analyse
+sans multiplier les copies ; alerter les responsables désignés. Évaluer
+ce qui s'est passé, quelles données et personnes peuvent être concernées,
+et les mesures de correction. Vérifier avec les personnes compétentes
+les notifications éventuellement requises et leurs modalités. Consigner
+les décisions, informer les personnes concernées lorsque cela est
+approprié ou requis, puis ne reprendre qu'après vérification.
+[À ACTUALISER — contacts, obligations et délais de notification applicables.]
+
+21.6 — Une gouvernance qui peut dire non
+
+Une charte communautaire décrit le mandat du groupe de gouvernance, sa
+composition et ses limites, les modalités de renouvellement, les sujets
+sur lesquels il décide et ceux pour lesquels il est consulté. Elle
+prévoit comment les personnes concernées sont représentées sans attribuer
+à une seule voix le pouvoir de parler pour toutes. Elle fixe la procédure
+de désaccord, les conflits d'intérêts, la fréquence de révision, le
+partage des bénéfices et la possibilité de suspendre une collecte ou un
+déploiement. Les décisions importantes et leurs motifs doivent pouvoir
+être expliqués dans les langues appropriées.
+
+Le recours ne doit pas exiger d'utiliser l'application contestée. Prévoir
+un contact humain et, lorsque possible, une autre voie accessible ; dire
+qui reçoit la demande, comment elle est enregistrée avec le minimum
+d'informations, qui vérifie l'identité si nécessaire, qui décide et comment
+la réponse est transmise. Un mécanisme de recours doit aussi permettre
+d'éviter un conflit d'intérêts. Les délais et droits précis sont à
+vérifier selon le cadre applicable ; en attendant, l'équipe fixe un délai
+interne de suivi sans le présenter comme un délai légal.
+
+  Demande → accusé de réception → vérification proportionnée
+          → recherche des usages et copies → décision motivée
+          → exécution et contrôle → réponse et possibilité de recours
+
+Si une demande ne peut pas être satisfaite entièrement, expliquer la
+raison vérifiée et les limites, proposer les mesures possibles et indiquer
+la voie de contestation appropriée. Suivre les demandes en attente et les
+retards sans exposer publiquement leur contenu. La gouvernance doit pouvoir
+ordonner une pause le temps d'examiner un usage contesté ; la continuité du
+projet ne prime pas automatiquement sur les personnes concernées.
+
+21.7 — Résultats mesurés
+
+[RÉSULTATS TERRAIN À INSÉRER] Version et date de la charte effectivement
+adoptée ; catégories de sources examinées, admises, refusées ou en attente ;
+nombre de personnes formées par fonction ; contrôles d'accès et tests de
+restauration effectués ; nombre de demandes reçues, traitées et en attente,
+délais observés et motifs agrégés ; incidents et mesures correctives
+publiables sans identifier les personnes ni exposer de vulnérabilité.
+
+Pour chaque indicateur, définir la période et le dénominateur. Par exemple,
+la proportion de sources admises avec preuve de droits complète est le
+nombre de sources admises dont les vérifications requises sont documentées,
+divisé par le nombre de sources admises ; présenter les deux nombres et
+les critères. Une proportion élevée ne rend pas licite une source litigieuse
+et ne mesure pas la qualité de la participation. Mesurer aussi les
+demandes en attente et les délais, sans interpréter l'absence de plainte
+comme une preuve d'absence de préjudice.
+
+Limites et échecs
+
+Un formulaire signé ne corrige pas un rapport de force et ne rend pas un
+usage acceptable à lui seul. Une charte peut exclure les personnes qui ne
+peuvent assister aux réunions. L'anonymisation peut échouer par recoupement,
+et le contrôle local peut être compromis par une copie externe ou un accès
+partagé. Un assistant peut citer une source périmée ou reproduire une
+interprétation blessante malgré des autorisations valides. Si une finalité
+change, si les droits sont contestés ou si un risque n'est pas maîtrisé,
+suspendre l'usage concerné, informer les responsables et personnes
+concernées selon le cas, puis réévaluer avant toute reprise.
+
+Check-list du chapitre 21
+
+□ Finalités, usages exclus et catégories de données sont définis.
+□ Nécessité, risques individuels et collectifs et alternatives ont été examinés.
+□ Responsables, base, droits sur les sources et transferts sont vérifiés.
+□ Les choix d'accès, publication, partage et entraînement sont distingués.
+□ Information, traduction, refus et retrait sont compréhensibles et accessibles.
+□ Accès, copies, sauvegardes, conservation et incident ont des responsables.
+□ Les limites du retrait après diffusion ou entraînement sont expliquées.
+□ Charte, désaccord, droit d'arrêt et recours indépendant sont organisés.
+□ Registres et décisions sont revus lors de tout changement important.
+
+
+PASSAGE VERS LA MAINTENANCE
+
+Les trois chapitres qui précèdent ne certifient pas qu'un site est prêt.
+Ils produisent un dossier de décision : une fiche d'usage, une répartition
+des rôles, des engagements vérifiés, un budget par scénario et un registre
+de données. Les points inconnus restent visibles. Les chapitres suivants
+traitent de ce qui arrive après la mise en service : maintenance,
+apprentissage et réplication. Ils ne dispensent pas de revenir à ces
+documents si un choix technique modifie les risques, les coûts ou les
+personnes concernées.
+
+[RÉSULTATS TERRAIN À INSÉRER] Décision collective de passage, conditions
+éventuelles, éléments non résolus, personne chargée du suivi et date de
+réexamen, après validation des personnes et partenaires concernés.
+
+
+CHAPITRE 22 — MAINTENANCE ET DÉPANNAGE
+
+Objectif
+
+Maintenir un service utile dans des conditions de sécurité et de coût
+acceptables ; retrouver ses fonctions essentielles après une interruption ;
+et arrêter proprement ce qui ne peut plus être entretenu. L'objectif n'est
+pas de promettre une disponibilité permanente. Il est de savoir ce que l'on
+peut raisonnablement assurer, ce qui doit continuer sans machine et qui
+prend la décision lorsque les moyens manquent.
+
+Matériel et compétences
+
+Il faut un inventaire tenu à jour, les notices des équipements, une copie
+accessible des procédures essentielles, des sauvegardes protégées et
+restaurables, des moyens de diagnostic adaptés, des pièces ou des solutions
+de remplacement, ainsi qu'un budget de maintenance distinct du budget
+d'installation. Une horloge fiable ou une méthode explicite de datation,
+même imparfaite hors ligne, permet de rapprocher les événements.
+
+L'équipe réunit les compétences de l'usage, de l'administration des systèmes,
+de la gestion des données et de la coordination. Elle connaît ses limites :
+les interventions sur l'électricité, les batteries, les structures ou les
+dispositifs de commande relèvent des professionnels compétents et des
+autorisations applicables. Une personne de relève doit pouvoir agir lorsque
+la responsable habituelle est absente. La formation de cette relève fait
+partie du matériel de fonctionnement, au même titre qu'un disque de rechange.
+
+22.1 — Ce que signifie entretenir
+
+Un service peut tomber en panne sans qu'aucune machine ne soit cassée. Un
+document essentiel peut être périmé ; un compte peut devenir inaccessible ;
+un traducteur local peut quitter le projet ; une mise à jour peut empêcher
+l'ouverture d'une ancienne sauvegarde. Inversement, une machine arrêtée ne
+signifie pas toujours que tout le service est indisponible : une consultation
+sur papier, un entretien humain ou un autre poste peuvent assurer une fonction
+minimale. Il faut donc inventorier les fonctions avant les composants.
+
+La disponibilité dépend à la fois de la fréquence des interruptions et de
+leur durée. Réduire le temps de réparation peut être aussi important que
+réduire le nombre de pannes : conserver une procédure lisible et une copie de
+configuration peut éviter des heures de recherche. Toutefois, un retour
+rapide n'est pas une réparation réussie si les permissions ont disparu, si
+les documents sont incomplets ou si une commande physique repart sans
+autorisation.
+
+La maintenance préventive consiste à vérifier, nettoyer ou renouveler selon
+un calendrier justifié ; la maintenance corrective intervient après un
+défaut ; la maintenance évolutive adapte le service à un changement de besoin
+ou d'environnement. Les trois consomment du temps. Les confondre conduit
+souvent à consacrer tout le budget aux urgences, puis à repousser la formation
+et les essais de restauration.
+
+Tableau 22.1 — Partir des fonctions utiles
+
+Fonction | Dépendances à identifier | Mode dégradé à préparer
+Consultation documentaire | Poste, stockage, index, sources et droits |
+  Liste de documents autorisés disponible autrement ; relais humain
+Traduction assistée | Modèle, version, langue, personne de vérification |
+  Révision ou traduction humaine lorsque c'est possible
+Lecture de capteurs | Alimentation, capteur, liaison, date et stockage |
+  Indiquer « donnée indisponible », ne pas substituer une valeur inventée
+Action sur équipement | Règles indépendantes, opérateur, protections |
+  État sûr propre au dispositif et procédure humaine validée
+Administration | Comptes, clés, documentation et accès physique |
+  Relève habilitée et procédure d'accès d'urgence
+
+Un mode dégradé n'est acceptable que si les usagers le connaissent et s'il
+ne crée pas un risque supérieur à l'interruption. Pour un équipement physique,
+la position sûre dépend du contexte : l'arrêt, l'ouverture ou la fermeture
+d'un dispositif ne sont pas universellement interchangeables. Les chapitres
+14 et 15 imposent une analyse de risques, une validation humaine et des
+protections indépendantes ; la maintenance ne doit pas les contourner.
+
+22.2 — Inventorier pour pouvoir agir
+
+Commencer par une visite avec une personne qui utilise réellement le service.
+Suivre une demande depuis son entrée jusqu'à la réponse et noter chaque
+dépendance : alimentation, poste, réseau éventuel, logiciel, sources,
+autorisation, contact et espace de conservation. Inclure les services et
+licences externes, même lorsque leur coût initial est nul. Signaler les
+dépendances concentrées sur une seule personne, une seule clé ou un seul
+fournisseur.
+
+Une ligne d'inventaire utile indique un identifiant local, la fonction
+rendue, l'emplacement, le responsable et sa relève, la version ou référence,
+les conditions d'accès, la date de contrôle, le statut de garantie, la
+disponibilité d'une pièce ou d'un substitut et le lien vers la procédure.
+Ne pas placer les mots de passe dans cet inventaire. Les secrets sont stockés
+séparément avec des accès limités, une procédure de récupération et une
+trace des changements.
+
+Tableau 22.2 — Registre minimal, à remplir pour chaque élément
+
+Champ | Question à laquelle il répond
+Identifiant et fonction | Quel élément, pour quel usage ?
+Responsable et relève | Qui peut décider et qui peut intervenir ?
+Version et configuration | Que faut-il retrouver après remplacement ?
+Source et droits | Peut-on installer, copier ou utiliser cette ressource ?
+Sauvegarde et restauration | Qu'est-ce qui est récupérable et où ?
+Dépendances et criticité | Quelles fonctions cessent si cet élément manque ?
+Entretien et prochaine revue | Quoi vérifier, selon quelle notice et quand ?
+Coût, pièce et délai | Comment financer et obtenir le remplacement ?
+Statut de retrait | Comment désactiver, restituer ou éliminer sans fuite ?
+
+[À ACTUALISER — références des matériels et logiciels, versions prises en
+charge, notices, garanties, prix, délais, contacts et conditions de licence.]
+Une date d'inventaire est indispensable : un registre non revu donne une
+impression trompeuse de maîtrise. Après chaque intervention ou changement de
+responsable, mettre à jour la ligne concernée, puis faire relire périodiquement
+les dépendances critiques par l'équipe.
+
+22.3 — Organiser le travail avant l'urgence
+
+Le calendrier préventif découle de l'inventaire, des notices et des conditions
+réelles du site ; il n'existe pas de fréquence universelle. Il peut inclure
+l'inspection visuelle des locaux et accès, le contrôle de l'espace de stockage,
+la vérification des sauvegardes, la revue des comptes, la recherche de
+documents périmés et les essais de restauration. Le nettoyage ou toute
+intervention physique suivent les consignes du fabricant et les règles de
+sécurité du site.
+
+Pour chaque tâche, inscrire une périodicité décidée localement, un responsable,
+une relève, la durée prévue, les conditions d'arrêt éventuel et une preuve
+simple d'exécution. En cas de report, noter la raison, une nouvelle date et
+le risque accepté. Un tableau rempli de cases vertes sans contrôle effectif
+n'est pas une preuve de maintenance.
+
+Encadré — Une réunion de maintenance utile
+
+À une date fixée par l'équipe, examiner les incidents ouverts, les tâches
+reportées, la capacité de stockage, les sauvegardes et les changements
+prévus. Choisir quelques actions, chacune avec une personne, une échéance et
+un critère de clôture. Signaler séparément les risques qui exigent un arrêt
+ou une expertise. La réunion se termine par une décision sur les ressources,
+pas seulement par une liste de souhaits.
+
+Le budget comprend le travail humain, y compris les traductions et la
+médiation, les contrôles professionnels, les consommables, le remplacement
+des supports, les licences nécessaires, la connectivité choisie, la formation,
+la gestion des déchets et une réserve pour les incidents. Une contribution
+bénévole incertaine ne doit pas être présentée comme une capacité garantie.
+[À ACTUALISER — devis locaux, taxes, monnaie, durée de validité, délais
+d'approvisionnement et conditions de prise en charge.] Pour comparer deux
+solutions, additionner les dépenses initiales et récurrentes sur une durée
+annoncée, sans masquer les coûts portés par les personnes ou les partenaires.
+Documenter les hypothèses et refaire le calcul lorsqu'elles changent.
+
+22.4 — Sauvegarder ce que l'on peut réellement restaurer
+
+Une sauvegarde est une copie destinée à une récupération déterminée, pas
+simplement un deuxième exemplaire sur la même machine. Le plan distingue les
+documents autorisés, leurs métadonnées et droits, les configurations, les
+versions du logiciel et des modèles, les index que l'on peut reconstruire,
+les journaux nécessaires et les secrets indispensables à la reprise. Ces
+derniers requièrent un stockage et des droits distincts. Il faut aussi noter
+ce qui n'est volontairement pas sauvegardé : données dont la conservation
+n'est pas justifiée, copies temporaires, données interdites de reproduction.
+
+Définir deux cibles de reprise, sans les confondre. La perte de données
+acceptable correspond à l'ancienneté maximale de la copie que le service
+accepte de restaurer ; le temps de reprise acceptable est le délai entre
+l'interruption et le rétablissement de la fonction définie. Ces cibles sont
+des décisions locales, pas des performances acquises. Si les moyens ne
+permettent pas de les respecter, l'équipe le dit aux usagers et négocie soit
+des moyens supplémentaires, soit un service moins exigeant.
+
+Schéma 22.1 — Cycle de sauvegarde et de preuve
+
+  Données et configuration autorisées
+                 |
+       sélection + droits documentés
+                 v
+  Copie protégée, séparée du système de production
+                 |
+       contrôle d'intégrité et accès autorisé
+                 v
+  Restauration en environnement isolé
+                 |
+       vérifier contenu, droits et fonction
+                 v
+  Compte rendu daté + corrections + nouveau test
+
+Une séparation réelle protège contre la panne ou l'erreur qui affecte la
+source ; elle ne garantit pas à elle seule une protection contre tous les
+incidents. Prévoir des copies suffisamment distinctes pour le risque
+considéré, y compris une copie déconnectée lorsque c'est faisable, et tester
+l'accès à la clé de déchiffrement par les personnes habilitées. Une copie
+chiffrée dont la clé est perdue est inutilisable ; une copie accessible à
+toute l'équipe peut exposer des données sensibles. Le plan doit traiter les
+deux risques.
+
+Tester la restauration sans écraser la production. Dans un environnement
+isolé, une personne autre que l'auteur de la procédure, si possible, suit
+les instructions. Elle vérifie l'ouverture de fichiers représentatifs, la
+cohérence de versions et de dates, les droits d'accès, la reconstruction ou
+la présence des index et une consultation de bout en bout. Si un modèle ou
+une licence n'est pas récupérable, le documenter. Mesurer le temps écoulé,
+identifier les données manquantes et corriger la procédure avant un nouvel
+essai. Un simple message « sauvegarde réussie » ne démontre aucun de ces
+points.
+
+Le retrait d'une donnée impose d'examiner aussi les sauvegardes, leurs
+durées de conservation et les contraintes de restauration. Une stratégie
+peut conserver une liste protégée des retraits à réappliquer avant toute
+remise en service d'une ancienne copie. Cette liste ne dispense pas de
+respecter les obligations applicables ni ne prouve l'effacement de toutes
+les copies déjà diffusées. [À ACTUALISER — règles de conservation, retrait,
+notification et transfert applicables, avec validation compétente.]
+
+22.5 — Du symptôme à la décision
+
+Lorsqu'une personne signale une panne, l'objectif immédiat est de protéger
+les personnes et de limiter les conséquences, non de trouver un coupable.
+Identifier le service touché, le moment constaté, les utilisateurs affectés
+et ce qui fonctionne encore. Si une situation physique paraît dangereuse,
+suivre la procédure d'urgence du site et faire intervenir une personne
+qualifiée ; ne pas ouvrir un équipement sous tension, improviser une
+réparation de batterie ni neutraliser une protection.
+
+Classer ensuite l'incident selon ses effets : sécurité des personnes, données,
+service essentiel ou gêne limitée. Une exposition possible de données, un
+compte suspect ou une modification inexpliquée ne sont pas une simple panne
+de disponibilité. Préserver les éléments utiles sans les diffuser, limiter
+les accès selon la procédure approuvée et mobiliser le responsable compétent.
+Les obligations et délais éventuels de notification sont à vérifier pour la
+situation réelle, sans attendre la fin d'une enquête technique.
+[À ACTUALISER — contacts, procédure et obligations de notification applicables.]
+
+Schéma 22.2 — Triage sans improvisation
+
+  Signalement -> danger immédiat ? -- oui --> procédure d'urgence / professionnel
+                       |
+                      non
+                       v
+       données ou accès compromis ? -- possible --> contenir et alerter
+                       |
+                       v
+       identifier la fonction touchée et activer le mode dégradé autorisé
+                       |
+                       v
+       diagnostic documenté -> correction contrôlée -> vérification
+                       |
+                       v
+       information des usagers -> bilan -> action préventive ou retrait
+
+Pour un stockage plein, commencer par vérifier l'espace et les alertes, puis
+identifier les éléments qu'une politique autorise à supprimer ou déplacer.
+Ne pas effacer au hasard des journaux, documents ou sauvegardes. Pour une
+perte de réseau, distinguer la panne de connexion d'une panne du service
+local et expliquer quelles fonctions restent disponibles hors ligne. Pour
+une source périmée, suspendre ou marquer la réponse concernée, retrouver
+une source autorisée à jour et faire valider la correction. Pour un capteur
+hors plage, signaler la valeur comme suspecte, vérifier l'alimentation et
+les conditions d'observation sans assimiler d'emblée une valeur extrême à
+une erreur ; aucune valeur de remplacement ne doit être fabriquée.
+
+Après correction, vérifier la fonction de bout en bout et les droits associés,
+pas seulement le redémarrage du logiciel. Si une action physique est
+concernée, la reprise passe par les contrôles et autorisations prévus aux
+chapitres 12 et 13 ; le redémarrage ne doit pas déclencher une action
+automatique. Communiquer aux usagers ce qui est rétabli, ce qui reste
+incertain et qui contacter. Un incident reste ouvert tant que l'effet
+principal n'est pas vérifié ou que la décision d'accepter un risque résiduel
+n'est pas documentée.
+
+22.6 — Réparer, remplacer ou retirer
+
+Une réparation se justifie si les compétences, les pièces, la sécurité, les
+droits d'utilisation et le coût complet sont acceptables. Un remplacement
+doit être comparé à la réparation, mais aussi au maintien d'un mode manuel.
+Examiner l'énergie nécessaire, la compatibilité des données, la possibilité
+de récupérer les configurations et la disponibilité d'une relève. La pièce
+la moins chère à l'achat peut coûter davantage si personne ne sait la
+remplacer ou si elle rend toute récupération impossible.
+
+Le retrait est une décision légitime lorsque la sécurité, la confiance ou
+les ressources ne permettent plus de maintenir le service. Prévenir les
+personnes concernées, fixer une date et un responsable, organiser une
+alternative proportionnée, puis désactiver les accès et les interfaces de
+commande selon la procédure validée. Restituer ou supprimer les données selon
+les accords et les règles applicables ; traiter séparément les sauvegardes,
+les supports et les secrets. Confier l'effacement et la gestion des matériels,
+notamment batteries et déchets particuliers, à des personnes compétentes.
+Conserver uniquement les preuves et archives autorisées. Vérifier ensuite que
+les anciens comptes, connexions et tâches automatiques ne restent pas actifs.
+
+Pas à pas — Mettre en place une première routine
+
+1. Choisir avec les usagers une fonction prioritaire et décrire son mode
+   dégradé. Nommer une responsable, une relève et le décideur d'arrêt.
+2. Suivre les dépendances de cette fonction et remplir le registre 16.2.
+   Identifier les points uniques de défaillance et les interventions qui
+   exigent un professionnel.
+3. Fixer les cibles de perte et de délai acceptables, puis définir les copies,
+   les droits et les moyens de récupérer les clés. Vérifier que le budget et
+   les personnes disponibles correspondent à ces cibles.
+4. Faire une restauration isolée, chronométrée et contrôlée de bout en bout.
+   Noter les écarts ; corriger le plan et répéter l'essai si nécessaire.
+5. Préparer une fiche d'incident accessible sans réseau : contact, sécurité,
+   fonction touchée, symptômes, impact, décision, action, vérification et
+   communication. Éviter les données personnelles non nécessaires.
+6. Planifier les contrôles à partir des notices et des risques ; réserver
+   temps, pièces et fonds. Tester une transmission entre responsable et relève.
+7. Revoir périodiquement l'utilité du service et les coûts. Décider de
+   poursuivre, réduire, remplacer ou arrêter ; informer les usagers.
+
+Résultats mesurés
+
+Un tableau de bord ne remplace ni les récits d'incident ni l'avis des
+personnes affectées. Il précise la période, le périmètre et la source de
+chaque chiffre. Une interruption commence quand la fonction définie devient
+indisponible et se termine quand cette fonction est vérifiée de nouveau ;
+indiquer si ces moments sont constatés ou estimés. Les interruptions qui
+touchent seulement une partie des usagers sont comptées et décrites à part.
+
+Tableau 22.3 — Mesures à recueillir
+
+Indicateur | Calcul ou preuve | Interprétation et précaution
+Incidents | Nombre par fonction et gravité pendant la période |
+  Ajouter les incidents non détectés tardivement et les causes incertaines
+Durée d'interruption | Fin vérifiée moins début constaté ou estimé |
+  Ne pas additionner deux fois les plages simultanées d'une même fonction
+Disponibilité observée | Temps de service prévu moins temps indisponible,
+  divisé par temps de service prévu | Définir horaires et exclusions ;
+  ne pas traiter une absence de mesure comme une disponibilité parfaite
+Restauration | Essais réussis / essais réalisés ; durée et données retrouvées |
+  Un essai partiel est décrit comme partiel, pas comme une réussite complète
+Entretien | Tâches exécutées / tâches prévues, avec reports |
+  La quantité ne prouve pas la qualité de l'intervention
+Coût | Dépenses et heures par période et par fonction |
+  Inclure les contributions non facturées et les dépenses exceptionnelles
+
+Exemple fictif de calcul : sur 100 heures de service prévues, deux heures
+indisponibles, sans chevauchement ni exclusion, donnent une disponibilité
+observée de 98 / 100, soit 98 %. Ce nombre ne dit rien du nombre de personnes
+touchées, de la sécurité ni de la qualité des réponses. Si aucune mesure
+n'existe, écrire « non mesuré », pas zéro.
+
+[RÉSULTATS TERRAIN À INSÉRER] Période, fonctions et horaires observés ; incidents
+et durée ; essais de restauration et données récupérées ou manquantes ;
+contrôles réalisés et reportés ; heures et coûts justifiés ; effets sur les
+usagers ; décisions prises. Indiquer les sources et autorisations de
+publication, ainsi que les mesures absentes.
+
+Limites et échecs
+
+Une sauvegarde peut être corrompue, trop ancienne ou inaccessible ; une
+relève peut ne pas avoir le temps promis ; un fournisseur peut cesser de
+proposer une pièce. Une panne répétée peut traduire un mauvais choix initial
+plutôt qu'un défaut de discipline. Une correction urgente peut rétablir un
+service tout en introduisant une régression : il faut donc la revoir et la
+tester. Si l'on ne peut plus garantir la sécurité ou l'accès autorisé aux
+données, réduire ou arrêter le service est préférable à la poursuite silencieuse.
+
+Check-list du chapitre 22
+
+□ Fonctions prioritaires et modes dégradés discutés avec les usagers
+□ Inventaire, dépendances, notices, responsable et relève à jour
+□ Interventions réservées aux personnes compétentes et arrêt connu
+□ Budget incluant travail humain, pièces, formation et retrait
+□ Cibles de reprise décidées et écarts aux moyens explicités
+□ Copies protégées ; clés récupérables par les personnes habilitées
+□ Restauration isolée vérifiée de bout en bout et compte rendu conservé
+□ Procédure de triage, contacts et notification vérifiés
+□ Incidents, interruptions et tâches reportées documentés
+□ Réparation, remplacement ou retrait décidés et communiqués
+
+
+CHAPITRE 23 — APPRENTISSAGE CONTINU ET MÉMOIRE D'EXPÉRIENCE
+
+Objectif
+
+Tirer des leçons des usages et de leurs conséquences sans transformer
+automatiquement chaque interaction en donnée d'entraînement. Rendre les
+changements compréhensibles, contestables et réversibles autant que possible,
+en distinguant ce qui est observé, ce qui est interprété et ce qui est décidé.
+
+Matériel et compétences
+
+L'équipe a besoin de canaux de retour accessibles, y compris sans accès
+numérique ; d'un registre protégé ; d'une politique de conservation et de
+retrait ; d'un espace d'essai distinct de la production ; de versions
+identifiées des ressources ; et de personnes compétentes pour vérifier les
+sources, les langues, les usages et les risques. Les personnes touchées par
+une erreur doivent pouvoir participer à son examen sans être obligées
+d'exposer publiquement leur situation.
+
+L'apprentissage continu demande du temps rémunéré ou explicitement prévu :
+recevoir, traduire, vérifier, arbitrer, tester et répondre aux personnes
+ayant signalé un problème. Un formulaire ne constitue pas à lui seul un
+processus d'écoute. [À ACTUALISER — règles applicables aux données,
+licences et conditions d'utilisation des modèles et sources.]
+
+23.1 — Se souvenir pour décider, non pour tout conserver
+
+La mémoire d'expérience est un ensemble organisé de questions, de décisions
+et de conséquences documentées. Elle peut contenir le constat qu'une réponse
+renvoyait vers un document périmé, la source vérifiée qui a permis de la
+corriger, la décision de modifier l'index et le résultat d'un test. Elle n'a
+pas besoin de conserver toutes les conversations, l'identité de chaque
+personne ni le détail intime d'une situation.
+
+La mémoire a plusieurs objets qu'il faut séparer. Une observation rapporte
+ce qui a été constaté ; une interprétation propose une explication ; une
+correction indique ce qui devrait changer ; une décision autorise ou refuse
+ce changement. Un désaccord peut rester ouvert : si deux personnes compétentes
+ne s'accordent pas sur une traduction, la mémoire conserve le contexte et
+les positions autorisées au lieu d'imposer une seule variante comme vérité
+universelle. Les sources, la langue, le lieu et la date peuvent être
+nécessaires à l'interprétation, à condition d'être proportionnés et autorisés.
+
+Encadré — Ce qu'un retour ne dit pas nécessairement
+
+« Cette réponse est fausse » peut signaler une source périmée, une ambiguïté,
+une erreur de traduction, un désaccord sur la question ou une conséquence
+que l'équipe n'avait pas anticipée. Le retour justifie un examen ; il ne
+devient pas automatiquement une instruction à intégrer au système. Une
+absence de plainte ne démontre pas non plus que le service fonctionne bien
+pour les personnes qui n'ont pas accès au canal de retour.
+
+23.2 — Recueillir sans capter plus que nécessaire
+
+Avant la collecte, expliquer dans une langue et un format accessibles à quoi
+sert le retour, qui peut le lire, combien de temps il sera conservé, s'il
+pourra être partagé ou utilisé pour un entraînement, comment demander une
+correction ou un retrait et quelles limites pratiques existent. La base
+juridique appropriée doit être déterminée pour chaque usage ; le consentement
+n'est pas une formule magique et ne convient pas automatiquement à toute
+situation. Les choix relatifs au partage, à la publication et à l'entraînement
+doivent être distincts lorsque cela est pertinent.
+
+Un signalement peut être recueilli oralement par une personne de confiance,
+sur papier, par téléphone ou sur une interface, selon les moyens locaux.
+Prévoir une voie qui n'exige ni lecture aisée ni connexion et une autre qui
+permette de demander une réponse sans rendre son identité publique. Informer
+de ce que l'anonymat permet et ne permet pas : une combinaison de contexte,
+de date et de lieu peut identifier une personne même sans nom. Limiter les
+accès, retirer les détails non nécessaires et ne promettre une confidentialité
+absolue que si elle peut réellement être assurée.
+
+Tableau 23.1 — Fiche de retour minimale
+
+Champ | Contenu et précaution
+Identifiant | Numéro de suivi sans nom dans la fiche de travail ordinaire
+Date et canal | Date de réception et moyen employé ; précision disponible
+Fonction et contexte | Version du service, langue et conditions pertinentes,
+  sans détail personnel superflu
+Fait signalé | Réponse ou comportement concerné, extrait minimal nécessaire
+Effet et gravité | Conséquence constatée ou risque rapporté ; incertitudes
+Source de vérification | Référence, date, droits et personne compétente
+Décision | Accepter, refuser, différer ou examiner ; justification
+Suivi | Responsable, échéance, test, réponse au signalant si possible
+Conservation et retrait | Durée, accès et action requise en cas de retrait
+
+Un identifiant ne rend pas automatiquement un dossier anonyme. Si une
+coordonnée est nécessaire pour répondre, la conserver séparément avec un
+accès plus restreint et supprimer le lien lorsqu'il n'est plus nécessaire
+ou lorsque les règles applicables l'exigent. Si le signalement révèle un
+danger immédiat ou une violation possible des données, appliquer d'abord
+la procédure d'incident du chapitre 22 ; ne pas attendre la prochaine
+réunion d'apprentissage.
+
+23.3 — Vérifier, contester, arbitrer
+
+Le tri commence par la gravité et le contexte, non par la facilité de
+correction. Une erreur susceptible d'entraîner un dommage exige une
+protection rapide : suspendre la fonction concernée, afficher une limite ou
+orienter vers une personne compétente, selon le risque. Le retrait temporaire
+d'une source peut être préférable à une correction improvisée.
+
+Pour un retour ordinaire, vérifier que l'extrait décrit bien le comportement
+de la version en question. Rechercher la source primaire autorisée lorsque
+c'est possible, sa date et son champ de validité. Demander l'avis d'une
+personne qui connaît l'usage et, pour une question linguistique, d'une
+personne compétente dans la variante et le contexte concernés. Prendre soin
+de ne pas transformer une consultation en transfert non autorisé du
+signalement. Si la source ne peut être vérifiée, conserver le statut
+« incertain » ou « à examiner ».
+
+La décision comporte une justification même lorsque le retour est refusé :
+source insuffisante, demande hors périmètre, contradiction non résolue ou
+risque de porter atteinte à d'autres personnes. La personne qui a signalé
+peut contester par un canal accessible. Lorsque c'est possible, un second
+examen est confié à une personne qui n'a pas pris la première décision.
+Une contestation n'impose pas une modification immédiate, mais elle doit
+recevoir une réponse et une échéance ou une explication du délai.
+
+23.4 — Choisir le bon niveau de correction
+
+Toutes les erreurs ne demandent pas de réentraîner un modèle. Corriger la
+date ou les droits d'un document, retirer une source obsolète, modifier
+l'indexation, clarifier l'interface, former les utilisateurs ou ajouter une
+réponse de prudence peuvent suffire. Pour un assistant documentaire, la
+correction d'une source ou de sa recherche peut être plus facile à vérifier
+qu'une modification des paramètres du modèle. Chaque option a ses propres
+effets secondaires.
+
+Tableau 23.2 — Du diagnostic à l'intervention
+
+Constat | Intervention possible | Vérification nécessaire
+Document périmé | Remplacer ou dater la source autorisée | Provenance, droits,
+  date et retrait des anciennes références
+Document correct mais non retrouvé | Ajuster l'index ou la recherche |
+  Cas positifs, cas voisins et permissions inchangées
+Variante linguistique mal comprise | Documenter le contexte, ajuster corpus
+  ou interface | Relecture locale, variantes et cas de non-régression
+Réponse risquée ou trop assurée | Limiter la fonction, revoir l'instruction
+  ou orienter vers un humain | Tests de risque, y compris abstention
+Problème d'accès | Corriger autorisations ou processus d'habilitation |
+  Contrôle positif et négatif des droits, journalisation appropriée
+Besoin d'adaptation du modèle | Étudier une version entraînée hors production |
+  Droits des données, évaluation, ressources et retour arrière avant décision
+
+Une modification de contenu, d'index, de modèle ou d'interface ne doit pas
+modifier implicitement les règles de sécurité ou les droits. Ces derniers
+font l'objet d'une décision distincte. Un retour utilisateur ou un document
+retrouvé peut contenir une instruction malveillante ; le traiter comme un
+contenu à examiner, jamais comme une autorité qui peut modifier les règles
+ou déclencher une action.
+
+23.5 — Préparer une version, la comparer et décider
+
+Schéma 23.1 — Cycle d'apprentissage maîtrisé
+
+ Retour autorisé -> tri et protection -> vérification -> décision motivée
+                                              |
+                                              v
+                version candidate hors production + fiche de changement
+                                              |
+                                              v
+          tests de qualité, sécurité, langues, accès et non-régression
+                                              |
+                          échec ou doute <----+----> résultats examinés
+                                |                         |
+                         corriger / renoncer       approbation explicite
+                                                          |
+                                                          v
+                       déploiement contrôlé -> suivi -> maintien ou retour
+
+La fiche de changement identifie la version précédente et la candidate, les
+sources et droits concernés, les paramètres utiles, la personne responsable,
+la raison du changement et les cas qu'il vise. Séparer l'environnement
+d'essai de la production, y compris ses comptes, ses données et ses
+interfaces de commande. Employer des données autorisées et minimisées ;
+ne pas copier des dossiers sensibles en test simplement pour gagner du temps.
+Préparer la procédure de retour à la version précédente et vérifier que les
+versions et dépendances nécessaires sont disponibles.
+
+Constituer un jeu de tests à partir de cas autorisés, représentatifs des
+usages visés et suffisamment diversifiés : questions courantes, formulations
+ambiguës, variantes linguistiques pertinentes, documents manquants ou
+périmés, demandes hors périmètre, refus d'accès et exemples de réponses
+susceptibles de créer un risque. Inclure les erreurs déjà corrigées comme cas
+de non-régression, sans conserver plus de détails personnels que nécessaire.
+Documenter les lacunes : un jeu limité ne représente pas toute une langue,
+un territoire ou tous les usagers.
+
+Comparer l'ancienne version et la candidate sur les mêmes cas et dans des
+conditions décrites. Pour chaque réponse, examiner la pertinence, la source
+citée lorsqu'elle est attendue, l'expression de l'incertitude et le respect
+des droits. Une relecture humaine compétente est nécessaire lorsque la
+qualité linguistique ou les conséquences ne se réduisent pas à une mesure
+automatique. Conserver les désaccords d'évaluation et les cas non évaluables.
+Une moyenne globale ne doit pas cacher une dégradation grave pour une
+variante ou un groupe peu présent dans le jeu.
+
+Avant le test, fixer les critères de passage avec les responsables : par
+exemple, absence d'échec critique non résolu, non-dégradation des contrôles
+d'accès et niveau de qualité jugé acceptable pour les usages retenus. Les
+seuils sont des décisions locales à justifier, non des garanties universelles.
+En cas d'échec, corriger et retester ou renoncer ; ne pas changer les critères
+après coup sans enregistrer la décision et sa raison.
+
+Une approbation désigne la personne qui accepte les risques résiduels et
+précise le périmètre, la date et les conditions de suivi. Déployer d'abord
+sur le périmètre convenu ; surveiller les incidents et prévoir un arrêt.
+Un retour arrière remet en service une version connue, mais ne supprime pas
+nécessairement toutes les conséquences d'une exposition ou d'une réponse
+erronée. Si une source ou une donnée a été retirée, vérifier qu'une ancienne
+version ne la réintroduit pas avant de la remettre en service.
+
+23.6 — Mémoire, retrait et transmission
+
+La mémoire elle-même vieillit. Prévoir une revue des entrées ouvertes, des
+sources dont la validité expire, des permissions et des durées de
+conservation. Conserver les décisions utiles sous une forme proportionnée :
+la raison d'un retrait peut être nécessaire alors que l'extrait personnel
+initial ne l'est plus. Lorsque le retrait est demandé ou obligatoire,
+identifier les copies, corpus, index, sauvegardes et versions concernés,
+documenter ce qui a été supprimé ou rendu inaccessible, puis communiquer
+les limites de l'opération.
+
+Un modèle déjà entraîné et des copies déjà transmises peuvent rendre le
+retrait plus complexe qu'une suppression dans un fichier. Ne pas promettre
+un effacement technique complet sans pouvoir le démontrer ; définir avant
+l'entraînement les options réalistes, les obligations et les personnes à
+contacter. Un registre de provenance aide à retrouver les usages, mais ne
+constitue pas une garantie de suppression. Les droits et instructions de
+retrait doivent accompagner une transmission autorisée à un autre nœud.
+
+La mémoire doit aussi survivre à la rotation de l'équipe. Prévoir une
+passation qui explique les décisions, les désaccords, les cas exclus et les
+limites, pas seulement les commandes techniques. La personne entrante
+s'exerce à retrouver une décision et à appliquer la procédure de contestation
+avec un dossier de démonstration dépourvu de données réelles.
+
+Pas à pas — Installer un cycle d'apprentissage
+
+1. Définir la finalité du registre, ses accès, ses durées et les voies de
+   retrait ; faire vérifier le cadre applicable. Expliquer le dispositif
+   aux personnes concernées dans des formats accessibles.
+2. Ouvrir au moins un canal adapté aux usages locaux et un moyen de demander
+   une réponse ou de contester. Désigner qui reçoit les retours et sa relève.
+3. Enregistrer un fait minimal, son contexte et son effet ; classer l'urgence.
+   Traiter immédiatement les risques graves selon la procédure d'incident.
+4. Vérifier la source et les droits avec les compétences pertinentes ;
+   distinguer fait, interprétation et décision. Répondre au signalement
+   lorsque le contact et les autorisations le permettent.
+5. Choisir une intervention proportionnée. Préparer une candidate isolée,
+   identifier toutes ses composantes et conserver une procédure de retour.
+6. Fixer les critères de passage, comparer les versions sur des cas autorisés
+   et examiner les résultats, y compris les échecs et les différences entre
+   variantes. Faire approuver séparément toute modification des droits.
+7. Décider, déployer dans le périmètre convenu, suivre les effets et revenir
+   en arrière ou suspendre si nécessaire. Mettre à jour la mémoire, les
+   sauvegardes et la documentation ; réexaminer ensuite la conservation.
+
+Résultats mesurés
+
+La mesure doit rendre visibles les retours qui n'aboutissent pas autant que
+les corrections publiées. Pour chaque période, compter les retours reçus,
+recevables, en attente, acceptés, refusés et retirés, en explicitant les
+catégories et les changements de statut. Ne pas additionner des statuts
+successifs comme s'il s'agissait de personnes distinctes. Mesurer le délai
+entre réception et première réponse, puis celui de clôture ; signaler les
+dossiers encore ouverts au lieu de les exclure silencieusement.
+
+Tableau 23.3 — Évaluation d'une version candidate
+
+Mesure | Définition | Lecture
+Cas conformes | Cas conformes / cas évaluables pour un critère défini |
+  Publier aussi le nombre de cas non évaluables et les désaccords
+Régressions | Cas auparavant conformes devenus non conformes |
+  Examiner chaque échec grave ; une moyenne ne l'annule pas
+Accès | Nombre de contrôles positifs et négatifs réussis / tentés |
+  Vérifier les deux types ; un jeu incomplet ne prouve pas la sécurité
+Variantes | Résultats séparés par langue ou contexte si éthique et pertinent |
+  Indiquer les petits effectifs et ne pas identifier les personnes
+Retours | Reçus et décisions par période, avec dossiers en attente |
+  Un nombre élevé peut refléter un meilleur accès au signalement
+Retrait | Demandes, actions, délais et copies traitées ou non |
+  Ne pas confondre action engagée et effacement complet démontré
+
+Exemple fictif : si 18 cas sont jugés conformes sur 20 cas évaluables, le
+taux est 90 %. Si deux autres cas prévus n'ont pas pu être évalués, ils sont
+rapportés séparément ; le résultat n'est pas « 18 sur 22 » sans expliquer
+ce changement de dénominateur. Un seul échec critique peut conduire au refus
+de la version malgré ce taux. Lorsqu'aucun cas n'est évaluable, le taux est
+indéterminé, non 0 % ni 100 %.
+
+[RÉSULTATS TERRAIN À INSÉRER] Canaux effectivement utilisés, période et limites
+de couverture ; retours et délais ; corrections acceptées, refusées ou
+contestées ; jeux de tests autorisés, résultats par contexte et désaccords ;
+versions déployées ou rejetées ; conséquences observées et demandes de
+retrait. Aucune identité ni citation sans autorisation appropriée.
+
+Limites et échecs
+
+Les retours viennent souvent des personnes qui savent déjà accéder au
+service ; ils ne constituent pas un échantillon représentatif. Une majorité
+de commentaires positifs peut coexister avec un dommage rare mais grave. Les
+sources peuvent se contredire, les langues varier et les évaluateurs ne pas
+être d'accord. Un jeu de tests trop proche des exemples utilisés pour
+préparer la version peut surestimer sa qualité. Un registre trop détaillé
+devient lui-même un risque ; un registre trop pauvre ne permet pas
+d'expliquer les décisions. L'équipe doit ajuster ces compromis et admettre
+les questions sans réponse.
+
+Check-list du chapitre 23
+
+□ Finalités, accès, conservation et retrait définis avant collecte
+□ Canaux accessibles et possibilité de contester sans exposition publique
+□ Données minimisées ; contact séparé lorsque nécessaire
+□ Urgences traitées comme incidents, sans attendre le cycle ordinaire
+□ Sources, droits, langue et contexte vérifiés par des personnes compétentes
+□ Faits, interprétations, désaccords et décisions distingués
+□ Aucune intégration ou aucun entraînement automatique sur les retours bruts
+□ Candidate isolée, versions identifiées et retour arrière préparé
+□ Tests comparatifs, cas critiques, droits et non-régression examinés
+□ Approbation, suivi, réponse aux signalants et limites de retrait documentés
+
+
+CHAPITRE 24 — RÉSEAU DE NŒUDS ET RÉPLICATION
+
+Objectif
+
+Permettre à plusieurs sites de coopérer et de transmettre des méthodes sans
+imposer une base centrale, une organisation unique ou la circulation de
+toutes les données. Un nœud reste capable de décider de ses ressources,
+d'expliquer ses engagements et de se retirer selon des conditions convenues.
+La réplication désigne ici une appropriation locale, pas la reproduction
+automatique d'une machine ou d'une communauté.
+
+Matériel et compétences
+
+Il faut des interlocuteurs locaux et leurs suppléants, un inventaire des
+ressources et des droits, des moyens de communication convenus, des
+procédures d'identification et de sécurité adaptées, du temps de traduction
+et de coordination, ainsi que des budgets distincts pour chaque nœud et
+pour les activités communes. La coopération demande des compétences
+techniques, juridiques, linguistiques, de médiation et de gestion ; elles
+peuvent être réparties entre personnes, mais les responsabilités restent
+explicites. Aucun partenariat particulier n'est présumé conclu.
+
+24.1 — Relier des autonomies, pas additionner des machines
+
+Un nœud est ici une équipe située, des usages, des ressources et des règles
+de décision ; un serveur seul n'est pas un nœud au sens organisationnel.
+Deux nœuds peuvent partager un guide de maintenance sans partager leurs
+corpus, comparer des protocoles sans transmettre de mesures brutes, ou
+coopérer sur un logiciel tout en utilisant des versions et des langues
+différentes. L'intérêt de la fédération dépend de la valeur de ces échanges,
+pas du nombre de connexions.
+
+La décentralisation ne supprime pas le pouvoir : celui qui finance,
+héberge le registre commun, maintient un logiciel ou contrôle la langue
+de travail peut influencer les autres. Une convention doit rendre ces
+asymétries visibles et prévoir des voies de contestation. Un nœud qui n'a
+pas la capacité matérielle de quitter le réseau sans perdre ses archives
+n'est pas réellement libre de partir.
+
+Schéma 24.1 — Partager par choix, conserver la maîtrise locale
+
+   Nœud A                         Nœud B
+   usages, équipe,                usages, équipe,
+   données et règles A            données et règles B
+        |                               |
+        +---- méthodes autorisées ------+
+        +---- versions convenues -------+
+        +---- données ? seulement si autorisées et nécessaires
+        |
+   capacité locale maintenue, y compris en cas de déconnexion
+
+Une fédération peut fonctionner sans serveur central pour les contenus,
+mais elle a besoin d'un minimum de coordination : savoir à qui parler,
+quelle version d'un document est valide pour un échange et comment réagir
+à un incident. Ce registre de contacts et de conventions peut lui-même
+être partagé sous une forme limitée et protégée. Sa détention et sa mise à
+jour ne doivent pas devenir une autorité cachée sur les données locales.
+
+24.2 — Négocier ce qui circule et ce qui reste
+
+Commencer par décrire les services, les ressources et les limites de chaque
+nœud, puis formuler un objectif commun assez précis pour être évalué. Un
+accord général d'entraide ne suffit pas à autoriser tous les transferts.
+Pour chaque objet partagé, préciser sa finalité, son origine, ses droits,
+ses destinataires, son format, sa durée d'utilisation et les conditions
+de modification ou de redistribution. Une documentation, un logiciel, un
+modèle et un jeu de données peuvent être soumis à des règles différentes.
+
+Tableau 24.1 — Décisions distinctes pour chaque catégorie
+
+Objet | Questions avant échange | Action prudente
+Méthode ou procédure | Auteur, licence, contexte et limites ? | Partager une
+  version datée, avec ses conditions de réutilisation
+Logiciel et configuration | Licence, dépendances, secrets, compatibilité ? |
+  Fournir une configuration expurgée et des instructions de vérification
+Modèle ou adaptation | Droit de distribution et usages permis ? | Vérifier
+  séparément les conditions du modèle de base et des adaptations
+Corpus ou document | Finalité, droits, données personnelles et retrait ? |
+  Ne partager que le contenu autorisé et nécessaire ; garder la provenance
+Mesures et indicateurs | Risque de réidentification, qualité, comparabilité ? |
+  Examiner l'agrégation et les métadonnées sans présumer l'anonymat
+Contacts et clés | Qui doit les connaître et comment vérifier leur identité ? |
+  Limiter l'accès et prévoir remplacement et révocation
+
+[À ACTUALISER — licences, conditions des modèles, règles de protection des
+données, transferts entre territoires, exigences sectorielles et contacts
+compétents pour chaque juridiction concernée.] L'autorisation d'utiliser
+localement une ressource n'implique pas automatiquement le droit de la
+transmettre ou de l'entraîner ailleurs. Une personne peut accepter une
+consultation locale et refuser une publication. Les accords doivent rendre
+ces choix compréhensibles et opérationnels.
+
+Une convention précise également qui finance la coordination et la
+maintenance, comment les contributions sont reconnues, qui décide des
+versions communes et ce qui se passe en cas de désaccord. Prévoir un contact
+de sécurité, une méthode de notification, une procédure de suspension
+d'échange et un calendrier de revue. Les personnes absentes de la négociation
+mais concernées par les données ne disparaissent pas du problème : leurs
+droits et possibilités de recours doivent être pris en compte.
+
+Encadré — Une convention n'est pas une preuve d'activité
+
+Un projet de convention, une invitation à échanger ou une intention de
+coopération ne prouvent ni qu'un partenariat existe ni qu'un nœud fonctionne.
+Avant toute publication, distinguer proposition, accord signé, activité
+réalisée et résultat vérifié. Demander l'accord des personnes ou organisations
+concernées pour les nommer et décrire leur contribution.
+
+24.3 — Concevoir des échanges supportant l'interruption
+
+Une liaison intermittente peut retarder la réception d'un correctif ou d'un
+retrait. Chaque paquet échangé doit donc porter un identifiant, une version,
+une date ou un ordre de révision, l'origine, la description du contenu, les
+droits et la personne ou le rôle responsable. Une somme de contrôle peut
+aider à détecter une altération accidentelle ; elle ne prouve pas à elle
+seule l'identité de l'expéditeur. Pour cela, utiliser un mécanisme
+d'authentification adapté, des clés ou des canaux vérifiés selon les moyens
+et les risques, et documenter qui les contrôle.
+
+Schéma 24.2 — Réception contrôlée d'un paquet
+
+  Préparer et autoriser -> identifier version et provenance -> transmettre
+                                                           |
+                                                           v
+  Accusé ou constat d'échec <- vérifier identité, intégrité, droits et contenu
+                                                           |
+                                              quarantaine / refus si doute
+                                                           |
+                                                           v
+                                    décision locale d'importer ou non
+                                                           |
+                                                           v
+                                  journal de décision et version retenue
+
+Ne pas importer automatiquement un paquet non vérifié dans un corpus de
+production. La zone de réception est séparée du service actif ; les fichiers
+exécutables ou configurations sont examinés selon une procédure appropriée.
+Limiter les droits du compte d'échange et protéger le transport et le stockage
+en fonction de la sensibilité. Un support physique peut être une solution
+en contexte de connexion faible, mais il doit lui aussi être identifié,
+protégé, contrôlé et remis à une personne habilitée.
+
+Si l'échange échoue, conserver l'état « non confirmé » et reprendre selon une
+procédure évitant les doublons. Un accusé de réception prouve au plus qu'un
+paquet a été reçu dans les conditions définies ; il ne prouve pas son
+adoption ni la qualité de son contenu. Prévoir une liste des versions
+attendues et un rapprochement après reconnexion pour repérer les paquets
+manquants. Comparer les identifiants avant de renvoyer ; un même paquet
+reçu deux fois ne doit pas créer deux décisions ou deux actions.
+
+Un nœud peut être hors ligne lorsqu'une autorisation est retirée ou qu'une
+clé est compromise. La convention précise comment diffuser l'alerte, suspendre
+les échanges, remplacer et vérifier les clés, retrouver les destinataires
+et confirmer la réception de l'avis. Avant de reprendre, chaque nœud
+réexamine les messages en attente et les versions qu'il a pu manquer. Aucun
+protocole ne garantit une révocation instantanée sur un site déconnecté :
+ce délai est un risque à accepter explicitement ou une raison de ne pas
+partager la ressource.
+
+24.4 — Versions, conflits et décisions locales
+
+Deux nœuds peuvent modifier le même guide alors qu'ils sont déconnectés.
+Écraser l'une des versions par la plus récente en apparence peut perdre une
+correction utile, surtout si les horloges diffèrent. Conserver les deux
+propositions, leurs auteurs ou rôles, leurs versions parentes et leur
+contexte. Une personne ou un groupe désigné examine les différences,
+consulte les personnes concernées et décide d'une version commune, de
+variantes locales ou d'un désaccord maintenu. La décision et les droits
+restent attachés à la version retenue.
+
+Il ne faut pas fusionner silencieusement des données dont les finalités ou
+les permissions diffèrent. Une règle de partage plus large dans un nœud ne
+supprime pas une restriction attachée à une source provenant d'un autre.
+Lorsque les droits ne sont pas clairs, suspendre l'importation et demander
+une clarification. Pour une correction urgente de sécurité, le responsable
+local peut suspendre une fonction sans attendre un consensus général ;
+la coordination est informée selon la procédure convenue.
+
+Tableau 24.2 — Traiter les divergences
+
+Situation | Décision possible | Trace à conserver
+Deux corrections compatibles | Proposer une version commune vérifiée |
+  Versions parentes, tests et approbation
+Variantes linguistiques différentes | Maintenir plusieurs variantes situées |
+  Contexte d'emploi, auteurs autorisés et incertitudes
+Permissions incompatibles ou inconnues | Ne pas fusionner ; clarifier |
+  Restriction, interlocuteur et statut
+Correctif de sécurité contesté | Protéger localement, puis arbitrer |
+  Risque, mesure provisoire et décision
+Retrait reçu pendant une déconnexion | Suspendre l'usage concerné à réception,
+  examiner les copies | Horodatage connu, actions et limites
+
+24.5 — Répliquer par diagnostic et apprentissage
+
+La première question d'un deuxième site n'est pas « comment obtenir la même
+machine ? », mais « quel problème local veut-on résoudre et pour qui ? ».
+Refaire le diagnostic du chapitre 5 avec les personnes qui utiliseront ou
+subiront le service. Examiner les langues, l'accessibilité, les pratiques
+existantes, les ressources, la sécurité physique, les contraintes d'énergie
+et de connectivité, ainsi que les institutions concernées. L'équipe peut
+conclure qu'un outil non numérique ou un service plus simple est préférable.
+
+Documenter ensuite ce que l'on reprend : une méthode, un logiciel, une
+formation ou une architecture de principe. Pour chaque élément, vérifier
+les droits et les dépendances ; remplacer les paramètres propres au site
+de départ par des décisions locales. Ne pas copier des comptes, clés,
+secrets ou données personnelles avec une image logicielle. Vérifier que
+les données de démonstration sont fictives ou explicitement autorisées et
+ne cachent pas d'informations réelles dans des journaux ou sauvegardes.
+
+L'appropriation se juge dans la pratique. Les personnes locales doivent
+pouvoir expliquer le service, effectuer les tâches pour lesquelles elles
+sont habilitées, restaurer une sauvegarde d'essai, signaler une erreur et
+prendre part à une décision d'arrêt. Un accompagnement extérieur peut aider,
+mais il ne remplace ni la formation de relève ni les ressources récurrentes.
+Tester le fonctionnement avec l'aide extérieure temporairement indisponible,
+dans un exercice convenu et sûr ; consigner ce qui reste impossible sans
+cette aide.
+
+Pour un éventuel pont Caraïbes–Afrique de l'Ouest, commencer par une
+proposition de dialogue entre acteurs qui le souhaitent, sans présumer
+d'accord ni de financement. Comparer les besoins, les langues et variantes,
+les cadres juridiques, les conditions climatiques, les coûts de transport
+et les capacités de maintenance au lieu de transférer une recette. Un atelier
+sur les méthodes peut être utile sans échange de données. Les noms,
+engagements et résultats ne sont publiés qu'après vérification et accord.
+
+24.6 — Gouverner, financer et permettre la sortie
+
+Une organisation commune indique qui peut proposer un changement, qui
+l'examine, comment les voix locales sont représentées et comment un désaccord
+est traité. Distinguer une décision sur un standard volontaire d'une décision
+sur les données d'un nœud : la première ne doit pas donner automatiquement
+autorité sur la seconde. Consigner le quorum ou la méthode de décision
+choisie, les personnes consultées, les objections et la date de révision.
+Prévoir un canal de recours accessible en dehors de la personne mise en cause.
+
+Le budget pluriannuel distingue les coûts locaux des coûts communs : temps
+de coordination et de traduction, maintenance, renouvellement des équipements,
+transfert sécurisé, formation, vérification juridique, accès et participation
+des personnes concernées. Pour chaque ligne, indiquer qui paie, pendant
+combien de temps et ce qui arrive si le financement cesse. Chiffrer avec des
+devis et hypothèses datés, puis comparer plusieurs scénarios plutôt que
+d'annoncer un total sans incertitude.
+[À ACTUALISER — montants, monnaies, financeurs confirmés, engagements et
+conditions de financement.] Ne jamais présenter un financement envisagé
+comme acquis.
+
+Une sortie prévue dès l'entrée réduit les dépendances forcées. Fixer un
+contact, une procédure de notification et les délais applicables ; dresser
+la liste des ressources propres, des contributions communes et des copies
+détenues ailleurs. Restituer les ressources selon les droits, révoquer les
+accès et clés concernés, suspendre les échanges et documenter le traitement
+des copies, sauvegardes et demandes de retrait. Vérifier que le nœud sortant
+dispose de ses propres documents, configurations, droits et moyens de
+fonctionnement autorisés. La sortie ne peut pas effacer rétroactivement tous
+les usages déjà faits : les limites et obligations subsistantes doivent
+être explicitées.
+
+Pas à pas — D'un premier échange à une coopération vérifiable
+
+1. Identifier un besoin commun et les personnes habilitées à discuter pour
+   chaque nœud. Décrire ce que chacun peut offrir et ce qu'il souhaite
+   conserver localement ; ne pas annoncer un partenariat à ce stade.
+2. Réaliser un diagnostic propre à chaque site, avec les usagers et personnes
+   concernées. Documenter les compétences, coûts, langues, contraintes et
+   alternatives, y compris la possibilité de ne pas déployer.
+3. Choisir un premier objet peu sensible, par exemple une procédure fictive
+   ou un guide autorisé. Vérifier ses droits et établir une convention
+   distincte avant tout échange de données ou de modèle.
+4. Définir identifiants, versions, provenance, canaux, vérification
+   d'identité, réception isolée, accusés, gestion des erreurs et contacts
+   d'incident. Tester une déconnexion, un doublon et une version concurrente.
+5. Examiner l'objet reçu localement, décider de l'adopter, l'adapter ou le
+   refuser, puis consigner la décision. Tester la maintenance et la relève
+   sans transmettre de secrets ou de données non autorisées.
+6. Évaluer les bénéfices et coûts réels ; décider si d'autres échanges sont
+   nécessaires. Toute nouvelle catégorie d'objet demande une vérification
+   de droits et de risques adaptée.
+7. Tester la procédure de retrait et de sortie sur un exercice sans données
+   sensibles. Réviser l'accord, le budget et les responsabilités à l'échéance
+   convenue ou après un incident significatif.
+
+Résultats mesurés
+
+La taille d'un réseau ne suffit pas à évaluer sa qualité. Un nœud actif doit
+être défini pour la période étudiée, par exemple comme une équipe ayant
+assuré une activité convenue et documentée, et non comme un nom figurant
+sur une liste. Les critères sont décidés avant le comptage. Un échange
+autorisé doit pouvoir être relié à un objet, une décision et une preuve de
+réception ou d'échec ; il ne doit pas être compté plusieurs fois à cause
+d'une retransmission.
+
+Tableau 24.3 — Suivi de la coopération
+
+Mesure | Source | Limite
+Nœuds effectivement actifs | Activités documentées sur une période définie |
+  Le nombre ne mesure ni autonomie ni qualité de participation
+Accords en vigueur | Conventions et périmètres vérifiés | Un accord ne
+  prouve pas qu'un échange a eu lieu
+Échanges autorisés | Registre des paquets et décisions locales | Réception
+  ne signifie pas adoption ; signaler les échecs et doublons
+Autonomie de reprise | Exercice local de restauration et passation |
+  Décrire l'aide reçue, les fonctions non testées et les ressources manquantes
+Incidents et retraits | Registre protégé, délais et actions | Tenir compte
+  des déconnexions et des confirmations non reçues
+Coûts et contributions | Comptabilité et heures documentées par nœud |
+  Ne pas oublier traduction, bénévolat et coûts de coordination
+Participation | Qui a pu contribuer ou contester, selon données autorisées |
+  Les personnes absentes ne sont pas représentées par défaut
+
+[RÉSULTATS TERRAIN À INSÉRER] Sites et période réellement observés, avec
+autorisation de les nommer ; accords effectivement conclus ; objets échangés
+et droits ; exercices de déconnexion et de reprise ; incidents et retraits ;
+coûts, contributions, décisions locales et résultats inattendus. Décrire
+séparément les propositions de coopération non réalisées. Aucun partenaire
+ni financement n'est présumé.
+
+Limites et échecs
+
+Un réseau peut rester asymétrique malgré des règles formellement égales :
+une équipe qui maîtrise seule le logiciel ou la langue commune peut décider
+de fait pour les autres. La charge de coordination peut dépasser le bénéfice
+des échanges. Des différences juridiques peuvent interdire un transfert
+envisagé ; un nœud déconnecté peut recevoir trop tard un retrait ; des
+variantes locales peuvent être incompatibles avec une version commune.
+L'adaptation peut échouer faute de formation, de pièces ou de confiance.
+Dans ces situations, réduire l'échange, conserver des versions distinctes
+ou arrêter la coopération peut être une décision responsable.
+
+Check-list du chapitre 24
+
+□ Besoin commun et diagnostics locaux établis avec les personnes concernées
+□ Interlocuteurs, suppléants, décisions et recours identifiés
+□ Méthodes, logiciels, modèles et données soumis à des accords distincts
+□ Provenance, licences, droits, finalité et transferts vérifiés
+□ Échanges authentifiés et contrôlés ; accès et secrets protégés
+□ Versions, conflits, doublons et déconnexions traités explicitement
+□ Retraits et compromissions transmis, avec limites hors ligne reconnues
+□ Formation, restauration et maintien local testés
+□ Coûts locaux et communs financés ou lacunes déclarées
+□ Sortie, restitution et révocation prévues ; aucun partenariat supposé
+
+
+CONCLUSION DE LA PARTIE E
+
+Durer ne signifie pas conserver indéfiniment le même dispositif. C'est
+organiser la possibilité de l'entretenir, de le corriger, de le transformer
+ou de l'arrêter sans abandonner les personnes qui en dépendent. Essaimer ne
+signifie pas exporter un modèle achevé : c'est rendre des méthodes
+compréhensibles et discutables, puis laisser chaque territoire décider de
+leur intérêt et de leurs conditions d'emploi. Les résultats manquants restent
+à observer, mesurer et faire valider ; ils ne sont pas remplacés par des
+promesses.
